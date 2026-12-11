@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="360" fill="url(#glow)"/>
+
+  <!-- Subtle card border -->
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#121215" stroke="#27272a" stroke-width="2"/>
+
+  <!-- Brand badge -->
+  <rect x="96" y="96" width="52" height="52" rx="14" fill="#10b981"/>
+  <path d="M110 122L122 111L134 122" stroke="#09090b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 120V134H130V120" stroke="#09090b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="166" y="131" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">Canada Housing Simple</text>
+
+  <!-- Status pills -->
+  <rect x="96" y="186" width="212" height="40" rx="20" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="122" cy="206" r="6" fill="#34d399"/>
+  <text x="138" y="212" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Good time to buy</text>
+
+  <rect x="324" y="186" width="194" height="40" rx="20" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="350" cy="206" r="6" fill="#fbbf24"/>
+  <text x="366" y="212" fill="#fde68a" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Fair for everyone</text>
+
+  <rect x="534" y="186" width="196" height="40" rx="20" fill="#4c0519" stroke="#f43f5e" stroke-width="1.5"/>
+  <circle cx="560" cy="206" r="6" fill="#fb7185"/>
+  <text x="576" y="212" fill="#fecdd3" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600">Sellers winning</text>
+
+  <!-- Main Headline -->
+  <text x="96" y="308" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="800">Canada &amp; GTA Real Estate,</text>
+  <text x="96" y="376" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="800">Explained Simply.</text>
+
+  <!-- Subtext -->
+  <text x="96" y="438" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">Live Bank of Canada rates + city &amp; neighbourhood prices,</text>
+  <text x="96" y="472" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">competition meters, and a simple mortgage calculator.</text>
+
+  <!-- City strip -->
+  <text x="96" y="538" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="600">155 CITIES &amp; TOWNS  &#8226;  465+ AREAS  &#8226;  BRAMPTON  &#8226;  TORONTO  &#8226;  TOTTENHAM  &#8226;  CALGARY  &#8226;  VANCOUVER</text>
+</svg>

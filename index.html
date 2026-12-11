@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Canada &amp; GTA Real Estate Explained Simply | Live Rates &amp; Neighbourhood Tracker</title>
+    <meta
+      name="description"
+      content="Understand Canadian and GTA housing markets down to the neighbourhood level in 5 seconds. Live Bank of Canada interest rates, plain-English prices for Brampton, Toronto, Mississauga, Caledon, Calgary, Vancouver, and a simple mortgage calculator."
+    />
+
+    <!-- PWA Manifest & Mobile Home Screen App Meta Tags -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="application-name" content="Canada Housing Simple" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CA Housing" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- App Icons (Browser Favicon + iOS Apple Touch Icon) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+
+    <!-- Open Graph (WhatsApp, Reddit, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://canada-housing-simple.pages.dev/" />
+    <meta
+      property="og:title"
+      content="Canada &amp; GTA Real Estate Explained Simply | Live Rates &amp; Neighbourhood Tracker"
+    />
+    <meta
+      property="og:description"
+      content="Plain-English Canadian &amp; GTA housing tracker across 155 cities &amp; 465+ neighbourhoods with live Bank of Canada rates, 5-second market weather badges, and a simple mortgage calculator."
+    />
+    <meta property="og:image" content="https://canada-housing-simple.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Canada &amp; GTA Real Estate Explained Simply | Live Rates &amp; Neighbourhood Tracker"
+    />
+    <meta
+      name="twitter:description"
+      content="Live Bank of Canada mortgage rates and plain-English city &amp; neighbourhood housing prices across 155 Canadian towns — zero confusing jargon."
+    />
+    <meta name="twitter:image" content="https://canada-housing-simple.pages.dev/og-image.png" />
+
+    <!-- Crisp Fintech Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="overflow-x-clip bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <!-- Hidden static form for Netlify Forms build-time detection -->
+    <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="cityOrTopic" />
+      <textarea name="details"></textarea>
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Free Cloudflare Web Analytics (privacy-first, cookie-free, no cookie banner needed) -->
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "440903155f014df5ae7a0d1a7a56ecb3"}'
+    ></script>
+  </body>
+</html>
