@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { WifiOff } from 'lucide-react';
+import { WifiOff, LayoutDashboard, Calculator, Sparkles, Briefcase, Layers } from 'lucide-react';
 import Header from './components/Header';
 import MarketWeatherHero from './components/MarketWeatherHero';
 import KpiCards from './components/KpiCards';
@@ -12,9 +12,11 @@ import RoleAdviceTabs from './components/RoleAdviceTabs';
 import PriceTrendChart from './components/PriceTrendChart';
 import AffordabilityCalculator from './components/AffordabilityCalculator';
 import DealCheckerOfferTool from './components/DealCheckerOfferTool';
+import HouseTourCompare from './components/HouseTourCompare';
 import BuyNowVsWaitTool from './components/BuyNowVsWaitTool';
 import MortgagePayoffAccelerator from './components/MortgagePayoffAccelerator';
 import InvestorAnalyzer from './components/InvestorAnalyzer';
+import SellerAndBreakTools from './components/SellerAndBreakTools';
 import LifestyleAndChecklist from './components/LifestyleAndChecklist';
 import RentVsBuyWealth from './components/RentVsBuyWealth';
 import CityComparison from './components/CityComparison';
@@ -29,6 +31,15 @@ const CACHE_KEY_HOUSING = 'chp-cached-housing-v5';
 const WATCHLIST_KEY = 'chp-watchlist-v1';
 const LANG_KEY = 'chp-lang-v1';
 const VALID_PROPERTY_IDS = new Set(PROPERTY_TYPES.map((p) => p.id));
+const VALID_TABS = new Set(['overview', 'buy', 'pro', 'own', 'all']);
+
+const WORKSPACE_TABS = [
+  { id: 'overview', key: 'wsOverview', icon: LayoutDashboard },
+  { id: 'buy', key: 'wsBuy', icon: Calculator },
+  { id: 'pro', key: 'wsPro', icon: Sparkles },
+  { id: 'own', key: 'wsOwn', icon: Briefcase },
+  { id: 'all', key: 'wsAll', icon: Layers },
+];
 
 const DEFAULT_WATCHLIST = [
   { cityId: 'brampton', areaId: 'all' },
@@ -38,14 +49,16 @@ const DEFAULT_WATCHLIST = [
 
 function readInitialUrlState() {
   if (typeof window === 'undefined') {
-    return { city: 'brampton', area: 'all', type: 'all' };
+    return { city: 'brampton', area: 'all', type: 'all', tab: 'overview' };
   }
   const params = new URLSearchParams(window.location.search);
   const city = (params.get('city') || 'brampton').toLowerCase();
   const area = (params.get('area') || 'all').toLowerCase();
   const rawType = (params.get('type') || 'all').toLowerCase();
   const type = VALID_PROPERTY_IDS.has(rawType) ? rawType : 'all';
-  return { city, area, type };
+  const rawTab = (params.get('tab') || 'overview').toLowerCase();
+  const tab = VALID_TABS.has(rawTab) ? rawTab : 'overview';
+  return { city, area, type, tab };
 }
 
 function readCachedJson(key) {
@@ -56,20 +69,6 @@ function readCachedJson(key) {
     return null;
   }
 }
-
-const JUMP_LINKS = [
-  { href: '#finder-section', key: 'jumpBudget' },
-  { href: '#map-section', key: 'jumpMap' },
-  { href: '#listings-explorer-heading', key: 'jumpListings' },
-  { href: '#deal-checker-section', key: 'jumpDeal' },
-  { href: '#buy-vs-wait-section', key: 'jumpBuyWait' },
-  { href: '#calculator-section', key: 'jumpCalc' },
-  { href: '#payoff-accelerator-section', key: 'jumpPayoff' },
-  { href: '#wealth-section', key: 'jumpWealth' },
-  { href: '#investor-pro-section', key: 'jumpInvestor' },
-  { href: '#pro-lifestyle-checklist', key: 'jumpChecklist' },
-  { href: '#city-compare-heading', key: 'jumpCompare' },
-];
 
 export default function App() {
   const [ratesData, setRatesData] = useState(() =>
@@ -88,6 +87,7 @@ export default function App() {
   const [selectedCityId, setSelectedCityId] = useState(initialUrl.city);
   const [selectedAreaId, setSelectedAreaId] = useState(initialUrl.area);
   const [selectedPropertyType, setSelectedPropertyType] = useState(initialUrl.type);
+  const [activeTab, setActiveTab] = useState(initialUrl.tab);
   const [calculatorExternalPrice, setCalculatorExternalPrice] = useState(null);
 
   const [lang, setLang] = useState(() => {
@@ -229,12 +229,13 @@ export default function App() {
     params.set('city', validCity);
     if (validArea !== 'all') params.set('area', validArea);
     params.set('type', validType);
+    if (activeTab !== 'overview') params.set('tab', activeTab);
 
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [housingData, selectedCityId, selectedAreaId, selectedPropertyType]);
+  }, [housingData, selectedCityId, selectedAreaId, selectedPropertyType, activeTab]);
 
   const handleSelectCity = (cityId, areaId = 'all') => {
     setSelectedCityId(cityId);
@@ -243,8 +244,13 @@ export default function App() {
 
   const handleLoadListingIntoCalculator = (price) => {
     setCalculatorExternalPrice({ value: price, nonce: Date.now() });
-    const el = document.getElementById('calculator-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (activeTab !== 'buy' && activeTab !== 'all') {
+      setActiveTab('buy');
+    }
+    setTimeout(() => {
+      const el = document.getElementById('calculator-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   };
 
   const handleInstallClick = async () => {
@@ -364,161 +370,222 @@ export default function App() {
           lang={lang}
         />
 
-        {/* Quick Section Jump Bar */}
-        <nav
-          aria-label="Jump to section"
-          className="no-print flex flex-wrap items-center gap-2"
-        >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-            {t(lang, 'jumpTo')}
-          </span>
-          {JUMP_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-300"
-            >
-              {t(lang, item.key)}
-            </a>
-          ))}
-        </nav>
+        {/* Pro Workspace View Switcher (Wealthsimple-style clean tabs) */}
+        <section aria-label="Choose workspace view" className="no-print">
+          <div
+            role="tablist"
+            aria-label="Real estate workspace sections"
+            className="grid grid-cols-2 gap-1.5 rounded-2xl border border-zinc-200/90 bg-white p-1.5 shadow-xs sm:flex sm:flex-wrap sm:items-center dark:border-zinc-800 dark:bg-zinc-900"
+          >
+            {WORKSPACE_TABS.map(({ id, key, icon: Icon }) => {
+              const isActive = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  id={`workspace-tab-${id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(id)}
+                  className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 ${
+                    isActive
+                      ? 'bg-zinc-900 text-white shadow-xs dark:bg-emerald-500 dark:text-zinc-950'
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white'
+                  } ${id === 'all' ? 'col-span-2 sm:col-span-1' : ''}`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{t(lang, key)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+            {t(lang, 'wsHelper')}
+          </p>
+        </section>
 
-        {/* 4 Big Numbers */}
-        <KpiCards resolved={resolved} rates={ratesData.rates} lang={lang} />
+        {/* TAB 1: OVERVIEW (or View All) */}
+        {activeTab === 'overview' || activeTab === 'all' ? (
+          <>
+            {/* 4 Big Numbers */}
+            <KpiCards resolved={resolved} rates={ratesData.rates} lang={lang} />
 
-        {/* Reverse Budget Finder + 155-Town Smart Screener */}
-        <AffordabilityFinder
-          cities={housingData.cities}
-          currentCity={city}
-          selectedPropertyType={selectedPropertyType}
-          rates={ratesData.rates}
-          onSelectLocation={handleSelectCity}
-          lang={lang}
-        />
-
-        {/* Interactive Canada & GTA Market Map */}
-        <MarketMap
-          cities={housingData.cities}
-          selectedCityId={city.id}
-          selectedPropertyType={selectedPropertyType}
-          onSelectCity={handleSelectCity}
-          lang={lang}
-        />
-
-        {/* Neighbourhood Comparison Explorer */}
-        <NeighbourhoodExplorer
-          cities={housingData.cities}
-          city={city}
-          selectedAreaId={resolved.areaId}
-          selectedPropertyType={selectedPropertyType}
-          onSelectCity={handleSelectCity}
-          onSelectArea={setSelectedAreaId}
-        />
-
-        {/* Homes for Sale & Live Listings Explorer */}
-        <ListingsExplorer
-          city={city}
-          resolved={resolved}
-          propertyTypeId={selectedPropertyType}
-          rates={ratesData.rates}
-          onLoadIntoCalculator={handleLoadListingIntoCalculator}
-        />
-
-        {/* PRO: "Is This Home a Good Deal?" Price Check & Smart Offer Negotiator */}
-        <DealCheckerOfferTool
-          resolved={resolved}
-          onSendOfferToCalculator={handleLoadListingIntoCalculator}
-          lang={lang}
-        />
-
-        {/* PRO: "Should I Buy Now or Wait 1 Year?" Market Timing Simulator */}
-        <BuyNowVsWaitTool
-          city={city}
-          resolved={resolved}
-          propertyTypeId={selectedPropertyType}
-          rates={ratesData.rates}
-          lang={lang}
-        />
-
-        {/* Competition Meter + Role Advice Tabs (w/ Mortgage Renewal Shock Mini-Tool) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <CompetitionMeter
-              locationName={resolved.shortLocationLabel}
-              snlr={resolved.salesToNewListingsRatio}
+            {/* Interactive Canada & GTA Market Map */}
+            <MarketMap
+              cities={housingData.cities}
+              selectedCityId={city.id}
+              selectedPropertyType={selectedPropertyType}
+              onSelectCity={handleSelectCity}
               lang={lang}
             />
-          </div>
-          <div className="lg:col-span-7">
-            <RoleAdviceTabs
+
+            {/* Competition Meter + Role Advice Tabs (w/ Mortgage Renewal Shock Mini-Tool) */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <CompetitionMeter
+                  locationName={resolved.shortLocationLabel}
+                  snlr={resolved.salesToNewListingsRatio}
+                  lang={lang}
+                />
+              </div>
+              <div className="lg:col-span-7">
+                <RoleAdviceTabs
+                  city={city}
+                  resolved={resolved}
+                  propertyTypeId={selectedPropertyType}
+                  rates={ratesData.rates}
+                />
+              </div>
+            </div>
+
+            {/* 5-Year Price Trend Chart */}
+            <PriceTrendChart
+              locationLabel={resolved.locationLabel}
+              propertyTypeId={selectedPropertyType}
+              history={resolved.history5Year}
+              darkMode={darkMode}
+            />
+          </>
+        ) : null}
+
+        {/* TAB 2: BUY & BUDGET (or View All) */}
+        {activeTab === 'buy' || activeTab === 'all' ? (
+          <>
+            {/* Reverse Budget Finder + 155-Town Smart Screener */}
+            <AffordabilityFinder
+              cities={housingData.cities}
+              currentCity={city}
+              selectedPropertyType={selectedPropertyType}
+              rates={ratesData.rates}
+              onSelectLocation={handleSelectCity}
+              lang={lang}
+            />
+
+            {/* Neighbourhood Comparison Explorer */}
+            <NeighbourhoodExplorer
+              cities={housingData.cities}
+              city={city}
+              selectedAreaId={resolved.areaId}
+              selectedPropertyType={selectedPropertyType}
+              onSelectCity={handleSelectCity}
+              onSelectArea={setSelectedAreaId}
+            />
+
+            {/* Homes for Sale & Live Listings Explorer */}
+            <ListingsExplorer
               city={city}
               resolved={resolved}
               propertyTypeId={selectedPropertyType}
               rates={ratesData.rates}
+              onLoadIntoCalculator={handleLoadListingIntoCalculator}
             />
-          </div>
-        </div>
 
-        {/* 5-Year Price Trend Chart */}
-        <PriceTrendChart
-          locationLabel={resolved.locationLabel}
-          propertyTypeId={selectedPropertyType}
-          history={resolved.history5Year}
-          darkMode={darkMode}
-        />
+            {/* Monthly Calculator (25/30yr, Rate Shock, Hidden Bills, Basement Suite) + Closing Cash + FHSA Timeline */}
+            <AffordabilityCalculator
+              city={city}
+              resolved={resolved}
+              propertyTypeId={selectedPropertyType}
+              rates={ratesData.rates}
+              externalPrice={calculatorExternalPrice}
+              lang={lang}
+            />
 
-        {/* Monthly Calculator (25/30yr, Rate Shock, Hidden Bills, Basement Suite) + Closing Cash + FHSA Timeline */}
-        <AffordabilityCalculator
-          city={city}
-          resolved={resolved}
-          propertyTypeId={selectedPropertyType}
-          rates={ratesData.rates}
-          externalPrice={calculatorExternalPrice}
-          lang={lang}
-        />
+            {/* Rent vs. Buy: 5-Year Wealth Check */}
+            <RentVsBuyWealth
+              city={city}
+              resolved={resolved}
+              propertyTypeId={selectedPropertyType}
+              rates={ratesData.rates}
+              darkMode={darkMode}
+              lang={lang}
+            />
+          </>
+        ) : null}
 
-        {/* PRO: Mortgage Payoff Accelerator & Lump-Sum Simulator */}
-        <MortgagePayoffAccelerator
-          resolved={resolved}
-          rates={ratesData.rates}
-          darkMode={darkMode}
-          lang={lang}
-        />
+        {/* TAB 3: PRO TOOLS (or View All) */}
+        {activeTab === 'pro' || activeTab === 'all' ? (
+          <>
+            {/* PRO: "Is This Home a Good Deal?" Price Check & Smart Offer Negotiator */}
+            <DealCheckerOfferTool
+              resolved={resolved}
+              onSendOfferToCalculator={handleLoadListingIntoCalculator}
+              lang={lang}
+            />
 
-        {/* Rent vs. Buy: 5-Year Wealth Check */}
-        <RentVsBuyWealth
-          city={city}
-          resolved={resolved}
-          propertyTypeId={selectedPropertyType}
-          rates={ratesData.rates}
-          darkMode={darkMode}
-          lang={lang}
-        />
+            {/* PRO: "House A vs. House B" Tour Compare (Freehold vs. Condo Fee Trap) */}
+            <HouseTourCompare
+              city={city}
+              rates={ratesData.rates}
+              lang={lang}
+            />
 
-        {/* PRO: Investment & Rental Cash-Flow Analyzer (Cap Rate, Cash-on-Cash, Total ROI) */}
-        <InvestorAnalyzer
-          city={city}
-          resolved={resolved}
-          propertyTypeId={selectedPropertyType}
-          rates={ratesData.rates}
-          lang={lang}
-        />
+            {/* PRO: "Should I Buy Now or Wait 1 Year?" Market Timing Simulator */}
+            <BuyNowVsWaitTool
+              city={city}
+              resolved={resolved}
+              propertyTypeId={selectedPropertyType}
+              rates={ratesData.rates}
+              lang={lang}
+            />
 
-        {/* PRO: Area Lifestyle Scorecard & Interactive Home-Buying Readiness Checklist */}
-        <LifestyleAndChecklist
-          city={city}
-          resolved={resolved}
-          lang={lang}
-        />
+            {/* PRO: Mortgage Payoff Accelerator & Lump-Sum Simulator */}
+            <MortgagePayoffAccelerator
+              resolved={resolved}
+              rates={ratesData.rates}
+              darkMode={darkMode}
+              lang={lang}
+            />
 
-        {/* City-to-City or Area-to-Area Side-by-Side Comparison */}
-        <CityComparison
-          cities={housingData.cities}
-          selectedPropertyType={selectedPropertyType}
-          rates={ratesData.rates}
-        />
+            {/* City-to-City or Area-to-Area Side-by-Side Comparison */}
+            <CityComparison
+              cities={housingData.cities}
+              selectedPropertyType={selectedPropertyType}
+              rates={ratesData.rates}
+            />
 
-        {/* Next Big Dates Bar (BoC + TRREB + CREA) */}
+            {/* PRO: Area Lifestyle Scorecard & Interactive Home-Buying Readiness Checklist */}
+            <LifestyleAndChecklist
+              city={city}
+              resolved={resolved}
+              lang={lang}
+            />
+          </>
+        ) : null}
+
+        {/* TAB 4: OWN / SELL / INVEST (or View All) */}
+        {activeTab === 'own' || activeTab === 'all' ? (
+          <>
+            {/* PRO: Home Seller & Move-Up Net Cash + "Should I Break My Mortgage Early?" Penalty Checker */}
+            <SellerAndBreakTools
+              city={city}
+              resolved={resolved}
+              rates={ratesData.rates}
+              onSendPriceToCalculator={handleLoadListingIntoCalculator}
+              lang={lang}
+            />
+
+            {/* PRO: Investment & Rental Cash-Flow Analyzer (Cap Rate, Cash-on-Cash, Total ROI) */}
+            <InvestorAnalyzer
+              city={city}
+              resolved={resolved}
+              propertyTypeId={selectedPropertyType}
+              rates={ratesData.rates}
+              lang={lang}
+            />
+
+            {/* Show Role Advice (with Renewal Shock Mini-Tool) directly here when on Own/Sell/Invest tab */}
+            {activeTab === 'own' ? (
+              <RoleAdviceTabs
+                city={city}
+                resolved={resolved}
+                propertyTypeId={selectedPropertyType}
+                rates={ratesData.rates}
+              />
+            ) : null}
+          </>
+        ) : null}
+
+        {/* Next Big Dates Bar (always visible at bottom of every workspace) */}
         <NextBigDatesBar upcomingDates={housingData.upcomingDates} lang={lang} />
       </main>
 

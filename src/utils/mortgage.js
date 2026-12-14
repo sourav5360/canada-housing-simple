@@ -1615,3 +1615,224 @@ export function getLifestyleScores(city, resolved) {
     },
   ];
 }
+
+/**
+ * PRO FEATURE 6: "House A vs. House B" Tour Compare (Freehold vs. Condo Fee Trap).
+ */
+export function compareTwoHomes({
+  homeA,
+  homeB,
+  annualRatePercent = 4.66,
+  amortizationYears = 25,
+  city,
+}) {
+  const taxRatePct = getMunicipalPropertyTaxRate(city);
+
+  const analyze = (h) => {
+    const price = Math.max(50_000, Number(h.price) || 500_000);
+    const minDown = getMinimumDownPaymentPercent(price);
+    const downPct = Math.max(minDown, Math.min(80, Number(h.downPct) || 20));
+    const condoFee = Math.max(0, Number(h.condoFee) || 0);
+    const isCondo = condoFee >= 250;
+
+    const afford = calculateAffordability({
+      homePrice: price,
+      downPaymentPercent: downPct,
+      annualRatePercent,
+      amortizationYears,
+    });
+    const monthlyTax = (price * (taxRatePct / 100)) / 12;
+    const monthlyInsurance = isCondo ? 55 : 145;
+    const monthlyUtilities = isCondo ? 130 : 280;
+    const totalMonthly =
+      afford.monthlyMortgage + monthlyTax + condoFee + monthlyInsurance + monthlyUtilities;
+
+    // 5-year unrecoverable cost vs equity built (3% growth)
+    const effMonthlyRate = Math.pow(1 + annualRatePercent / 100 / 2, 1 / 6) - 1;
+    let bal = afford.totalMortgage;
+    let principalPaid5Yr = 0;
+    for (let m = 0; m < 60; m++) {
+      const interest = bal * effMonthlyRate;
+      const princ = Math.max(0, afford.monthlyMortgage - interest);
+      principalPaid5Yr += princ;
+      bal = Math.max(0, bal - princ);
+    }
+    const futureVal5Yr = price * Math.pow(1.03, 5);
+    const equity5Yr = Math.max(0, futureVal5Yr - bal);
+    const condoFees5Yr = condoFee * 60;
+
+    // Equivalent mortgage size represented by monthly condo fee (so users see the "Condo Fee Trap")
+    const monthlyPer100k = calculateCanadianMonthlyPayment(100_000, annualRatePercent, amortizationYears);
+    const condoFeeBuyingPowerLost =
+      monthlyPer100k > 0 ? Math.round((condoFee / monthlyPer100k) * 100_000) : 0;
+
+    return {
+      name: h.name,
+      price,
+      downPct,
+      downDollars: Math.round(afford.downPaymentDollars),
+      monthlyMortgage: Math.round(afford.monthlyMortgage),
+      monthlyTax: Math.round(monthlyTax),
+      condoFee: Math.round(condoFee),
+      monthlyInsurance,
+      monthlyUtilities,
+      totalMonthly: Math.round(totalMonthly),
+      principalPaid5Yr: Math.round(principalPaid5Yr),
+      equity5Yr: Math.round(equity5Yr),
+      condoFees5Yr: Math.round(condoFees5Yr),
+      condoFeeBuyingPowerLost,
+    };
+  };
+
+  const a = analyze(homeA);
+  const b = analyze(homeB);
+  const monthlyDiff = a.totalMonthly - b.totalMonthly;
+  const cheaperMonthly = monthlyDiff === 0 ? 'tie' : monthlyDiff < 0 ? 'A' : 'B';
+  const higherEquity = a.equity5Yr === b.equity5Yr ? 'tie' : a.equity5Yr > b.equity5Yr ? 'A' : 'B';
+
+  return {
+    a,
+    b,
+    monthlyDiff: Math.abs(monthlyDiff),
+    cheaperMonthly,
+    higherEquity,
+    equityDiff: Math.abs(a.equity5Yr - b.equity5Yr),
+    taxRatePct,
+  };
+}
+
+/**
+ * Provincial sales tax applied to real estate commissions in Canada.
+ */
+const COMMISSION_TAX_BY_PROVINCE = {
+  ON: 0.13,
+  NS: 0.15,
+  NB: 0.15,
+  NL: 0.15,
+  PE: 0.15,
+  QC: 0.14975,
+  BC: 0.05,
+  AB: 0.05,
+  SK: 0.05,
+  MB: 0.05,
+  YT: 0.05,
+  NT: 0.05,
+  NU: 0.05,
+  CA: 0.13,
+};
+
+/**
+ * PRO FEATURE 7: "What Will I Walk Away With?" Home Seller Net Proceeds & Move-Up Calculator.
+ */
+export function calculateSellerNetProceeds({
+  salePrice,
+  remainingMortgage = 0,
+  commissionPct = 4.5,
+  provinceCode = 'ON',
+  legalFees = 2000,
+  mortgagePenalty = 0,
+}) {
+  const safeSale = Math.max(50_000, Number(salePrice) || 0);
+  const safeMortgage = Math.max(0, Number(remainingMortgage) || 0);
+  const safeCommPct = Math.max(0, Math.min(10, Number(commissionPct) || 0));
+  const safeLegal = Math.max(0, Number(legalFees) || 0);
+  const safePenalty = Math.max(0, Number(mortgagePenalty) || 0);
+
+  const taxRate = COMMISSION_TAX_BY_PROVINCE[provinceCode] ?? 0.13;
+  const baseCommission = safeSale * (safeCommPct / 100);
+  const commissionTax = baseCommission * taxRate;
+  const totalCommissionWithTax = baseCommission + commissionTax;
+
+  const totalSellingCosts = totalCommissionWithTax + safeLegal + safePenalty;
+  const netCashInPocket = safeSale - safeMortgage - totalSellingCosts;
+
+  // Rough next-home buying power assuming you put net cash as 20% down (minus ~3% closing cushion)
+  const usableForDownPayment = Math.max(0, netCashInPocket * 0.92);
+  const nextHomeAt20PctDown = Math.round((usableForDownPayment / 0.2) / 5000) * 5000;
+
+  return {
+    salePrice: Math.round(safeSale),
+    remainingMortgage: Math.round(safeMortgage),
+    baseCommission: Math.round(baseCommission),
+    commissionTax: Math.round(commissionTax),
+    commissionTaxPct: Number((taxRate * 100).toFixed(2)),
+    totalCommissionWithTax: Math.round(totalCommissionWithTax),
+    legalFees: Math.round(safeLegal),
+    mortgagePenalty: Math.round(safePenalty),
+    totalSellingCosts: Math.round(totalSellingCosts),
+    netCashInPocket: Math.round(netCashInPocket),
+    nextHomeAt20PctDown,
+  };
+}
+
+/**
+ * PRO FEATURE 8: "Should I Break My Mortgage Early?" Penalty vs. Savings Checker.
+ */
+export function calculateMortgageBreakPenalty({
+  remainingBalance = 500_000,
+  currentRate = 5.79,
+  newRate = 4.66,
+  monthsRemaining = 24,
+  mortgageType = 'fixed', // 'fixed' | 'variable'
+}) {
+  const bal = Math.max(10_000, Number(remainingBalance) || 0);
+  const oldR = Math.max(0.5, Number(currentRate) || 0);
+  const newR = Math.max(0.5, Number(newRate) || 0);
+  const months = Math.max(1, Math.min(60, Number(monthsRemaining) || 12));
+
+  // Standard 3-month interest penalty
+  const threeMonthPenalty = bal * (oldR / 100) * (3 / 12);
+
+  // Estimated Fixed IRD penalty (Interest Rate Differential)
+  // Note: Big 6 banks often widen spread using posted rates (~0.25% extra cushion modeled conservatively)
+  const rateDrop = Math.max(0, oldR - newR);
+  const irdEstimate =
+    mortgageType === 'fixed'
+      ? bal * ((rateDrop + (rateDrop > 0 ? 0.25 : 0)) / 100) * (months / 12)
+      : 0;
+
+  const estimatedPenalty = Math.round(
+    mortgageType === 'fixed' ? Math.max(threeMonthPenalty, irdEstimate) : threeMonthPenalty
+  );
+  const dischargeAndSwitchFees = 1000;
+  const totalCostToSwitch = estimatedPenalty + dischargeAndSwitchFees;
+
+  // Monthly & remaining-term payment comparison (using 20-year remaining amortization baseline)
+  const oldMonthly = calculateCanadianMonthlyPayment(bal, oldR, 20);
+  const newMonthly = calculateCanadianMonthlyPayment(bal, newR, 20);
+  const monthlySavings = Math.round(oldMonthly - newMonthly);
+
+  // Approximate interest saved over the remaining months of current term
+  const grossTermSavings = Math.round(bal * ((oldR - newR) / 100) * (months / 12));
+  const netGain = grossTermSavings - totalCostToSwitch;
+  const breakEvenMonths =
+    monthlySavings > 0 ? Math.ceil(totalCostToSwitch / monthlySavings) : null;
+
+  let tone = 'rose';
+  let verdict = 'wait';
+  if (netGain >= 1500 && monthlySavings > 0) {
+    tone = 'emerald';
+    verdict = 'switch';
+  } else if (netGain > -1500 && monthlySavings > 0) {
+    tone = 'amber';
+    verdict = 'close';
+  }
+
+  return {
+    estimatedPenalty,
+    penaltyMethod:
+      mortgageType === 'fixed' && irdEstimate > threeMonthPenalty
+        ? 'Estimated IRD (Fixed)'
+        : '3-Month Interest',
+    dischargeAndSwitchFees,
+    totalCostToSwitch,
+    oldMonthly: Math.round(oldMonthly),
+    newMonthly: Math.round(newMonthly),
+    monthlySavings,
+    grossTermSavings,
+    netGain,
+    breakEvenMonths,
+    tone,
+    verdict,
+  };
+}

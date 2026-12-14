@@ -73,6 +73,16 @@ const GLOSSARY_TERMS = [
     definition:
       'Principal is the chunk of your payment that actually shrinks what you owe; interest is the fee the bank keeps for lending you the money.',
   },
+  {
+    term: 'IRD Penalty (Interest Rate Differential)',
+    definition:
+      'A fee banks charge if you break a fixed-rate mortgage early — it charges you the difference between your old higher rate and today’s lower rate.',
+  },
+  {
+    term: 'Net Seller Proceeds',
+    definition:
+      'The real pile of cash left in your bank account after selling your home and paying off your old mortgage, Realtor fees, sales tax, and lawyer.',
+  },
 ];
 
 export default function JargonBusterDrawer({ lang = 'en' }) {
