@@ -1180,3 +1180,438 @@ export function calculateFiveYearWealth({
     startingRent: city.rent,
   };
 }
+
+/**
+ * PRO FEATURE 1: "Is This Home a Good Deal?" Deal Checker & Smart Offer Negotiator.
+ */
+export function evaluateHomeDeal({
+  askingPrice,
+  benchmarkPrice,
+  condition = 'average', // 'fixer' | 'average' | 'renovated'
+  listingAge = 'normal', // 'new' (<7d) | 'normal' (14-30d) | 'stale' (45+d)
+  snlr = 45,
+  daysOnMarket = 28,
+}) {
+  const safeAsk = Math.max(50_000, Number(askingPrice) || benchmarkPrice);
+  const safeBench = Math.max(50_000, Number(benchmarkPrice) || 650_000);
+
+  const conditionFactor =
+    condition === 'fixer' ? 0.9 : condition === 'renovated' ? 1.08 : 1.0;
+  const fairValue = Math.round((safeBench * conditionFactor) / 1000) * 1000;
+  const deltaDollars = safeAsk - fairValue;
+  const deltaPct = ((safeAsk - fairValue) / fairValue) * 100;
+
+  let verdict = 'fair';
+  let tone = 'amber';
+  if (deltaPct <= -4) {
+    verdict = 'bargain';
+    tone = 'emerald';
+  } else if (deltaPct >= 5) {
+    verdict = 'overpriced';
+    tone = 'rose';
+  }
+
+  // Negotiation discount % based on market heat (SNLR) and how long the home sat unsold
+  let marketDiscount = snlr < 45 ? 0.045 : snlr <= 65 ? 0.02 : -0.015;
+  const ageDiscount = listingAge === 'stale' ? 0.035 : listingAge === 'normal' ? 0.01 : -0.01;
+  const totalDiscount = Math.max(-0.03, Math.min(0.11, marketDiscount + ageDiscount));
+
+  const sweetSpotBase = Math.min(safeAsk, fairValue) * (1 - Math.max(0, totalDiscount * 0.7));
+  const sweetSpot = Math.round(sweetSpotBase / 1000) * 1000;
+  const lowball = Math.round((sweetSpot * 0.96) / 1000) * 1000;
+  const maxWalkAway = Math.round((fairValue * (snlr > 65 ? 1.03 : 1.0)) / 1000) * 1000;
+
+  let strategyTip = '';
+  if (snlr < 45) {
+    strategyTip =
+      listingAge === 'stale'
+        ? `This home has been sitting unsold in a Buyer's Market (typical homes take ${daysOnMarket} days) — sellers are usually eager, so start near the Lowball offer and keep your inspection & financing conditions.`
+        : `Buyers have the upper hand here right now — you don't need to rush into a bidding war; starting 3%–5% under asking with full safety conditions is completely normal.`;
+  } else if (snlr <= 65) {
+    strategyTip =
+      listingAge === 'stale'
+        ? `Even in a balanced market, a listing sitting 45+ days usually means it started too high — aim right at the Sweet Spot and ask for a normal closing date.`
+        : `This is a fair, balanced market — offer close to the Sweet Spot value and include a financing & inspection clause so you stay protected.`;
+  } else {
+    strategyTip =
+      listingAge === 'new'
+        ? `Sellers are winning here right now — fresh listings can attract multiple offers, so get your mortgage pre-approval ready and stick strictly to your Max Walk-Away number.`
+        : `Competition is hot in this area, but because this listing didn't sell right away, you still have room to negotiate near the Sweet Spot without overpaying.`;
+  }
+
+  return {
+    fairValue,
+    deltaDollars,
+    deltaPct: Number(deltaPct.toFixed(1)),
+    verdict,
+    tone,
+    lowball,
+    sweetSpot,
+    maxWalkAway,
+    strategyTip,
+  };
+}
+
+/**
+ * PRO FEATURE 2: "Should I Buy Now or Wait 1 Year?" Market Timing Simulator.
+ */
+export function calculateBuyNowVsWait({
+  homePrice,
+  downPaymentPercent = 20,
+  currentRate = 4.66,
+  amortizationYears = 25,
+  city,
+  propertyTypeId = 'all',
+  priceMovePct = 0, // -10 to +10 (%)
+  rateMovePct = -0.25, // -1.00 to +1.00 (%)
+  isFirstTimeBuyer = true,
+}) {
+  const nowAfford = calculateAffordability({
+    homePrice,
+    downPaymentPercent,
+    annualRatePercent: currentRate,
+    amortizationYears,
+  });
+  const nowClosing = calculateClosingCosts({
+    homePrice,
+    downPaymentPercent,
+    city,
+    isFirstTimeBuyer,
+  });
+  const nowTrueCost = calculateTrueMonthlyCost({
+    homePrice,
+    monthlyMortgage: nowAfford.monthlyMortgage,
+    city,
+    propertyTypeId,
+  });
+
+  // Scenario B: Wait 12 months
+  const futurePrice = Math.max(100_000, Math.round((homePrice * (1 + priceMovePct / 100)) / 1000) * 1000);
+  const futureRate = Math.max(1.0, Number((currentRate + rateMovePct).toFixed(2)));
+  const futureAfford = calculateAffordability({
+    homePrice: futurePrice,
+    downPaymentPercent,
+    annualRatePercent: futureRate,
+    amortizationYears,
+  });
+
+  const rentPaidWhileWaiting = Math.round(city.rent * 12);
+  const cashInterestEarnedWaiting = Math.round(nowClosing.totalCashNeeded * 0.04); // 4% safe GIC / savings
+  const monthlyPaymentChange = Math.round(futureAfford.monthlyMortgage - nowAfford.monthlyMortgage);
+
+  // 5-year comparative financial impact of waiting 1 year:
+  // Waiting saves/costs: price drop/rise + 48 months of mortgage payment diff + cash interest - rent spent - 1 yr equity missed
+  const effMonthlyRate = Math.pow(1 + currentRate / 100 / 2, 1 / 6) - 1;
+  let yr1PrincipalBuiltIfBuyNow = 0;
+  let bal = nowAfford.totalMortgage;
+  for (let m = 0; m < 12; m++) {
+    const interest = bal * effMonthlyRate;
+    const princ = Math.max(0, nowAfford.monthlyMortgage - interest);
+    yr1PrincipalBuiltIfBuyNow += princ;
+    bal = Math.max(0, bal - princ);
+  }
+  const yr1UnrecoverableOwnCost = Math.round(
+    (nowTrueCost.totalMonthlyCost - yr1PrincipalBuiltIfBuyNow / 12) * 12
+  );
+  const yr1PriceChangeDollars = futurePrice - homePrice;
+
+  // Positive = Buying Now comes out ahead over 5 years; Negative = Waiting 1 Year comes out ahead
+  const buyNowAdvantage = Math.round(
+    yr1PriceChangeDollars +
+      monthlyPaymentChange * 48 +
+      rentPaidWhileWaiting -
+      yr1UnrecoverableOwnCost -
+      cashInterestEarnedWaiting
+  );
+
+  let verdict = 'toss_up';
+  let tone = 'amber';
+  if (buyNowAdvantage > 8000) {
+    verdict = 'buy_now';
+    tone = 'emerald';
+  } else if (buyNowAdvantage < -8000) {
+    verdict = 'wait';
+    tone = 'indigo';
+  }
+
+  return {
+    futurePrice,
+    futureRate,
+    nowMonthlyMortgage: Math.round(nowAfford.monthlyMortgage),
+    futureMonthlyMortgage: Math.round(futureAfford.monthlyMortgage),
+    monthlyPaymentChange,
+    rentPaidWhileWaiting,
+    cashInterestEarnedWaiting,
+    yr1PriceChangeDollars,
+    buyNowAdvantage,
+    verdict,
+    tone,
+  };
+}
+
+/**
+ * PRO FEATURE 3: Mortgage Payoff Accelerator & Lump-Sum Simulator (Canadian Semi-Annual Compounding).
+ */
+export function calculatePayoffAcceleration({
+  homePrice,
+  downPaymentPercent = 20,
+  annualRatePercent = 4.66,
+  amortizationYears = 25,
+  acceleratedBiWeekly = true,
+  extraMonthly = 250,
+  annualLumpSum = 0,
+}) {
+  const base = calculateAffordability({
+    homePrice,
+    downPaymentPercent,
+    annualRatePercent,
+    amortizationYears,
+  });
+  const principal = base.totalMortgage;
+  const baseMonthly = base.monthlyMortgage;
+  const effMonthlyRate = Math.pow(1 + annualRatePercent / 100 / 2, 1 / 6) - 1;
+  const maxMonths = amortizationYears * 12;
+
+  const runSchedule = (withAccel) => {
+    let bal = principal;
+    let totalInterest = 0;
+    let months = 0;
+    let fiveYearBalance = 0;
+    const yearlyBalances = [Math.round(principal)];
+
+    // Accelerated bi-weekly pays 26 half-payments = 13 monthly payments/year (+1/12 extra each month)
+    const monthlyExtra = withAccel
+      ? (acceleratedBiWeekly ? baseMonthly / 12 : 0) + Math.max(0, extraMonthly)
+      : 0;
+    const lump = withAccel ? Math.max(0, annualLumpSum) : 0;
+
+    while (bal > 0.5 && months < maxMonths) {
+      months++;
+      const interest = bal * effMonthlyRate;
+      totalInterest += interest;
+      let payment = baseMonthly + monthlyExtra;
+      if (lump > 0 && months % 12 === 0) {
+        payment += lump;
+      }
+      const principalPaid = Math.max(0, payment - interest);
+      bal = Math.max(0, bal - principalPaid);
+
+      if (months === 60) {
+        fiveYearBalance = Math.round(bal);
+      }
+      if (months % 12 === 0) {
+        yearlyBalances.push(Math.round(bal));
+      }
+    }
+    if (months < 60) fiveYearBalance = 0;
+    while (yearlyBalances.length <= amortizationYears) {
+      yearlyBalances.push(0);
+    }
+
+    return {
+      months,
+      totalInterest: Math.round(totalInterest),
+      fiveYearBalance,
+      yearlyBalances,
+    };
+  };
+
+  const standard = runSchedule(false);
+  const accel = runSchedule(true);
+  const monthsSaved = Math.max(0, standard.months - accel.months);
+
+  const chartSeries = [];
+  for (let yr = 0; yr <= amortizationYears; yr++) {
+    chartSeries.push({
+      year: `Yr ${yr}`,
+      standardBalance: standard.yearlyBalances[yr] ?? 0,
+      accelBalance: accel.yearlyBalances[yr] ?? 0,
+    });
+  }
+
+  return {
+    loanAmount: Math.round(principal),
+    baseMonthly: Math.round(baseMonthly),
+    standardMonths: standard.months,
+    accelMonths: accel.months,
+    monthsSaved,
+    yearsSaved: Math.floor(monthsSaved / 12),
+    remMonthsSaved: monthsSaved % 12,
+    standardTotalInterest: standard.totalInterest,
+    accelTotalInterest: accel.totalInterest,
+    interestSaved: Math.max(0, standard.totalInterest - accel.totalInterest),
+    fiveYearBalanceStandard: standard.fiveYearBalance,
+    fiveYearBalanceAccel: accel.fiveYearBalance,
+    chartSeries,
+  };
+}
+
+/**
+ * PRO FEATURE 4: Pro Investment & Rental Cash-Flow Analyzer (Cap Rate, Cash-on-Cash, 5-Yr ROI).
+ */
+export function calculateRentalInvestment({
+  homePrice,
+  downPaymentPercent = 20,
+  annualRatePercent = 4.66,
+  amortizationYears = 25,
+  monthlyRent = 2500,
+  city,
+  propertyTypeId = 'all',
+  vacancyAndRepairsPct = 8, // % of gross rent set aside for vacancies & maintenance
+}) {
+  const safeDownPct = Math.max(20, downPaymentPercent); // Investment properties in Canada require >=20% down
+  const afford = calculateAffordability({
+    homePrice,
+    downPaymentPercent: safeDownPct,
+    annualRatePercent,
+    amortizationYears,
+  });
+  const closing = calculateClosingCosts({
+    homePrice,
+    downPaymentPercent: safeDownPct,
+    city,
+    isFirstTimeBuyer: false,
+  });
+  const taxRatePct = getMunicipalPropertyTaxRate(city);
+  const monthlyPropertyTax = (homePrice * (taxRatePct / 100)) / 12;
+  const monthlyCondoFee =
+    propertyTypeId === 'condo'
+      ? 580
+      : propertyTypeId === 'townhouse'
+      ? 210
+      : propertyTypeId === 'all'
+      ? 140
+      : 0;
+  const monthlyInsurance = propertyTypeId === 'condo' ? 65 : 165;
+  const monthlyReserve = monthlyRent * (vacancyAndRepairsPct / 100);
+
+  const operatingExpensesMonthly =
+    monthlyPropertyTax + monthlyCondoFee + monthlyInsurance + monthlyReserve;
+  const totalMonthlyOutflow = afford.monthlyMortgage + operatingExpensesMonthly;
+  const monthlyCashFlow = monthlyRent - totalMonthlyOutflow;
+  const annualCashFlow = monthlyCashFlow * 12;
+
+  const annualNoi = (monthlyRent - operatingExpensesMonthly) * 12;
+  const capRatePct = (annualNoi / Math.max(1, homePrice)) * 100;
+  const grossYieldPct = ((monthlyRent * 12) / Math.max(1, homePrice)) * 100;
+  const totalCashInvested = Math.max(1, closing.totalCashNeeded);
+  const cashOnCashPct = (annualCashFlow / totalCashInvested) * 100;
+
+  // Estimate Year 1 principal paid down by tenant
+  const effMonthlyRate = Math.pow(1 + annualRatePercent / 100 / 2, 1 / 6) - 1;
+  let bal = afford.totalMortgage;
+  let year1PrincipalPaid = 0;
+  for (let m = 0; m < 12; m++) {
+    const interest = bal * effMonthlyRate;
+    const princ = Math.max(0, afford.monthlyMortgage - interest);
+    year1PrincipalPaid += princ;
+    bal = Math.max(0, bal - princ);
+  }
+
+  // Total Year 1 Return (Cash Flow + Principal Paydown + modest 3% appreciation)
+  const estAnnualAppreciation = homePrice * 0.03;
+  const totalYear1Gain = annualCashFlow + year1PrincipalPaid + estAnnualAppreciation;
+  const totalReturnPct = (totalYear1Gain / totalCashInvested) * 100;
+
+  let tone = 'rose';
+  let grade = 'Negative Monthly Cash Flow';
+  if (monthlyCashFlow >= 100) {
+    tone = 'emerald';
+    grade = 'Cash-Flow Positive';
+  } else if (monthlyCashFlow >= -300) {
+    tone = 'amber';
+    grade = 'Near Break-Even';
+  }
+
+  return {
+    monthlyMortgage: Math.round(afford.monthlyMortgage),
+    monthlyPropertyTax: Math.round(monthlyPropertyTax),
+    monthlyCondoFee: Math.round(monthlyCondoFee),
+    monthlyInsurance: Math.round(monthlyInsurance),
+    monthlyReserve: Math.round(monthlyReserve),
+    totalMonthlyOutflow: Math.round(totalMonthlyOutflow),
+    monthlyCashFlow: Math.round(monthlyCashFlow),
+    annualCashFlow: Math.round(annualCashFlow),
+    totalCashInvested: Math.round(totalCashInvested),
+    capRatePct: Number(capRatePct.toFixed(2)),
+    grossYieldPct: Number(grossYieldPct.toFixed(2)),
+    cashOnCashPct: Number(cashOnCashPct.toFixed(1)),
+    year1PrincipalPaid: Math.round(year1PrincipalPaid),
+    totalReturnPct: Number(totalReturnPct.toFixed(1)),
+    tone,
+    grade,
+  };
+}
+
+/**
+ * PRO FEATURE 5: Neighbourhood & City Lifestyle Scorecard (1–10 ELI5 ratings).
+ */
+export function getLifestyleScores(city, resolved) {
+  const id = city?.id || 'canada';
+  const areaName = (resolved?.shortLocationLabel || '').toLowerCase();
+  const price = resolved?.averagePrice || 680_000;
+
+  const majorTransitHubs = new Set(['toronto', 'montreal', 'vancouver', 'ottawa', 'calgary', 'edmonton', 'mississauga', 'brampton', 'vaughan', 'markham', 'richmond-hill', 'burnaby', 'surrey', 'laval', 'halifax', 'winnipeg', 'hamilton', 'kitchener', 'waterloo']);
+  const downtownKeywords = ['downtown', 'bay', 'king', 'queen', 'city centre', 'square one', 'beltline', 'yaletown', 'plateau', 'ville-marie', 'byward', 'corridor'];
+  const isDowntownArea = downtownKeywords.some((k) => areaName.includes(k));
+  const isMajorHub = majorTransitHubs.has(id);
+
+  const transitScore = isDowntownArea ? 9.4 : isMajorHub ? 7.8 : 5.6;
+  const walkScore = isDowntownArea ? 9.2 : id === 'toronto' || id === 'montreal' || id === 'vancouver' ? 8.4 : isMajorHub ? 7.1 : 6.2;
+  const familyScore = isDowntownArea ? 6.8 : price > 950_000 ? 8.8 : 8.5;
+  const spaceScore = isDowntownArea ? 5.2 : !isMajorHub ? 9.1 : 7.6;
+  const valueScore = Math.max(4.0, Math.min(9.6, Number((10.5 - price / 230_000).toFixed(1))));
+
+  return [
+    {
+      key: 'value',
+      label: 'Value for Money',
+      score: valueScore,
+      note:
+        valueScore >= 7.5
+          ? 'Your dollar stretches much further here than in big-city cores.'
+          : valueScore >= 6.0
+          ? 'Middle-of-the-road Canadian pricing for the jobs and shops nearby.'
+          : 'Pricier area — you pay extra for top location and high demand.',
+    },
+    {
+      key: 'family',
+      label: 'Family & Schools',
+      score: familyScore,
+      note: isDowntownArea
+        ? 'Great parks and culture, though most homes are smaller condos.'
+        : 'Quiet streets, parks, and family-sized layouts make it popular with parents.',
+    },
+    {
+      key: 'transit',
+      label: 'Commute & Transit',
+      score: transitScore,
+      note:
+        transitScore >= 8.5
+          ? 'Easy buses, trains, or subway right outside your door.'
+          : transitScore >= 7.0
+          ? 'Good highways and commuter rail/bus links into major job centres.'
+          : 'Mostly a driving town — plan on owning a car for daily errands.',
+    },
+    {
+      key: 'space',
+      label: 'Space & Yards',
+      score: spaceScore,
+      note:
+        spaceScore >= 8.5
+          ? 'Bigger driveways, backyards, and breathing room compared to downtown.'
+          : spaceScore >= 7.0
+          ? 'Healthy mix of family backyards, townhomes, and newer condos.'
+          : 'High-rise living — trade a backyard for short walks to restaurants.',
+    },
+    {
+      key: 'walk',
+      label: 'Walkability & Shops',
+      score: walkScore,
+      note:
+        walkScore >= 8.0
+          ? 'Coffee, groceries, and dining are an easy stroll away.'
+          : 'Main plazas and parks are a short drive or quick bike ride away.',
+    },
+  ];
+}

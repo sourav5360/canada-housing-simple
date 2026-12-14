@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { HelpCircle, X, BookOpen } from 'lucide-react';
+import { t } from '../utils/i18n';
 
 const GLOSSARY_TERMS = [
   {
@@ -42,9 +43,39 @@ const GLOSSARY_TERMS = [
     definition:
       'How many months it would take for every home currently for sale to be bought if zero new listings came onto the market.',
   },
+  {
+    term: 'Accelerated Bi-Weekly',
+    definition:
+      'Paying half your monthly mortgage every 2 weeks (26 times a year), which sneaks in 1 full extra payment each year and shaves years off your loan.',
+  },
+  {
+    term: 'Cap Rate (Capitalization Rate)',
+    definition:
+      'For rental properties: how much profit a home earns per year from rent compared to its price if you bought it with all cash.',
+  },
+  {
+    term: 'Cash-on-Cash Return',
+    definition:
+      'How much leftover yearly cash a rental home puts in your pocket compared to the actual down payment + closing cash you put in.',
+  },
+  {
+    term: 'Status Certificate',
+    definition:
+      'A report card for a condo building that a lawyer checks to make sure the building has enough savings and no surprise repair bills.',
+  },
+  {
+    term: '120-Day Rate Hold',
+    definition:
+      'A free bank promise that locks in today’s mortgage interest rate for 4 months while you shop — if rates drop before closing, you get the lower rate.',
+  },
+  {
+    term: 'Principal vs. Interest',
+    definition:
+      'Principal is the chunk of your payment that actually shrinks what you owe; interest is the fee the bank keeps for lending you the money.',
+  },
 ];
 
-export default function JargonBusterDrawer() {
+export default function JargonBusterDrawer({ lang = 'en' }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -66,7 +97,7 @@ export default function JargonBusterDrawer() {
         className="fixed left-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-full bg-zinc-900 px-3.5 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/25 ring-1 ring-white/10 transition hover:scale-[1.03] hover:bg-zinc-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none sm:left-5 sm:px-4 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
       >
         <HelpCircle className="h-5 w-5" />
-        <span className="hidden sm:inline">Jargon Buster</span>
+        <span className="hidden sm:inline">{t(lang, 'jargonBuster')}</span>
       </button>
 
       {/* Backdrop + Slide-over Sheet */}
@@ -93,7 +124,7 @@ export default function JargonBusterDrawer() {
                     id="jargon-buster-title"
                     className="font-display text-lg font-bold text-zinc-950 dark:text-white"
                   >
-                    Jargon Buster
+                    {t(lang, 'jargonBuster')}
                   </h2>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Confusing Canadian housing words, explained in 1 simple sentence.

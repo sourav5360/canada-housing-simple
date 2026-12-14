@@ -11,6 +11,11 @@ import CompetitionMeter from './components/CompetitionMeter';
 import RoleAdviceTabs from './components/RoleAdviceTabs';
 import PriceTrendChart from './components/PriceTrendChart';
 import AffordabilityCalculator from './components/AffordabilityCalculator';
+import DealCheckerOfferTool from './components/DealCheckerOfferTool';
+import BuyNowVsWaitTool from './components/BuyNowVsWaitTool';
+import MortgagePayoffAccelerator from './components/MortgagePayoffAccelerator';
+import InvestorAnalyzer from './components/InvestorAnalyzer';
+import LifestyleAndChecklist from './components/LifestyleAndChecklist';
 import RentVsBuyWealth from './components/RentVsBuyWealth';
 import CityComparison from './components/CityComparison';
 import NextBigDatesBar from './components/NextBigDatesBar';
@@ -56,8 +61,13 @@ const JUMP_LINKS = [
   { href: '#finder-section', key: 'jumpBudget' },
   { href: '#map-section', key: 'jumpMap' },
   { href: '#listings-explorer-heading', key: 'jumpListings' },
+  { href: '#deal-checker-section', key: 'jumpDeal' },
+  { href: '#buy-vs-wait-section', key: 'jumpBuyWait' },
   { href: '#calculator-section', key: 'jumpCalc' },
+  { href: '#payoff-accelerator-section', key: 'jumpPayoff' },
   { href: '#wealth-section', key: 'jumpWealth' },
+  { href: '#investor-pro-section', key: 'jumpInvestor' },
+  { href: '#pro-lifestyle-checklist', key: 'jumpChecklist' },
   { href: '#city-compare-heading', key: 'jumpCompare' },
 ];
 
@@ -414,6 +424,22 @@ export default function App() {
           onLoadIntoCalculator={handleLoadListingIntoCalculator}
         />
 
+        {/* PRO: "Is This Home a Good Deal?" Price Check & Smart Offer Negotiator */}
+        <DealCheckerOfferTool
+          resolved={resolved}
+          onSendOfferToCalculator={handleLoadListingIntoCalculator}
+          lang={lang}
+        />
+
+        {/* PRO: "Should I Buy Now or Wait 1 Year?" Market Timing Simulator */}
+        <BuyNowVsWaitTool
+          city={city}
+          resolved={resolved}
+          propertyTypeId={selectedPropertyType}
+          rates={ratesData.rates}
+          lang={lang}
+        />
+
         {/* Competition Meter + Role Advice Tabs (w/ Mortgage Renewal Shock Mini-Tool) */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -441,13 +467,21 @@ export default function App() {
           darkMode={darkMode}
         />
 
-        {/* Monthly Calculator (25/30yr, Rate Shock, Hidden Bills) + Closing Cash + FHSA Savings Timeline */}
+        {/* Monthly Calculator (25/30yr, Rate Shock, Hidden Bills, Basement Suite) + Closing Cash + FHSA Timeline */}
         <AffordabilityCalculator
           city={city}
           resolved={resolved}
           propertyTypeId={selectedPropertyType}
           rates={ratesData.rates}
           externalPrice={calculatorExternalPrice}
+          lang={lang}
+        />
+
+        {/* PRO: Mortgage Payoff Accelerator & Lump-Sum Simulator */}
+        <MortgagePayoffAccelerator
+          resolved={resolved}
+          rates={ratesData.rates}
+          darkMode={darkMode}
           lang={lang}
         />
 
@@ -458,6 +492,22 @@ export default function App() {
           propertyTypeId={selectedPropertyType}
           rates={ratesData.rates}
           darkMode={darkMode}
+          lang={lang}
+        />
+
+        {/* PRO: Investment & Rental Cash-Flow Analyzer (Cap Rate, Cash-on-Cash, Total ROI) */}
+        <InvestorAnalyzer
+          city={city}
+          resolved={resolved}
+          propertyTypeId={selectedPropertyType}
+          rates={ratesData.rates}
+          lang={lang}
+        />
+
+        {/* PRO: Area Lifestyle Scorecard & Interactive Home-Buying Readiness Checklist */}
+        <LifestyleAndChecklist
+          city={city}
+          resolved={resolved}
           lang={lang}
         />
 
@@ -476,7 +526,7 @@ export default function App() {
       <Footer lang={lang} />
 
       {/* Floating Jargon Buster */}
-      <JargonBusterDrawer />
+      <JargonBusterDrawer lang={lang} />
     </div>
   );
 }
