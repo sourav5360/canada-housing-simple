@@ -117,16 +117,18 @@ export function detectContractType(text) {
   };
 
   if (/\b(pre-?construction|interim occupancy|tarion|development charge|educational lev|declarant|builder|vendor reserves the right)\b/i.test(lower)) {
-    scores.precon += 4;
+    scores.precon += 7;
   }
   if (/\b(landlord|tenant|monthly rent|residential tenancies|lease agreement|rental unit|security deposit|last month'?s rent)\b/i.test(lower)) {
-    scores.lease += 4;
+    scores.lease += 7;
   }
-  if (/\b(buyer representation|listing agreement|holdover period|multiple representation|brokerage commission|form 300|form 200)\b/i.test(lower)) {
-    scores.bra += 4;
+  if (/\b(buyer representation agreement|listing agreement|holdover period|form 300|form 200|commission shortfall)\b/i.test(lower)) {
+    scores.bra += 7;
+  } else if (/\b(buyer representation|brokerage commission)\b/i.test(lower)) {
+    scores.bra += 3;
   }
-  if (/\b(agreement of purchase and sale|purchase price|chattels|fixtures|completion date|closing date|irrevocable|requisition date|schedule a)\b/i.test(lower)) {
-    scores.purchase += 3;
+  if (/\b(agreement of purchase and sale|purchase price|completion date|closing date|chattels|fixtures|requisition date|schedule a)\b/i.test(lower)) {
+    scores.purchase += 6;
   }
 
   const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
