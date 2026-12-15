@@ -1,16 +1,16 @@
-name: Update Bank of Canada Interest Rates
+name: Daily Rates & Angry Mortgage Feed Update
 
 on:
   schedule:
-    # Runs every weekday (Mon-Fri) at 18:00 UTC
-    - cron: '0 18 * * 1-5'
+    # Runs daily at 18:00 UTC to refresh BoC rates and Ron Butler's latest YouTube episodes
+    - cron: '0 18 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-rates:
+  update-data:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,14 +24,19 @@ jobs:
       - name: Fetch and validate live Bank of Canada rates
         run: node scripts/update-rates.mjs
 
-      - name: Commit and push only if rates.json changed
+      - name: Fetch latest Angry Mortgage YouTube episodes & optional top comments
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/update-ron-butler.mjs
+
+      - name: Commit and push only if data files changed
         run: |
-          if git diff --quiet public/data/rates.json; then
-            echo "No changes to public/data/rates.json — skipping commit."
+          if git diff --quiet public/data/rates.json public/data/ron-butler-feed.json; then
+            echo "No changes to data files — skipping commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/data/rates.json
-            git commit -m "chore(data): update Bank of Canada interest rates"
+            git add public/data/rates.json public/data/ron-butler-feed.json
+            git commit -m "chore(data): daily update of BoC rates & Angry Mortgage YouTube feed"
             git push
           fi

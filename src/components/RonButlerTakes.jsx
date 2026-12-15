@@ -7,6 +7,9 @@ import {
   AlertTriangle,
   Flame,
   Info,
+  PlayCircle,
+  MessageSquare,
+  ThumbsUp,
 } from 'lucide-react';
 import { t } from '../utils/i18n';
 
@@ -144,8 +147,24 @@ const TOPIC_FILTERS = [
   { id: 'buyers', label: 'Buyers & Warnings' },
 ];
 
+function formatCompactViews(views) {
+  const n = Number(views || 0);
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M views`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K views`;
+  return n > 0 ? `${n} views` : '';
+}
+
+function formatShortDate(iso) {
+  if (!iso) return '';
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
+  return d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
 export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
   const [data, setData] = useState(FALLBACK_DATA);
+  const [liveFeed, setLiveFeed] = useState(null);
+  const [showAllVideos, setShowAllVideos] = useState(false);
   const [topic, setTopic] = useState('all');
 
   useEffect(() => {
@@ -160,6 +179,35 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
       .catch(() => {
         // Keep bundled fallback
       });
+
+    async function loadLiveYouTube() {
+      try {
+        const liveRes = await fetch('/api/ron-butler-feed');
+        const ct = liveRes.headers.get('content-type') || '';
+        if (liveRes.ok && ct.includes('application/json')) {
+          const liveJson = await liveRes.json();
+          if (!cancelled && liveJson?.videos?.length) {
+            setLiveFeed(liveJson);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to static daily snapshot below
+      }
+      try {
+        const staticRes = await fetch('/data/ron-butler-feed.json');
+        if (staticRes.ok) {
+          const staticJson = await staticRes.json();
+          if (!cancelled && staticJson?.videos?.length) {
+            setLiveFeed(staticJson);
+          }
+        }
+      } catch {
+        // Ignore if offline before first cache
+      }
+    }
+    loadLiveYouTube();
+
     return () => {
       cancelled = true;
     };
@@ -356,6 +404,127 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
           );
         })}
       </div>
+
+      {/* LIVE DAILY YOUTUBE FEED FROM @angrymortgage */}
+      {liveFeed?.videos?.length ? (
+        <div className="mt-6 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-950/60">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Live Daily YouTube Scan
+                </span>
+                <h3 className="font-display text-sm font-bold text-zinc-950 sm:text-base dark:text-white">
+                  Latest Angry Mortgage Episodes
+                </h3>
+              </div>
+              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                Automatically scans Ron Butler&apos;s official YouTube channel every day for new videos, episode notes, and topic warnings.
+              </p>
+            </div>
+
+            {liveFeed.videos.length > 3 ? (
+              <button
+                type="button"
+                onClick={() => setShowAllVideos((s) => !s)}
+                className="min-h-[34px] rounded-xl border border-zinc-200 bg-white px-3 py-1 text-xs font-semibold text-zinc-700 transition hover:border-emerald-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                {showAllVideos ? 'Show top 3' : `Show all ${liveFeed.videos.length}`}
+              </button>
+            ) : null}
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {(showAllVideos ? liveFeed.videos : liveFeed.videos.slice(0, 3)).map((vid) => (
+              <a
+                key={vid.videoId}
+                href={vid.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col overflow-hidden rounded-xl border border-zinc-200/80 bg-white transition hover:border-emerald-400 hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-500"
+              >
+                <div className="relative aspect-video w-full overflow-hidden bg-zinc-900">
+                  <img
+                    src={vid.thumbnail}
+                    alt={vid.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent" />
+                  <span className="absolute top-2 left-2 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
+                    {formatShortDate(vid.publishedDate)}
+                  </span>
+                  {vid.views > 0 ? (
+                    <span className="absolute right-2 bottom-2 rounded-md bg-zinc-950/80 px-2 py-0.5 text-[10px] font-semibold text-zinc-100 tabular-nums">
+                      {formatCompactViews(vid.views)}
+                    </span>
+                  ) : null}
+                  <PlayCircle className="absolute bottom-2 left-2 h-6 w-6 text-white drop-shadow" />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-3.5">
+                  <div>
+                    <div className="flex flex-wrap gap-1">
+                      {(vid.tags || []).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <h4 className="font-display mt-2 line-clamp-2 text-xs font-bold leading-snug text-zinc-950 group-hover:text-emerald-700 sm:text-sm dark:text-white dark:group-hover:text-emerald-400">
+                      {vid.title}
+                    </h4>
+                    <p className="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                      {vid.summary}
+                    </p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                    <span>Watch on YouTube</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* Live Top Viewer Comments (auto-activates when free YOUTUBE_API_KEY is configured) */}
+          {liveFeed.topComments?.length > 0 ? (
+            <div className="mt-5 border-t border-zinc-200/80 pt-4 dark:border-zinc-800">
+              <div className="flex items-center gap-1.5">
+                <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <h4 className="font-display text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                  Top Viewer Comments on Recent Episodes
+                </h4>
+              </div>
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                {liveFeed.topComments.map((c, idx) => (
+                  <div
+                    key={`${c.videoId}-${idx}`}
+                    className="rounded-xl border border-zinc-200/80 bg-white p-3 text-xs dark:border-zinc-800 dark:bg-zinc-900"
+                  >
+                    <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">&ldquo;{c.text}&rdquo;</p>
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <span className="font-semibold text-zinc-800 dark:text-zinc-200">{c.author}</span>
+                      <span className="inline-flex items-center gap-1 tabular-nums">
+                        <ThumbsUp className="h-3 w-3" />
+                        {c.likes} • {formatShortDate(c.publishedDate)}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <p className="mt-3.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+              <strong>Auto-Scan Active:</strong> New episodes &amp; descriptions refresh automatically every day for $0. To also pull top viewer comments automatically, add a free Google YouTube Data API v3 key named <code className="rounded bg-zinc-200/70 px-1 py-0.5 text-[10px] dark:bg-zinc-800">YOUTUBE_API_KEY</code> in your Cloudflare Pages Environment Variables.
+            </p>
+          )}
+        </div>
+      ) : null}
 
       {/* Clear Independence & Non-Affiliation Disclaimer */}
       <div className="mt-5 flex items-start gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-400">
