@@ -1,12 +1,14 @@
 /**
  * Cloudflare Pages Advanced Mode Worker (_worker.js)
  * Serves:
- *  - GET /api/rates           -> Live Bank of Canada Valet API rates (cached 1 hr at Cloudflare Edge)
- *  - GET /api/ron-butler-feed -> Live daily Angry Mortgage (@angrymortgage) YouTube RSS feed
- *                                + optional Top Viewer Comments when free YOUTUBE_API_KEY env var is set
- *                                (cached 6 hrs at Cloudflare Edge — $0/month forever!)
- *  - POST /api/feedback       -> Saves user feedback permanently into Cloudflare D1 (FEEDBACK_DB)
- *  - Everything else          -> env.ASSETS.fetch(request) (static assets via Cloudflare Pages CDN)
+ *  - GET /api/rates              -> Live Bank of Canada Valet API rates (cached 1 hr at Cloudflare Edge)
+ *  - GET /api/commentators-feed  -> Live daily YouTube RSS scan of 5 top Canadian real estate commentators
+ *                                   (Ron Butler, Tom Storey, Move Smartly / John Pasalis, Owen Bigland, Brad McCallum)
+ *                                   + optional Top Viewer Comments when free YOUTUBE_API_KEY env var is set
+ *                                   (cached 6 hrs at Cloudflare Edge — $0/month forever!)
+ *  - GET /api/ron-butler-feed    -> Alias returning the same live feed filtered/compatible for Ron Butler
+ *  - POST /api/feedback          -> Saves user feedback permanently into Cloudflare D1 (FEEDBACK_DB)
+ *  - Everything else             -> env.ASSETS.fetch(request)
  */
 
 const ENDPOINTS = {
@@ -16,8 +18,54 @@ const ENDPOINTS = {
   uninsuredMortgages: 'https://www.bankofcanada.ca/valet/observations/V122667786,V122667782/json?recent=2',
 };
 
-const ANGRY_MORTGAGE_CHANNEL_ID = 'UC8vl-_vvvf7VZcxKPJ-v-Xg';
-const ANGRY_MORTGAGE_RSS = `https://www.youtube.com/feeds/videos.xml?channel_id=${ANGRY_MORTGAGE_CHANNEL_ID}`;
+const COMMENTATOR_CHANNELS = [
+  {
+    id: 'ron-butler',
+    name: 'Ron Butler',
+    channelTitle: 'Angry Mortgage Podcast',
+    region: 'National Mortgages & Ontario',
+    stance: 'Blunt Mortgage Realist',
+    channelId: 'UC8vl-_vvvf7VZcxKPJ-v-Xg',
+    channelUrl: 'https://www.youtube.com/@angrymortgage',
+  },
+  {
+    id: 'tom-storey',
+    name: 'Tom Storey',
+    channelTitle: 'Tom Storey',
+    region: 'Toronto & GTA',
+    stance: 'Data-First GTA Analyst',
+    channelId: 'UCCtAWwBphu0Wh5I4ErLJVKg',
+    channelUrl: 'https://www.youtube.com/@TomStorey',
+  },
+  {
+    id: 'move-smartly',
+    name: 'John Pasalis',
+    channelTitle: 'Move Smartly',
+    region: 'GTA / Ontario Data & Condos',
+    stance: 'Research & Condo Analyst',
+    channelId: 'UCXJ4bggy2Mc1gF7X2IwPMmA',
+    channelUrl: 'https://www.youtube.com/@MoveSmartly',
+  },
+  {
+    id: 'owen-bigland',
+    name: 'Owen Bigland',
+    channelTitle: 'Owen Bigland',
+    region: 'Vancouver & BC',
+    stance: 'West Coast Market Tracker',
+    channelId: 'UCC-tgdyvEjcTFpRcPn-9uFw',
+    channelUrl: 'https://www.youtube.com/@OwenBigland',
+  },
+  {
+    id: 'brad-mccallum',
+    name: 'Brad McCallum',
+    channelTitle: 'Brad McCallum — Calgary',
+    region: 'Calgary & Alberta',
+    stance: 'Alberta / Calgary Specialist',
+    channelId: 'UCvyPq6HwC332dfjW8DPuoKQ',
+    channelUrl: 'https://www.youtube.com/@BradMcCallum',
+  },
+];
+
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 async function fetchJson(url) {
@@ -30,6 +78,21 @@ async function fetchJson(url) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchText(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { Accept: 'application/atom+xml, application/xml, text/xml' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
   } finally {
     clearTimeout(timer);
   }
@@ -133,16 +196,30 @@ function extractTag(block, tag) {
   return m ? decodeXmlEntities(m[1]).trim() : '';
 }
 
-function classifyVideo(title, description) {
+function classifyVideo(title, description, region) {
   const hay = `${title} ${description}`.toLowerCase();
   const tags = [];
   if (/\b(rate|bond|boc|bank of canada|fixed|variable|mortgage rate)\b/.test(hay)) tags.push('Interest Rates');
   if (/\b(condo|pre-?con|developer|tower|assignment)\b/.test(hay)) tags.push('Condos & Pre-Con');
-  if (/\b(ontario|toronto|gta|brampton|mississauga|vancouver|bc)\b/.test(hay)) tags.push('Ontario / GTA');
+  if (/\b(ontario|toronto|gta|brampton|mississauga)\b/.test(hay)) tags.push('Ontario / GTA');
+  if (/\b(vancouver|bc|surrey|burnaby)\b/.test(hay)) tags.push('Vancouver / BC');
+  if (/\b(calgary|alberta|edmonton)\b/.test(hay)) tags.push('Calgary / AB');
   if (/\b(renewal|renew|payment shock|amortization|delinquen|power of sale)\b/.test(hay)) tags.push('Renewals & Stress');
-  if (/\b(crash|bad|disaster|worse|drop|fall|recession|unemployment|economy)\b/.test(hay)) tags.push('Market Warning');
-  if (tags.length === 0) tags.push('Housing Update');
+  if (/\b(crash|bad|disaster|worse|drop|fall|overpay|inflated|warning|unfortunate)\b/.test(hay)) tags.push('Caution');
+  if (/\b(buyer'?s market|opportunity|deal|builder|guide|right property)\b/.test(hay)) tags.push('Buyer Tip');
+  if (tags.length === 0) tags.push(region.split(' ')[0] || 'Housing');
   return tags.slice(0, 3);
+}
+
+function detectVideoTone(title, description) {
+  const hay = `${title} ${description}`.toLowerCase();
+  if (/\b(crash|bad|disaster|worse|overpay|inflated|warning|nuts|unfortunate|drop|fall|trap|shock)\b/.test(hay)) {
+    return 'cautious';
+  }
+  if (/\b(buyer'?s market|opportunity|new builder|deal|rebound|recovery|best)\b/.test(hay)) {
+    return 'opportunity';
+  }
+  return 'balanced';
 }
 
 function isLowSignalShortTitle(title, description) {
@@ -153,16 +230,16 @@ function isLowSignalShortTitle(title, description) {
   return clean.length < 14;
 }
 
-function cleanSummary(desc) {
+function cleanSummary(desc, channelTitle) {
   const normalized = String(desc || '')
     .replace(/https?:\/\/\S+/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  if (!normalized) return 'Watch this episode directly on the Angry Mortgage Podcast YouTube channel for Ron Butler’s full breakdown.';
-  return normalized.length > 180 ? `${normalized.slice(0, 177).trim()}...` : normalized;
+  if (!normalized) return `Watch this episode directly on ${channelTitle} on YouTube for the full breakdown.`;
+  return normalized.length > 175 ? `${normalized.slice(0, 172).trim()}...` : normalized;
 }
 
-function parseYouTubeRss(xmlText) {
+function parseChannelRss(xmlText, channel) {
   const entries = [...xmlText.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)].map((m) => m[1]);
   const allVideos = entries
     .map((block) => {
@@ -175,41 +252,54 @@ function parseYouTubeRss(xmlText) {
       if (!videoId || !title) return null;
       return {
         videoId,
+        commentatorId: channel.id,
+        commentatorName: channel.name,
+        channelTitle: channel.channelTitle,
+        region: channel.region,
         title,
         url: `https://www.youtube.com/watch?v=${videoId}`,
         thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
         published,
         publishedDate: published ? published.slice(0, 10) : '',
         views,
-        summary: cleanSummary(description),
+        summary: cleanSummary(description, channel.channelTitle),
         hasRichDescription: description.length >= 25,
-        tags: classifyVideo(title, description),
+        tags: classifyVideo(title, description, channel.region),
+        tone: detectVideoTone(title, description),
         lowSignalShort: isLowSignalShortTitle(title, description),
       };
     })
     .filter(Boolean);
 
-  // Prefer full episodes & titled segments over untitled date-only shorts
   const primary = allVideos.filter((v) => !v.lowSignalShort);
-  const selected = (primary.length >= 4 ? primary : allVideos).slice(0, 6);
+  const selected = (primary.length >= 2 ? primary : allVideos).slice(0, 4);
   return selected.map(({ lowSignalShort, ...rest }) => rest);
 }
 
-async function fetchTopYouTubeComments(videos, apiKey) {
+async function fetchTopCommentsAcrossChannels(videos, apiKey) {
   if (!apiKey) return [];
-  const targets = videos.filter((v) => v.hasRichDescription).slice(0, 2);
-  const picks = targets.length > 0 ? targets : videos.slice(0, 2);
+  // Pick the newest rich episode from each commentator (up to 5 channels = 5 cheap API calls)
+  const seen = new Set();
+  const picks = [];
+  for (const v of videos) {
+    if (!seen.has(v.commentatorId)) {
+      seen.add(v.commentatorId);
+      picks.push(v);
+    }
+  }
 
   const results = await Promise.allSettled(
     picks.map(async (vid) => {
       const url = `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${encodeURIComponent(
         vid.videoId
-      )}&order=relevance&maxResults=3&textFormat=plainText&key=${encodeURIComponent(apiKey)}`;
+      )}&order=relevance&maxResults=2&textFormat=plainText&key=${encodeURIComponent(apiKey)}`;
       const json = await fetchJson(url);
       return (json.items || []).map((item) => {
         const top = item?.snippet?.topLevelComment?.snippet;
         const text = String(top?.textDisplay || '').replace(/\s+/g, ' ').trim();
         return {
+          commentatorId: vid.commentatorId,
+          commentatorName: vid.commentatorName,
           videoId: vid.videoId,
           videoTitle: vid.title,
           author: top?.authorDisplayName || 'YouTube Viewer',
@@ -226,42 +316,57 @@ async function fetchTopYouTubeComments(videos, apiKey) {
     .flatMap((r) => r.value)
     .filter((c) => c.text.length >= 15)
     .sort((a, b) => b.likes - a.likes)
-    .slice(0, 5);
+    .slice(0, 8);
 }
 
-async function handleRonButlerFeed(request, env, ctx) {
+async function handleCommentatorsFeed(request, env, ctx, ronOnly = false) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL('/api/ron-butler-feed', request.url).toString(), { method: 'GET' });
+  const cachePath = ronOnly ? '/api/ron-butler-feed' : '/api/commentators-feed';
+  const cacheKey = new Request(new URL(cachePath, request.url).toString(), { method: 'GET' });
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    let xmlText = '';
-    try {
-      const res = await fetch(ANGRY_MORTGAGE_RSS, {
-        signal: controller.signal,
-        headers: { Accept: 'application/atom+xml, application/xml, text/xml' },
-      });
-      if (!res.ok) throw new Error(`YouTube RSS HTTP ${res.status}`);
-      xmlText = await res.text();
-    } finally {
-      clearTimeout(timer);
+    const targetChannels = ronOnly ? [COMMENTATOR_CHANNELS[0]] : COMMENTATOR_CHANNELS;
+    const settled = await Promise.allSettled(
+      targetChannels.map(async (ch) => {
+        const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${ch.channelId}`);
+        return { channel: ch, videos: parseChannelRss(xml, ch) };
+      })
+    );
+
+    const videos = settled
+      .filter((r) => r.status === 'fulfilled')
+      .flatMap((r) => r.value.videos)
+      .sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+
+    if (videos.length === 0) {
+      throw new Error('Could not retrieve any commentator YouTube feeds');
     }
 
-    const videos = parseYouTubeRss(xmlText);
     const hasCommentsKey = Boolean(env?.YOUTUBE_API_KEY);
     const topComments = hasCommentsKey
-      ? await fetchTopYouTubeComments(videos, env.YOUTUBE_API_KEY)
+      ? await fetchTopCommentsAcrossChannels(videos, env.YOUTUBE_API_KEY)
       : [];
 
+    const toneCounts = {
+      cautious: videos.filter((v) => v.tone === 'cautious').length,
+      balanced: videos.filter((v) => v.tone === 'balanced').length,
+      opportunity: videos.filter((v) => v.tone === 'opportunity').length,
+    };
+
     const payload = {
-      channelTitle: 'Angry Mortgage Podcast (Ron Butler)',
-      channelId: ANGRY_MORTGAGE_CHANNEL_ID,
-      channelUrl: 'https://www.youtube.com/@angrymortgage',
       fetchedAt: new Date().toISOString(),
       commentsEnabled: hasCommentsKey,
+      channels: targetChannels.map(({ id, name, channelTitle, region, stance, channelUrl }) => ({
+        id,
+        name,
+        channelTitle,
+        region,
+        stance,
+        channelUrl,
+      })),
+      toneCounts,
       videos,
       topComments,
     };
@@ -269,7 +374,7 @@ async function handleRonButlerFeed(request, env, ctx) {
     const response = Response.json(payload, {
       status: 200,
       headers: {
-        // Auto-refreshes every 6 hours at the Cloudflare Edge (4x/day for $0/month!)
+        // Auto-refreshes every 6 hours at Cloudflare Edge (4x/day for $0/month!)
         'Cache-Control': 'public, max-age=1800, s-maxage=21600, stale-while-revalidate=86400',
       },
     });
@@ -279,9 +384,9 @@ async function handleRonButlerFeed(request, env, ctx) {
     }
     return response;
   } catch (err) {
-    console.error(JSON.stringify({ event: 'ron_butler_feed_error', message: err instanceof Error ? err.message : String(err) }));
+    console.error(JSON.stringify({ event: 'commentators_feed_error', message: err instanceof Error ? err.message : String(err) }));
     return Response.json(
-      { error: err instanceof Error ? err.message : 'Unable to fetch Angry Mortgage YouTube feed' },
+      { error: err instanceof Error ? err.message : 'Unable to fetch Canadian real estate YouTube feeds' },
       { status: 502, headers: { 'Cache-Control': 'no-store' } }
     );
   }
@@ -351,8 +456,12 @@ export default {
       return handleRates(request, ctx);
     }
 
+    if (url.pathname === '/api/commentators-feed' && request.method === 'GET') {
+      return handleCommentatorsFeed(request, env, ctx, false);
+    }
+
     if (url.pathname === '/api/ron-butler-feed' && request.method === 'GET') {
-      return handleRonButlerFeed(request, env, ctx);
+      return handleCommentatorsFeed(request, env, ctx, true);
     }
 
     if (url.pathname === '/api/feedback' && request.method === 'POST') {

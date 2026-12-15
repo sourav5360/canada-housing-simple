@@ -24,19 +24,19 @@ jobs:
       - name: Fetch and validate live Bank of Canada rates
         run: node scripts/update-rates.mjs
 
-      - name: Fetch latest Angry Mortgage YouTube episodes & optional top comments
+      - name: Fetch latest Canadian real estate commentators YouTube feeds & optional top comments
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: node scripts/update-ron-butler.mjs
+        run: node scripts/update-commentators.mjs
 
       - name: Commit and push only if data files changed
         run: |
-          if git diff --quiet public/data/rates.json public/data/ron-butler-feed.json; then
+          if git diff --quiet public/data/rates.json public/data/commentators-feed.json; then
             echo "No changes to data files — skipping commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/data/rates.json public/data/ron-butler-feed.json
-            git commit -m "chore(data): daily update of BoC rates & Angry Mortgage YouTube feed"
+            git add public/data/rates.json public/data/commentators-feed.json
+            git commit -m "chore(data): daily update of BoC rates & Canadian commentators feed"
             git push
           fi
