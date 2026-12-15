@@ -16,6 +16,7 @@ import HouseTourCompare from './components/HouseTourCompare';
 import BuyNowVsWaitTool from './components/BuyNowVsWaitTool';
 import MortgagePayoffAccelerator from './components/MortgagePayoffAccelerator';
 import ContractRedFlagScanner from './components/ContractRedFlagScanner';
+import RonButlerTakes from './components/RonButlerTakes';
 import InvestorAnalyzer from './components/InvestorAnalyzer';
 import SellerAndBreakTools from './components/SellerAndBreakTools';
 import LifestyleAndChecklist from './components/LifestyleAndChecklist';
@@ -255,6 +256,16 @@ export default function App() {
     }, 60);
   };
 
+  const handleJumpToTool = (targetTab, anchorId) => {
+    if (activeTab !== targetTab && activeTab !== 'all') {
+      setActiveTab(targetTab);
+    }
+    setTimeout(() => {
+      const el = document.getElementById(anchorId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   const handleInstallClick = async () => {
     if (!installPrompt) return;
     installPrompt.prompt();
@@ -446,6 +457,13 @@ export default function App() {
               propertyTypeId={selectedPropertyType}
               history={resolved.history5Year}
               darkMode={darkMode}
+            />
+
+            {/* Ron Butler's Reality Check (Predictions & Sayings) */}
+            <RonButlerTakes
+              city={city}
+              onJumpToTool={handleJumpToTool}
+              lang={lang}
             />
           </>
         ) : null}

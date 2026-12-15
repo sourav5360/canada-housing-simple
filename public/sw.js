@@ -4,8 +4,8 @@
  *   and the last-loaded numbers still display cleanly when offline
  */
 
-const SHELL_CACHE = 'ca-housing-shell-v14';
-const DATA_CACHE = 'ca-housing-data-v14';
+const SHELL_CACHE = 'ca-housing-shell-v15';
+const DATA_CACHE = 'ca-housing-data-v15';
 
 const PRECACHE_URLS = [
   '/',
@@ -17,6 +17,7 @@ const PRECACHE_URLS = [
   '/icons/apple-touch-icon.png',
   '/data/rates.json',
   '/data/housing.json',
+  '/data/ron-butler.json',
 ];
 
 self.addEventListener('install', (event) => {
