@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { WifiOff, LayoutDashboard, Calculator, Sparkles, Briefcase, Layers } from 'lucide-react';
+import { WifiOff, LayoutDashboard, Calculator, Sparkles, FileSearch, Briefcase, Layers } from 'lucide-react';
 import Header from './components/Header';
 import MarketWeatherHero from './components/MarketWeatherHero';
 import KpiCards from './components/KpiCards';
@@ -15,6 +15,7 @@ import DealCheckerOfferTool from './components/DealCheckerOfferTool';
 import HouseTourCompare from './components/HouseTourCompare';
 import BuyNowVsWaitTool from './components/BuyNowVsWaitTool';
 import MortgagePayoffAccelerator from './components/MortgagePayoffAccelerator';
+import ContractRedFlagScanner from './components/ContractRedFlagScanner';
 import InvestorAnalyzer from './components/InvestorAnalyzer';
 import SellerAndBreakTools from './components/SellerAndBreakTools';
 import LifestyleAndChecklist from './components/LifestyleAndChecklist';
@@ -31,12 +32,13 @@ const CACHE_KEY_HOUSING = 'chp-cached-housing-v5';
 const WATCHLIST_KEY = 'chp-watchlist-v1';
 const LANG_KEY = 'chp-lang-v1';
 const VALID_PROPERTY_IDS = new Set(PROPERTY_TYPES.map((p) => p.id));
-const VALID_TABS = new Set(['overview', 'buy', 'pro', 'own', 'all']);
+const VALID_TABS = new Set(['overview', 'buy', 'pro', 'contract', 'own', 'all']);
 
 const WORKSPACE_TABS = [
   { id: 'overview', key: 'wsOverview', icon: LayoutDashboard },
   { id: 'buy', key: 'wsBuy', icon: Calculator },
   { id: 'pro', key: 'wsPro', icon: Sparkles },
+  { id: 'contract', key: 'wsContract', icon: FileSearch },
   { id: 'own', key: 'wsOwn', icon: Briefcase },
   { id: 'all', key: 'wsAll', icon: Layers },
 ];
@@ -387,11 +389,11 @@ export default function App() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(id)}
-                  className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 ${
+                  className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-3.5 ${
                     isActive
                       ? 'bg-zinc-900 text-white shadow-xs dark:bg-emerald-500 dark:text-zinc-950'
                       : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white'
-                  } ${id === 'all' ? 'col-span-2 sm:col-span-1' : ''}`}
+                  }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <span>{t(lang, key)}</span>
@@ -552,7 +554,12 @@ export default function App() {
           </>
         ) : null}
 
-        {/* TAB 4: OWN / SELL / INVEST (or View All) */}
+        {/* TAB 4: CONTRACT RED-FLAG & LOOPHOLE SCANNER (or View All) */}
+        {activeTab === 'contract' || activeTab === 'all' ? (
+          <ContractRedFlagScanner lang={lang} />
+        ) : null}
+
+        {/* TAB 5: OWN / SELL / INVEST (or View All) */}
         {activeTab === 'own' || activeTab === 'all' ? (
           <>
             {/* PRO: Home Seller & Move-Up Net Cash + "Should I Break My Mortgage Early?" Penalty Checker */}

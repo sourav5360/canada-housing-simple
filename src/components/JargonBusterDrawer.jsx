@@ -83,6 +83,21 @@ const GLOSSARY_TERMS = [
     definition:
       'The real pile of cash left in your bank account after selling your home and paying off your old mortgage, Realtor fees, sales tax, and lawyer.',
   },
+  {
+    term: 'Schedule A',
+    definition:
+      'The custom fine-print page attached to a Canadian real estate offer where extra conditions, warranties, or sneaky loopholes are written.',
+  },
+  {
+    term: 'Chattels vs. Fixtures',
+    definition:
+      'Fixtures are bolted down (like cabinets) and stay with the house; chattels can be unplugged (like fridges and washers) and must be written in the contract to stay.',
+  },
+  {
+    term: 'Cooling-Off Period',
+    definition:
+      'A short legal window (such as 10 days on new Ontario condos) where you can cancel a contract and get your deposit back after a lawyer reviews it.',
+  },
 ];
 
 export default function JargonBusterDrawer({ lang = 'en' }) {
