@@ -52,13 +52,28 @@ All resale stats live in `public/data/housing.json` (`cities -> [cityId] -> { st
 
 ---
 
-## Connect to GitHub for Automatic Deploys (Optional — 2 Minutes)
+## Edit From Any PC (GitHub + Auto-Deploy)
 
-This folder is already initialized as a Git repo on `main`. To push to GitHub:
+This project is hosted on GitHub at **https://github.com/sourav5360/canada-housing-simple**.
 
+### Clone on Any New PC
 ```bash
-git remote add origin https://github.com/<your-username>/canada-housing-simple.git
-git push -u origin main
+git clone https://github.com/sourav5360/canada-housing-simple.git
+cd canada-housing-simple
+npm install
+npm run dev
 ```
 
-Then in Cloudflare Dashboard → **Workers & Pages** → **canada-housing-simple** → connect your GitHub repo (`npm run build` / `dist`), and in GitHub **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions** so `.github/workflows/update-data.yml` keeps `public/data/rates.json` updated every weekday at 18:00 UTC.
+### Save & Push Changes From Any PC
+```bash
+git add .
+git commit -m "Update monthly housing stats"
+git push
+```
+
+> **Tip:** You can also edit `public/data/housing.json` or `public/data/ron-butler.json` directly in your web browser on GitHub.com (click the pencil icon → **Commit changes**) from any phone, tablet, or computer!
+
+### Connect Auto-Deploy on Cloudflare Pages (Optional — 1 Minute)
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **`canada-housing-simple`** (or create a Git-connected Pages project).
+2. Connect **`sourav5360/canada-housing-simple`** (`main` branch, build command `npm run build`, output directory `dist`).
+3. Bind your free D1 database `canada-housing-feedback` as `FEEDBACK_DB` (and optionally add a free `YOUTUBE_API_KEY` secret for live YouTube viewer comments). Every `git push` from any PC will auto-deploy in ~30 seconds!
