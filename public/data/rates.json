@@ -1,14 +1,14 @@
 {
   "source": "Bank of Canada (Valet API)",
   "sourceUrl": "https://www.bankofcanada.ca/valet/docs",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-16",
   "rates": {
     "policyRate": {
       "series": "V39079",
       "label": "Bank of Canada Policy Rate",
       "value": 2.75,
       "previousValue": 2.5,
-      "date": "2026-12-10"
+      "date": "2026-12-15"
     },
     "primeRate": {
       "series": "V80691311",
@@ -22,21 +22,21 @@
       "label": "5-Year Posted Mortgage Rate",
       "value": 6.19,
       "previousValue": 6.19,
-      "date": "2026-12-09"
+      "date": "2026-12-16"
     },
     "fixedFiveYear": {
       "series": "V122667786",
       "label": "Typical 5-Year Fixed Mortgage",
-      "value": 4.66,
+      "value": 4.73,
       "previousValue": 4.66,
-      "date": "2026-09-01"
+      "date": "2026-10-01"
     },
     "variableFiveYear": {
       "series": "V122667782",
       "label": "Typical 5-Year Variable Mortgage",
-      "value": 3.89,
+      "value": 4.02,
       "previousValue": 3.89,
-      "date": "2026-09-01"
+      "date": "2026-10-01"
     }
   }
 }
