@@ -4,8 +4,8 @@
  *   and the last-loaded numbers still display cleanly when offline
  */
 
-const SHELL_CACHE = 'ca-housing-shell-v17';
-const DATA_CACHE = 'ca-housing-data-v17';
+const SHELL_CACHE = 'ca-housing-shell-v18';
+const DATA_CACHE = 'ca-housing-data-v18';
 
 const PRECACHE_URLS = [
   '/',
