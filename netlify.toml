@@ -1,6 +1,28 @@
+# Netlify mirror of the Cloudflare Pages deployment.
+# If this site is connected to GitHub in Netlify, every push/merge to main
+# auto-deploys here too (including the daily data-update workflow commits).
 [build]
-  command = "npm run build"
+  # Repo uses bun.lock (no package-lock.json) — install frozen, build with Bun.
+  command = "bun install --frozen-lockfile && bun run build"
   publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/sw.js"
@@ -17,6 +39,22 @@
   for = "/data/*"
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
+
+# API routes must win over the SPA fallback below.
+# /api/rates is served by netlify/functions/rates.mjs (live Bank of Canada).
+# Other /api/* paths (feedback, commentators-feed) have no Netlify function:
+# return a real 404 so the frontend falls back honestly — feedback to
+# Netlify Forms (POST /), commentators to the daily static snapshot —
+# instead of the SPA fallback returning index.html with HTTP 200.
+[[redirects]]
+  from = "/api/rates"
+  to = "/.netlify/functions/rates"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/index.html"
+  status = 404
 
 [[redirects]]
   from = "/*"

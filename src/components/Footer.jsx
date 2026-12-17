@@ -25,7 +25,12 @@ export default function Footer({ lang = 'en' }) {
         body,
       });
 
-      if (res.status === 404 || res.status === 405) {
+      // Cloudflare answers /api/feedback with JSON (D1). On Netlify there is
+      // no such function, so a non-JSON reply (e.g. the SPA fallback serving
+      // index.html with HTTP 200) means nothing was saved — fall back to
+      // Netlify Forms instead of falsely reporting success.
+      const apiContentType = res.headers.get('content-type') || '';
+      if (!apiContentType.includes('application/json')) {
         res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
