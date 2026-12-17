@@ -104,6 +104,11 @@ export default function App() {
     const saved = readCachedJson(WATCHLIST_KEY);
     return Array.isArray(saved) ? saved : DEFAULT_WATCHLIST;
   });
+  // True only until the visitor saves/removes a town themselves, so the
+  // pre-seeded towns are honestly labelled as an example, not "yours".
+  const [isExampleWatchlist, setIsExampleWatchlist] = useState(
+    () => typeof window === 'undefined' || !Array.isArray(readCachedJson(WATCHLIST_KEY))
+  );
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -320,6 +325,7 @@ export default function App() {
   );
 
   const handleToggleSaveCurrent = () => {
+    setIsExampleWatchlist(false);
     setWatchlist((prev) => {
       const exists = prev.some((w) => w.cityId === city.id && w.areaId === resolved.areaId);
       if (exists) {
@@ -330,6 +336,7 @@ export default function App() {
   };
 
   const handleRemoveWatchlistItem = (cId, aId) => {
+    setIsExampleWatchlist(false);
     setWatchlist((prev) => prev.filter((w) => !(w.cityId === cId && w.areaId === aId)));
   };
 
@@ -354,6 +361,7 @@ export default function App() {
         lang={lang}
         onToggleLang={() => setLang((l) => (l === 'en' ? 'fr' : 'en'))}
         watchlist={watchlist}
+        isExampleWatchlist={isExampleWatchlist}
         isCurrentSaved={isCurrentSaved}
         onToggleSaveCurrent={handleToggleSaveCurrent}
         onRemoveWatchlistItem={handleRemoveWatchlistItem}
@@ -372,7 +380,7 @@ export default function App() {
         </div>
       ) : null}
 
-      <main className="mx-auto max-w-6xl space-y-6 px-3.5 pt-6 pb-6 sm:space-y-8 sm:px-6 sm:pt-7 lg:px-8 2xl:max-w-7xl">
+      <main className="mx-auto max-w-6xl space-y-6 px-3.5 pt-6 pb-24 sm:space-y-8 sm:px-6 sm:pt-7 sm:pb-10 lg:px-8 2xl:max-w-7xl">
         {/* Market Weather Report */}
         <MarketWeatherHero
           city={city}
@@ -388,7 +396,7 @@ export default function App() {
           <div
             role="tablist"
             aria-label="Real estate workspace sections"
-            className="grid grid-cols-2 gap-1.5 rounded-2xl border border-zinc-200/90 bg-white p-1.5 shadow-xs sm:flex sm:flex-wrap sm:items-center dark:border-zinc-800 dark:bg-zinc-900"
+            className="sticky top-2 z-20 grid grid-cols-2 gap-1.5 rounded-2xl border border-zinc-200/90 bg-white/95 p-1.5 shadow-xs backdrop-blur-md sm:flex sm:flex-wrap sm:items-center dark:border-zinc-800 dark:bg-zinc-900/95"
           >
             {WORKSPACE_TABS.map(({ id, key, icon: Icon }) => {
               const isActive = activeTab === id;
@@ -471,7 +479,7 @@ export default function App() {
         {/* TAB 2: BUY & BUDGET (or View All) */}
         {activeTab === 'buy' || activeTab === 'all' ? (
           <>
-            {/* Reverse Budget Finder + 155-Town Smart Screener */}
+            {/* Reverse Budget Finder + 154-Town Smart Screener */}
             <AffordabilityFinder
               cities={housingData.cities}
               currentCity={city}

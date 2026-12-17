@@ -515,7 +515,7 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
             ))}
           </div>
 
-          {/* Live Top Viewer Comments (auto-activates across all 5 channels when free YOUTUBE_API_KEY is added) */}
+          {/* Live Top Viewer Comments across all 5 channels */}
           {filteredComments.length > 0 ? (
             <div className="mt-5 border-t border-zinc-200/80 pt-4 dark:border-zinc-800">
               <div className="flex items-center gap-1.5">
@@ -546,7 +546,7 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
             </div>
           ) : (
             <p className="mt-3.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              <strong>Auto-Scan Active:</strong> New episodes &amp; descriptions from all 5 commentators refresh automatically every day for $0. Want top viewer comments from all 5 channels too? Add a free Google YouTube Data API v3 key named <code className="rounded bg-zinc-200/70 px-1 py-0.5 text-[10px] dark:bg-zinc-800">YOUTUBE_API_KEY</code> in Cloudflare Pages Environment Variables.
+              New episodes &amp; descriptions from all 5 commentators refresh automatically every day. Tap any video above to watch it and read viewer comments on YouTube.
             </p>
           )}
         </div>

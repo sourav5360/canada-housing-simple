@@ -11,7 +11,7 @@ import {
 import { t } from '../utils/i18n';
 
 const SMART_FILTERS = [
-  { id: 'all', label: 'All 155 Towns' },
+  { id: 'all', label: 'All 154 Towns' },
   { id: 'under500', label: 'Under $500K' },
   { id: 'under750', label: 'Under $750K' },
   { id: 'under900', label: 'Under $900K' },
@@ -104,7 +104,7 @@ export default function AffordabilityFinder({
       .sort((a, b) => a.price - b.price);
   }, [currentCity, selectedPropertyType, maxResult.maxHomePrice]);
 
-  // Screener results across all 155 cities/towns
+  // Screener results across all 154 cities/towns (data also has a Canada-wide aggregate)
   const screenerRows = useMemo(() => {
     let list = allCityRows.filter((r) => {
       if (provinceFilter !== 'ALL' && r.provinceCode !== provinceFilter) return false;
@@ -153,7 +153,7 @@ export default function AffordabilityFinder({
               {t(lang, 'finderTitle')}
             </h2>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              Start with your paycheck to see what you can afford, or filter all 154 Canadian cities and small towns in one tap.
+              Start with your paycheque to see what you can afford, or filter all 154 Canadian cities and small towns in one tap.
             </p>
           </div>
         </div>
@@ -359,7 +359,7 @@ export default function AffordabilityFinder({
           ) : null}
         </div>
       ) : (
-        /* TAB 2: FIND MY TOWN SMART SCREENER (All 155 Cities & Small Towns) */
+        /* TAB 2: FIND MY TOWN SMART SCREENER (All 154 Cities & Small Towns) */
         <div className="mt-6 space-y-5">
           {/* 1-Tap Smart Filter Chips */}
           <div>

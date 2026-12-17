@@ -526,7 +526,17 @@ export function analyzeRealEstateContract(rawText, overrideType = 'auto') {
     summary = `This contract has ${redCount + amberCount} item${redCount + amberCount === 1 ? '' : 's'} to tighten up or ask your realtor/lawyer about before signing.`;
   }
 
-  const lawyerQuestions = findings.map((f) => f.question).filter(Boolean);
+  // De-duplicate: the waiver red flag and the missing-lawyer-review check
+  // ask for the same solicitor-review condition, so keep only one.
+  const hasWaiverFinding = findings.some((f) => f.id === 'waiver-cooling-off');
+  const lawyerQuestions = [
+    ...new Set(
+      findings
+        .filter((f) => !(hasWaiverFinding && f.id === 'lawyer-review-condition-missing'))
+        .map((f) => f.question)
+        .filter(Boolean)
+    ),
+  ];
 
   return {
     detectedType,

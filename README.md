@@ -6,7 +6,7 @@ A production-ready, mobile-responsive **Progressive Web App (PWA)** built with *
 
 ## Highlights
 - **Live Bank of Canada Interest Rates (`/api/rates` + Weekday Backup):** Fetches Policy Rate, Prime Rate, 5-Year Posted Rate, and Uninsured 5-Year Fixed & Variable Mortgage Rates directly from the free **Bank of Canada Valet API**, cached at the Cloudflare Edge with a static fallback in `public/data/rates.json`.
-- **155 Canadian Markets & 465+ Neighbourhoods:** Covers all 10 provinces & 3 territories — including all 13 Brampton TRREB communities, Toronto, Mississauga, Caledon, Tottenham, Alliston, Barrie, Ottawa, Calgary, Vancouver, Montreal, Halifax, and small commuter towns — with typo-forgiving fuzzy search.
+- **154 Canadian Markets & 465+ Neighbourhoods:** Covers all 10 provinces & 3 territories — including all 13 Brampton TRREB communities, Toronto, Mississauga, Caledon, Tottenham, Alliston, Barrie, Ottawa, Calgary, Vancouver, Montreal, Halifax, and small commuter towns — with typo-forgiving fuzzy search.
 - **Plain-English ELI5 Tools:**
   - Market Weather Report (Green / Amber / Red) & 4 Big Numbers with live rate-change badges
   - "What Can I Afford?" Reverse Canadian Stress-Test Budget Finder & 154-Town Smart Screener
