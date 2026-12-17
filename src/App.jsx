@@ -106,9 +106,17 @@ export default function App() {
   });
   // True only until the visitor saves/removes a town themselves, so the
   // pre-seeded towns are honestly labelled as an example, not "yours".
-  const [isExampleWatchlist, setIsExampleWatchlist] = useState(
-    () => typeof window === 'undefined' || !Array.isArray(readCachedJson(WATCHLIST_KEY))
-  );
+  const [isExampleWatchlist, setIsExampleWatchlist] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = readCachedJson(WATCHLIST_KEY);
+    if (!Array.isArray(saved)) return true;
+    // Earlier visits persisted the untouched default trio to localStorage;
+    // an exact match is still the example, not a visitor-chosen watchlist.
+    return (
+      saved.length === DEFAULT_WATCHLIST.length &&
+      saved.every((w, i) => w?.cityId === DEFAULT_WATCHLIST[i].cityId && w?.areaId === DEFAULT_WATCHLIST[i].areaId)
+    );
+  });
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -392,11 +400,11 @@ export default function App() {
         />
 
         {/* Pro Workspace View Switcher (Wealthsimple-style clean tabs) */}
-        <section aria-label="Choose workspace view" className="no-print">
+        <section aria-label="Choose workspace view" className="no-print sticky top-2 z-20">
           <div
             role="tablist"
             aria-label="Real estate workspace sections"
-            className="sticky top-2 z-20 grid grid-cols-2 gap-1.5 rounded-2xl border border-zinc-200/90 bg-white/95 p-1.5 shadow-xs backdrop-blur-md sm:flex sm:flex-wrap sm:items-center dark:border-zinc-800 dark:bg-zinc-900/95"
+            className="grid grid-cols-2 gap-1.5 rounded-2xl border border-zinc-200/90 bg-white/95 p-1.5 shadow-xs backdrop-blur-md sm:flex sm:flex-wrap sm:items-center dark:border-zinc-800 dark:bg-zinc-900/95"
           >
             {WORKSPACE_TABS.map(({ id, key, icon: Icon }) => {
               const isActive = activeTab === id;
@@ -420,10 +428,10 @@ export default function App() {
               );
             })}
           </div>
-          <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-            {t(lang, 'wsHelper')}
-          </p>
         </section>
+        <p className="no-print -mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+          {t(lang, 'wsHelper')}
+        </p>
 
         {/* TAB 1: OVERVIEW (or View All) */}
         {activeTab === 'overview' || activeTab === 'all' ? (
