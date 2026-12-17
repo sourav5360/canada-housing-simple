@@ -128,7 +128,7 @@ export default function MarketWeatherHero({
           ) : null}
 
           <p className="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">
-            This color badge gives you the 5-second answer on whether buyers or sellers hold the power right now.
+            This colour badge gives you the 5-second answer on whether buyers or sellers hold the power right now.
           </p>
         </div>
 

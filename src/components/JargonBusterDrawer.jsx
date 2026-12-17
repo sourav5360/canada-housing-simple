@@ -119,7 +119,8 @@ export default function JargonBusterDrawer({ lang = 'en' }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open Jargon Buster glossary"
-        className="fixed left-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-full bg-zinc-900 px-3.5 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/25 ring-1 ring-white/10 transition hover:scale-[1.03] hover:bg-zinc-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none sm:left-5 sm:px-4 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+        title="Open Jargon Buster glossary"
+        className="fixed left-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 inline-flex min-h-[44px] min-w-[44px] sm:left-5 sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:min-h-[48px] sm:min-w-[48px] items-center justify-center gap-2 rounded-full bg-zinc-900 px-3.5 py-3 text-sm font-bold text-white shadow-lg shadow-zinc-950/25 ring-1 ring-white/10 transition hover:scale-[1.03] hover:bg-zinc-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none sm:px-4 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
       >
         <HelpCircle className="h-5 w-5" />
         <span className="hidden sm:inline">{t(lang, 'jargonBuster')}</span>

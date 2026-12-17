@@ -93,6 +93,7 @@ export default function Header({
   lang,
   onToggleLang,
   watchlist,
+  isExampleWatchlist = false,
   isCurrentSaved,
   onToggleSaveCurrent,
   onRemoveWatchlistItem,
@@ -222,6 +223,7 @@ export default function Header({
               type="button"
               onClick={onToggleSaveCurrent}
               aria-label={isCurrentSaved ? 'Remove from watchlist' : 'Save this town to watchlist'}
+              title={isCurrentSaved ? 'Remove from watchlist' : 'Save this town to watchlist'}
               className={`inline-flex min-h-[42px] min-w-[42px] items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold transition ${
                 isCurrentSaved
                   ? 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
@@ -239,6 +241,7 @@ export default function Header({
               type="button"
               onClick={handleCopyShareLink}
               aria-label="Copy shareable link to this exact view"
+              title="Copy shareable link to this exact view"
               className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               {copiedLink ? (
@@ -261,6 +264,7 @@ export default function Header({
               type="button"
               onClick={() => window.print()}
               aria-label="Print or save PDF affordability summary"
+              title="Print or save PDF affordability summary"
               className="hidden min-h-[42px] items-center justify-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <Printer className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />
@@ -272,6 +276,7 @@ export default function Header({
               type="button"
               onClick={onToggleLang}
               aria-label={lang === 'en' ? 'Passer en français' : 'Switch to English'}
+              title={lang === 'en' ? 'Passer en français' : 'Switch to English'}
               className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 text-xs font-bold text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               <Languages className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -294,6 +299,7 @@ export default function Header({
               type="button"
               onClick={onToggleDarkMode}
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               className="inline-flex min-h-[42px] min-w-[42px] items-center justify-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               {darkMode ? (
@@ -332,7 +338,7 @@ export default function Header({
           <div className="flex flex-wrap items-center gap-1.5 border-t border-zinc-100 py-2 dark:border-zinc-800/80">
             <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
               <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-              {t(lang, 'watchlistTitle')}:
+              {t(lang, isExampleWatchlist ? 'watchlistExampleTitle' : 'watchlistTitle')}:
             </span>
             {watchlist.map((item) => {
               const c = cities[item.cityId];
@@ -364,6 +370,7 @@ export default function Header({
                     type="button"
                     onClick={() => onRemoveWatchlistItem(item.cityId, item.areaId)}
                     aria-label={`Remove ${m.shortLocationLabel} from watchlist`}
+                    title={`Remove ${m.shortLocationLabel} from watchlist`}
                     className="rounded-full p-1 pr-2 text-zinc-400 hover:text-rose-600"
                   >
                     <X className="h-3 w-3" />
