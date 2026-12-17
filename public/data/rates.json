@@ -8,14 +8,14 @@
       "label": "Bank of Canada Policy Rate",
       "value": 2.75,
       "previousValue": 2.5,
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "primeRate": {
       "series": "V80691311",
       "label": "Bank Prime Rate",
-      "value": 4.7,
+      "value": 4.95,
       "previousValue": 4.7,
-      "date": "2026-12-09"
+      "date": "2026-12-16"
     },
     "postedFiveYear": {
       "series": "V80691335",

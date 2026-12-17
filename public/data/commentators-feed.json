@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16",
+  "fetchedAt": "2026-12-17",
   "commentsEnabled": false,
   "channels": [
     {
@@ -45,10 +45,50 @@
   ],
   "toneCounts": {
     "cautious": 2,
-    "balanced": 9,
-    "opportunity": 9
+    "balanced": 8,
+    "opportunity": 10
   },
   "videos": [
+    {
+      "videoId": "42hS1ynYcQw",
+      "commentatorId": "tom-storey",
+      "commentatorName": "Tom Storey",
+      "channelTitle": "Tom Storey",
+      "region": "Toronto & GTA",
+      "title": "The City Of Toronto Is Running Out Of Money (Ford Vs. Chow)",
+      "url": "https://www.youtube.com/watch?v=42hS1ynYcQw",
+      "thumbnail": "https://i.ytimg.com/vi/42hS1ynYcQw/hqdefault.jpg",
+      "published": "2026-12-17T17:00:22+00:00",
+      "publishedDate": "2026-12-17",
+      "views": 1329,
+      "summary": "📅 Book An Appointment: Toronto has an almost $19 billion budget and a $1.1 billion hole in it. In this video I break down where the city's money actually comes from, why s...",
+      "hasRichDescription": true,
+      "tags": [
+        "Interest Rates",
+        "Ontario / GTA",
+        "Buyer Tip"
+      ],
+      "tone": "opportunity"
+    },
+    {
+      "videoId": "xHHMTdUZ0JE",
+      "commentatorId": "ron-butler",
+      "commentatorName": "Ron Butler",
+      "channelTitle": "Angry Mortgage Podcast",
+      "region": "National Mortgages & Ontario",
+      "title": "We Need CASH Now?",
+      "url": "https://www.youtube.com/watch?v=xHHMTdUZ0JE",
+      "thumbnail": "https://i.ytimg.com/vi/xHHMTdUZ0JE/hqdefault.jpg",
+      "published": "2026-12-17T12:00:38+00:00",
+      "publishedDate": "2026-12-17",
+      "views": 48121,
+      "summary": "Both the Bank Of Canada Governor & the Federal Government is asking Canadians to store CASH in their homes Fear of a Cyber Attack on our Payment Systems has Tiff Macklem as...",
+      "hasRichDescription": true,
+      "tags": [
+        "Interest Rates"
+      ],
+      "tone": "balanced"
+    },
     {
       "videoId": "wzE6khOJBkI",
       "commentatorId": "ron-butler",
@@ -60,7 +100,7 @@
       "thumbnail": "https://i.ytimg.com/vi/wzE6khOJBkI/hqdefault.jpg",
       "published": "2026-12-16T12:01:02+00:00",
       "publishedDate": "2026-12-16",
-      "views": 44369,
+      "views": 67362,
       "summary": "You would think at a this very LOW point in the Residential Real Estate Sales Cycle that Real Estate Agents using idiotic sales tactics & spouting lies would sharply REDUCE...",
       "hasRichDescription": true,
       "tags": [
@@ -79,7 +119,7 @@
       "thumbnail": "https://i.ytimg.com/vi/TAAYTXQZLc4/hqdefault.jpg",
       "published": "2026-12-15T19:00:29+00:00",
       "publishedDate": "2026-12-15",
-      "views": 7124,
+      "views": 8182,
       "summary": "The signal is out! Ron Butler wants to hear from anyone who has dealt with Canadian Mortgages Inc. (CMI). Have you worked for them? Borrowed from them? Had business dealing...",
       "hasRichDescription": true,
       "tags": [
@@ -98,7 +138,7 @@
       "thumbnail": "https://i.ytimg.com/vi/Szt1KERjnwo/hqdefault.jpg",
       "published": "2026-12-15T14:58:03+00:00",
       "publishedDate": "2026-12-15",
-      "views": 476,
+      "views": 505,
       "summary": "Are new condo values being artificially inflated to help buyers close? Steve Saretsky shares a revealing conversation with an appraiser. Watch the full Move Smartly Roundta...",
       "hasRichDescription": true,
       "tags": [
@@ -118,7 +158,7 @@
       "thumbnail": "https://i.ytimg.com/vi/4e6y4ILswlM/hqdefault.jpg",
       "published": "2026-12-15T14:30:37+00:00",
       "publishedDate": "2026-12-15",
-      "views": 3874,
+      "views": 4289,
       "summary": "Vancouver is experiencing one of the most favourable buying markets I've seen in years. Yet even in these conditions, I'm watching buyers make critical mistakes that could...",
       "hasRichDescription": true,
       "tags": [
@@ -138,7 +178,7 @@
       "thumbnail": "https://i.ytimg.com/vi/aAvHSpdUg7c/hqdefault.jpg",
       "published": "2026-12-15T12:00:10+00:00",
       "publishedDate": "2026-12-15",
-      "views": 41257,
+      "views": 45961,
       "summary": "Special Guest Mark Morris - Owner and Lawyer of Legal Closing What's Going To Happen In Ontario Real Estate? My guest Mark Morris & I discuss the next 6 months at a pivotal...",
       "hasRichDescription": true,
       "tags": [
@@ -146,25 +186,6 @@
         "Caution"
       ],
       "tone": "cautious"
-    },
-    {
-      "videoId": "5PLgLPA0Upo",
-      "commentatorId": "ron-butler",
-      "commentatorName": "Ron Butler",
-      "channelTitle": "Angry Mortgage Podcast",
-      "region": "National Mortgages & Ontario",
-      "title": "Dave Chilton’s Hot Take",
-      "url": "https://www.youtube.com/watch?v=5PLgLPA0Upo",
-      "thumbnail": "https://i.ytimg.com/vi/5PLgLPA0Upo/hqdefault.jpg",
-      "published": "2026-12-15T02:13:39+00:00",
-      "publishedDate": "2026-12-15",
-      "views": 1688,
-      "summary": "Watch this episode directly on Angry Mortgage Podcast on YouTube for the full breakdown.",
-      "hasRichDescription": false,
-      "tags": [
-        "National"
-      ],
-      "tone": "balanced"
     },
     {
       "videoId": "r8MCewHQCFQ",
@@ -177,7 +198,7 @@
       "thumbnail": "https://i.ytimg.com/vi/r8MCewHQCFQ/hqdefault.jpg",
       "published": "2026-12-14T17:00:23+00:00",
       "publishedDate": "2026-12-14",
-      "views": 3702,
+      "views": 3886,
       "summary": "Is it actually cheaper to buy a home in Toronto in the winter, or is that just in people's heads? I pulled 10 years of TRREB Market Watch data (2016 to October 2026) to fin...",
       "hasRichDescription": true,
       "tags": [
@@ -196,7 +217,7 @@
       "thumbnail": "https://i.ytimg.com/vi/wW2I_nGe1CM/hqdefault.jpg",
       "published": "2026-12-14T16:37:55+00:00",
       "publishedDate": "2026-12-14",
-      "views": 1955,
+      "views": 2044,
       "summary": "Watch this episode directly on Tom Storey on YouTube for the full breakdown.",
       "hasRichDescription": false,
       "tags": [
@@ -215,7 +236,7 @@
       "thumbnail": "https://i.ytimg.com/vi/CJWVxIK3EbQ/hqdefault.jpg",
       "published": "2026-12-10T15:43:29+00:00",
       "publishedDate": "2026-12-10",
-      "views": 1128,
+      "views": 1132,
       "summary": "When rising energy costs are driving inflation, how much can higher interest rates actually do? #MoveSmartly #MoveSmartlyRealty #BankOfCanada #InterestRates",
       "hasRichDescription": true,
       "tags": [
@@ -234,7 +255,7 @@
       "thumbnail": "https://i.ytimg.com/vi/ojIQYTFPIl4/hqdefault.jpg",
       "published": "2026-12-09T17:00:02+00:00",
       "publishedDate": "2026-12-09",
-      "views": 6295,
+      "views": 6346,
       "summary": "📅 Book An Appointment: 416-670-2432 I went through every 2026 data point for Toronto condo apartments to see what's selling and what's sitting on the market. About 31% of...",
       "hasRichDescription": true,
       "tags": [
@@ -255,32 +276,13 @@
       "thumbnail": "https://i.ytimg.com/vi/YwD46F5Ya1k/hqdefault.jpg",
       "published": "2026-12-08T18:00:33+00:00",
       "publishedDate": "2026-12-08",
-      "views": 311,
+      "views": 313,
       "summary": "Looking for a deal? How flexible is the seller? You’ll find out when you make an offer. Watch the full Move Smartly Roundtable on our YouTube channel. #MoveSmartly #MoveSma...",
       "hasRichDescription": true,
       "tags": [
         "Buyer Tip"
       ],
       "tone": "opportunity"
-    },
-    {
-      "videoId": "4cbhypEbEIM",
-      "commentatorId": "tom-storey",
-      "commentatorName": "Tom Storey",
-      "channelTitle": "Tom Storey",
-      "region": "Toronto & GTA",
-      "title": "60% Of Peak Buyers \"Can't Afford To Move\": Homeowners Are Losing Their Equity",
-      "url": "https://www.youtube.com/watch?v=4cbhypEbEIM",
-      "thumbnail": "https://i.ytimg.com/vi/4cbhypEbEIM/hqdefault.jpg",
-      "published": "2026-12-07T17:00:05+00:00",
-      "publishedDate": "2026-12-07",
-      "views": 34512,
-      "summary": "📅 Book An Appointment: If you bought a home between 2020 and 2022, can you actually afford to sell it today? I sat down with Stewart Blair, one of the researchers behind a...",
-      "hasRichDescription": true,
-      "tags": [
-        "Ontario / GTA"
-      ],
-      "tone": "balanced"
     },
     {
       "videoId": "3UE5DtVz1iQ",
@@ -293,7 +295,7 @@
       "thumbnail": "https://i.ytimg.com/vi/3UE5DtVz1iQ/hqdefault.jpg",
       "published": "2026-12-04T16:45:20+00:00",
       "publishedDate": "2026-12-04",
-      "views": 477,
+      "views": 478,
       "summary": "Meet the Oaklyn by Hopewell Residential, the newest builder to join the Alpine Park community! Go check out their beautiful new showhome, now open in Alpine Park, and watch...",
       "hasRichDescription": true,
       "tags": [
@@ -312,7 +314,7 @@
       "thumbnail": "https://i.ytimg.com/vi/-ZYL3ujS8o8/hqdefault.jpg",
       "published": "2026-12-04T16:33:11+00:00",
       "publishedDate": "2026-12-04",
-      "views": 12668,
+      "views": 12708,
       "summary": "▶️Vancouver just had its slowest November for home sales since 2008, sales and prices are still falling in Toronto, and the Bank of Canada is widely expected to raise rates...",
       "hasRichDescription": true,
       "tags": [
@@ -333,7 +335,7 @@
       "thumbnail": "https://i.ytimg.com/vi/9ixAYcEBF3s/hqdefault.jpg",
       "published": "2026-12-01T15:30:23+00:00",
       "publishedDate": "2026-12-01",
-      "views": 7830,
+      "views": 7850,
       "summary": "Everyone seems focused on what could go wrong with Vancouver real estate. But what if things finally start going RIGHT? We're approaching three years of a prolonged Vancouv...",
       "hasRichDescription": true,
       "tags": [
@@ -352,7 +354,7 @@
       "thumbnail": "https://i.ytimg.com/vi/fWTq3FmmZdo/hqdefault.jpg",
       "published": "2026-11-27T20:38:55+00:00",
       "publishedDate": "2026-11-27",
-      "views": 7645,
+      "views": 7695,
       "summary": "There’s a new builder in Alpine Park, and I think you’re going to love what they’ve brought to this community! This is the Oaklyn by Hopewell Residential. Check out our Alp...",
       "hasRichDescription": true,
       "tags": [
@@ -372,7 +374,7 @@
       "thumbnail": "https://i.ytimg.com/vi/_5fITj--65I/hqdefault.jpg",
       "published": "2026-11-21T14:30:04+00:00",
       "publishedDate": "2026-11-21",
-      "views": 3798,
+      "views": 3802,
       "summary": "We've never had more investment information available at our fingertips. But has all this financial advice actually made us better investors? Between investing books, podca...",
       "hasRichDescription": true,
       "tags": [
@@ -391,7 +393,7 @@
       "thumbnail": "https://i.ytimg.com/vi/iQHWY3kdHVs/hqdefault.jpg",
       "published": "2026-11-18T17:31:29+00:00",
       "publishedDate": "2026-11-18",
-      "views": 1115,
+      "views": 1116,
       "summary": "5 years in, and Alpine Park has come a long way! But there's still so much more to come. There's something different about this Calgary community. You really have to see it...",
       "hasRichDescription": true,
       "tags": [
@@ -410,7 +412,7 @@
       "thumbnail": "https://i.ytimg.com/vi/SIOxMvWYYXg/hqdefault.jpg",
       "published": "2026-11-17T14:30:18+00:00",
       "publishedDate": "2026-11-17",
-      "views": 24450,
+      "views": 24464,
       "summary": "Another luxury condo has sold at Vancouver's iconic Butterfly tower—and this time, the seller reportedly lost even more money than the first resale. We've now seen a second...",
       "hasRichDescription": true,
       "tags": [
@@ -430,7 +432,7 @@
       "thumbnail": "https://i.ytimg.com/vi/rd85F4Jem6I/hqdefault.jpg",
       "published": "2026-11-14T22:25:01+00:00",
       "publishedDate": "2026-11-14",
-      "views": 3864,
+      "views": 3883,
       "summary": "Five years in, and Alpine Park has already come a long way. But there's still so much more to come! There's something different about this community, from the way it's desi...",
       "hasRichDescription": true,
       "tags": [
