@@ -22,7 +22,7 @@ function describeArc(cx, cy, radius, startPct, endPct) {
   return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
 
-export default function CompetitionMeter({ locationName, snlr, lang = 'en' }) {
+export default function CompetitionMeter({ locationName, snlr, isTypeBreakdown = false, isNeighbourhoodTypeEstimate = false, lang = 'en' }) {
   const clamped = Math.max(5, Math.min(95, snlr));
   const status = getMarketStatus(snlr);
   const cx = 160;
@@ -169,7 +169,12 @@ export default function CompetitionMeter({ locationName, snlr, lang = 'en' }) {
 
       {/* Plain-English ELI5 explanation right below gauge */}
       <div className="mt-5 rounded-xl bg-zinc-50 p-3.5 text-xs leading-relaxed text-zinc-600 dark:bg-zinc-950/70 dark:text-zinc-300">
-        {t(lang, 'competitionNote', snlr)}
+        {t(lang, 'competitionNote', snlr)}{' '}
+        {isNeighbourhoodTypeEstimate
+          ? t(lang, 'modelledNeighbourhoodTypeNote')
+          : isTypeBreakdown
+          ? t(lang, 'modelledTypeNote')
+          : ''}
       </div>
     </section>
   );

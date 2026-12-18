@@ -75,7 +75,14 @@ export default function MarketWeatherHero({
             <span aria-hidden="true">•</span>
             <span>{propertyLabel}</span>
             <span aria-hidden="true">•</span>
-            <span>Estimate • {reportMonth}</span>
+            <span>
+              {resolved.isNeighbourhoodTypeEstimate
+                ? 'Modelled neighbourhood-by-type estimate'
+                : resolved.isTypeBreakdown
+                ? 'Modelled type-breakdown estimate'
+                : 'Estimate'}{' '}
+              • {reportMonth}
+            </span>
           </div>
 
           {resolved.isNeighbourhood ? (
@@ -129,6 +136,11 @@ export default function MarketWeatherHero({
 
           <p className="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">
             This colour badge is based on the estimated {reportMonth} sales-to-new-listings ratio — it is not a live market reading.
+            {resolved.isNeighbourhoodTypeEstimate
+              ? ' The neighbourhood-by-type price, months of inventory, days on market, and ratio behind it are modelled estimates synthesized from the area and city type estimates, not measured stats.'
+              : resolved.isTypeBreakdown
+              ? ' The detached / townhouse / condo figures behind it are modelled estimates (constant offsets from all homes), not measured per-type stats.'
+              : ''}
           </p>
         </div>
 

@@ -258,7 +258,7 @@ export default function HouseTourCompare({ city, rates, lang = 'en' }) {
               </span>
             </div>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              {t(lang, 'tourCompareSub')}
+              {t(lang, 'tourCompareSub')} {t(lang, 'modelledTypeNote')} Example prices are seeded from those modelled estimates — edit them to match real listings.
             </p>
           </div>
         </div>

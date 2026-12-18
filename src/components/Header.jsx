@@ -365,6 +365,7 @@ export default function Header({
                     <span>{m.shortLocationLabel}</span>
                     <span className="text-[11px] font-bold opacity-75 tabular-nums">
                       {formatCAD(m.averagePrice, true)}
+                      {m.isTypeBreakdown ? ' modelled est.' : ' est.'}
                     </span>
                   </button>
                   <button
@@ -545,6 +546,7 @@ export default function Header({
               </div>
               <p className="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
                 Choose the kind of home you care about — every number, listing, chart, and calculator updates right away.
+                Detached / townhouse / condo figures are modelled estimates (constant offsets from all homes; neighbourhood-by-type figures are synthesized), not measured per-type stats.
               </p>
             </div>
           </div>
