@@ -1,14 +1,14 @@
 {
   "source": "Bank of Canada (Valet API)",
   "sourceUrl": "https://www.bankofcanada.ca/valet/docs",
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "rates": {
     "policyRate": {
       "series": "V39079",
       "label": "Bank of Canada Policy Rate",
       "value": 2.75,
       "previousValue": 2.5,
-      "date": "2026-12-16"
+      "date": "2026-12-17"
     },
     "primeRate": {
       "series": "V80691311",
