@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { ExternalLink, MessageSquarePlus, CheckCircle2 } from 'lucide-react';
 import { t } from '../utils/i18n';
+import { formatShortDate } from '../utils/mortgage';
 
-export default function Footer({ lang = 'en' }) {
+export default function Footer({ lang = 'en', reportMonth, cityLastUpdated, neighbourhoodLastUpdated }) {
   const [cityOrTopic, setCityOrTopic] = useState('');
   const [details, setDetails] = useState('');
   const [status, setStatus] = useState('idle'); // idle | submitting | sent | error
@@ -64,7 +65,13 @@ export default function Footer({ lang = 'en' }) {
                 {t(lang, 'footerDisclaimer')}
               </p>
               <p className="mt-2.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                {t(lang, 'footerUpdateNote')}
+                {t(
+                  lang,
+                  'footerUpdateNote',
+                  reportMonth,
+                  formatShortDate(cityLastUpdated),
+                  formatShortDate(neighbourhoodLastUpdated)
+                )}
               </p>
             </div>
 
@@ -84,40 +91,12 @@ export default function Footer({ lang = 'en' }) {
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="https://www.crea.ca/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
-                  >
-                    <span>Canadian Real Estate Association (CREA)</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://trreb.ca/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
-                  >
-                    <span>Toronto Regional Real Estate Board (TRREB)</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.statcan.gc.ca/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
-                  >
-                    <span>Statistics Canada</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </li>
               </ul>
+              <p className="mt-2.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                {lang === 'fr'
+                  ? `Les prix, loyers et statistiques immobilières ci-dessus sont des estimations tenues à la main pour ${reportMonth}, pas des chiffres officiels de l’ACI/CREA, du TRREB ou de Statistique Canada.`
+                  : `Housing prices, rents, and market stats on this site are hand-maintained estimates for ${reportMonth}, not official CREA, TRREB, or Statistics Canada figures.`}
+              </p>
             </div>
           </div>
 

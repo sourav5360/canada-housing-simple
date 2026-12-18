@@ -223,18 +223,18 @@ export function getMarketWeatherSummary(city, resolved, propertyTypeId) {
 
   if (status.key === 'buyer') {
     return (
-      `There are plenty of ${homes} for sale ${place} right now, and listings sit for about ${resolved.daysOnMarket} days before selling. ` +
+      `In this estimate, there are plenty of ${homes} for sale ${place}, and listings sit for about ${resolved.daysOnMarket} days before selling. ` +
       `Because buyers have lots of choice and prices are ${priceDirection}, you can take your time and negotiate a better deal.`
     );
   }
   if (status.key === 'balanced') {
     return (
-      `The number of ${homes} for sale ${place} matches the number of people looking to buy, with homes selling in around ${resolved.daysOnMarket} days. ` +
+      `In this estimate, the number of ${homes} for sale ${place} matches the number of people looking to buy, with homes selling in around ${resolved.daysOnMarket} days. ` +
       `Prices are ${priceDirection}, so neither buyers nor sellers are getting pushed around.`
     );
   }
   return (
-    `There are not enough ${homes} for sale ${place} to keep up with buyers, so listings get snapped up in roughly ${resolved.daysOnMarket} days. ` +
+    `In this estimate, there are not enough ${homes} for sale ${place} to keep up with buyers, so listings get snapped up in roughly ${resolved.daysOnMarket} days. ` +
     `With few choices and prices ${priceDirection}, sellers hold the power and popular homes can get multiple offers.`
   );
 }
