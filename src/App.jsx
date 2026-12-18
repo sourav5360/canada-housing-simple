@@ -455,6 +455,8 @@ export default function App() {
                 <CompetitionMeter
                   locationName={resolved.shortLocationLabel}
                   snlr={resolved.salesToNewListingsRatio}
+                  isTypeBreakdown={resolved.isTypeBreakdown}
+                  isNeighbourhoodTypeEstimate={resolved.isNeighbourhoodTypeEstimate}
                   lang={lang}
                 />
               </div>
@@ -473,6 +475,8 @@ export default function App() {
               locationLabel={resolved.locationLabel}
               propertyTypeId={selectedPropertyType}
               history={resolved.history5Year}
+              historyIsRescaled={resolved.historyIsRescaled}
+              isNeighbourhood={resolved.isNeighbourhood}
               reportMonth={housingData.reportMonth}
               darkMode={darkMode}
             />

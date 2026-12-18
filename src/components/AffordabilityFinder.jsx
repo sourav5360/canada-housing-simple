@@ -154,6 +154,9 @@ export default function AffordabilityFinder({
             </h2>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
               Start with your paycheque to see what you can afford, or filter all 154 Canadian cities and small towns in one tap.
+              {selectedPropertyType !== 'all'
+                ? ' Town and neighbourhood rankings use modelled type estimates (constant offsets from all homes; neighbourhood-by-type figures are synthesized), not measured per-type stats.'
+                : ' Town and neighbourhood rankings use price estimates, not measured stats.'}
             </p>
           </div>
         </div>
@@ -297,7 +300,7 @@ export default function AffordabilityFinder({
           {affordableLocalAreas.length > 0 ? (
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Neighbourhoods inside {currentCity.shortName} you can afford right now:
+                Neighbourhoods inside {currentCity.shortName} within budget on {selectedPropertyType !== 'all' ? 'modelled ' : ''}estimates:
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {affordableLocalAreas.map((a) => (
@@ -309,7 +312,7 @@ export default function AffordabilityFinder({
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>{a.name}</span>
-                    <span className="font-bold tabular-nums">({formatCAD(a.price, true)})</span>
+                    <span className="font-bold tabular-nums">({formatCAD(a.price, true)}{selectedPropertyType !== 'all' ? ' modelled est.' : ' est.'})</span>
                   </button>
                 ))}
               </div>
@@ -467,7 +470,7 @@ export default function AffordabilityFinder({
                         <span className={`h-2 w-2 rounded-full ${STATUS_DOT[row.status.tone]}`} />
                         <span>{row.status.shortWinner}</span>
                         <span>•</span>
-                        <span>{row.dom}d to sell</span>
+                        <span>est. {row.dom}d to sell</span>
                       </p>
                     </div>
                     <div className="shrink-0 text-right">

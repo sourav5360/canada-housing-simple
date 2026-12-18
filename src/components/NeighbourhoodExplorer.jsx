@@ -143,6 +143,9 @@ export default function NeighbourhoodExplorer({
             </h2>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
               Ranked from most affordable to most expensive — tap any area to load its numbers into the top dashboard and calculator.
+              {selectedPropertyType !== 'all'
+                ? ' Neighbourhood-by-type prices, days on market, and competition ratios are modelled estimates synthesized from the area and city type estimates, and the ranking sorts those estimates — not measured stats.'
+                : ' Area prices and the ranking are estimates, not measured stats.'}
             </p>
           </div>
         </div>
@@ -195,7 +198,7 @@ export default function NeighbourhoodExplorer({
             <option value="buyers">Best for buyers first</option>
           </select>
           <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-            Reorder areas by price, speed, or buyer edge.
+            Reorder areas by estimated price, speed, or buyer edge (modelled estimates).
           </p>
         </div>
 
@@ -296,6 +299,9 @@ export default function NeighbourhoodExplorer({
                     <div className="shrink-0 text-right">
                       <p className="font-display text-lg font-bold text-zinc-950 tabular-nums dark:text-white">
                         {formatCAD(row.price)}
+                      </p>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                        {selectedPropertyType !== 'all' ? 'modelled estimate' : 'estimate'}
                       </p>
                       <p className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                         <span>Inspect</span>

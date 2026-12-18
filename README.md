@@ -48,7 +48,8 @@ All hand-maintained housing estimates (prices, rents, and market stats — not o
 
 1. **City Estimates (hand-maintained):** Update `"lastUpdatedCity"`, `"reportMonth"`, and `stats.all` fields (`averagePrice`, `previousMonthPrice`, `monthsOfInventory`, `daysOnMarket`, `salesToNewListingsRatio`).
 2. **Neighbourhood Estimates (hand-maintained):** Update `"lastUpdatedNeighbourhood"` and entries under `cities.[cityId].neighbourhoods.[areaId]`.
-3. **Commit & Push to GitHub:** Once connected to Cloudflare Pages, every push auto-deploys in ~30 seconds.
+3. **Modelled breakdowns (not measured):** Detached/townhouse/condo `stats` are constant offsets from `stats.all`; neighbourhood-by-type figures are synthesized in `resolveSelectionMetrics` (area price × type multiplier, MOI/DOM/SNLR = area + 0.6 × city type delta); neighbourhood/type price history is the city curve rescaled. The UI labels all of these as modelled estimates. There is no measured prior-month MOI/DOM, so the UI shows "No prior-month data" instead of a trend — do not re-add `previousMonthsOfInventory`/`previousDaysOnMarket` offsets as if they were data.
+4. **Commit & Push to GitHub:** Once connected to Cloudflare Pages, every push auto-deploys in ~30 seconds.
 
 ---
 
