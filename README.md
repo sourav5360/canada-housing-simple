@@ -44,10 +44,10 @@ bun run build   # or npm run build
 
 ## How to Edit `public/data/housing.json` in 2 Minutes
 
-All resale stats live in `public/data/housing.json` (`cities -> [cityId] -> { stats, history, rent, neighbourhoods }`):
+All hand-maintained housing estimates (prices, rents, and market stats — not official CREA, TRREB, or Statistics Canada figures) live in `public/data/housing.json` (`cities -> [cityId] -> { stats, history, rent, neighbourhoods }`):
 
-1. **Monthly City Stats (~5th for TRREB / ~15th for CREA):** Update `"lastUpdatedCity"`, `"reportMonth"`, and `stats.all` fields (`averagePrice`, `previousMonthPrice`, `monthsOfInventory`, `daysOnMarket`, `salesToNewListingsRatio`).
-2. **Quarterly Neighbourhood Stats:** Update `"lastUpdatedNeighbourhood"` and entries under `cities.[cityId].neighbourhoods.[areaId]`.
+1. **City Estimates (hand-maintained):** Update `"lastUpdatedCity"`, `"reportMonth"`, and `stats.all` fields (`averagePrice`, `previousMonthPrice`, `monthsOfInventory`, `daysOnMarket`, `salesToNewListingsRatio`).
+2. **Neighbourhood Estimates (hand-maintained):** Update `"lastUpdatedNeighbourhood"` and entries under `cities.[cityId].neighbourhoods.[areaId]`.
 3. **Commit & Push to GitHub:** Once connected to Cloudflare Pages, every push auto-deploys in ~30 seconds.
 
 ---

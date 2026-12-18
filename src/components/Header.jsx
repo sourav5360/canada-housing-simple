@@ -84,6 +84,7 @@ export default function Header({
   selectedPropertyType,
   onSelectPropertyType,
   ratesLastUpdated,
+  reportMonth,
   cityLastUpdated,
   neighbourhoodLastUpdated,
   darkMode,
@@ -199,21 +200,21 @@ export default function Header({
             {/* Separate timestamps on xl+ */}
             <div
               className="hidden items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 xl:flex"
-              title="Interest rates refresh daily; city stats monthly; neighbourhood stats quarterly."
+              title={`Bank of Canada rates are dated; housing figures are hand-maintained estimates for ${reportMonth}.`}
             >
               <CalendarClock className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>
-                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Rates:</strong>{' '}
+                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">BoC rates:</strong>{' '}
                 {formatShortDate(ratesLastUpdated)}
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">|</span>
               <span>
-                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Cities:</strong>{' '}
+                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">City estimates ({reportMonth}):</strong>{' '}
                 {formatShortDate(cityLastUpdated)}
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">|</span>
               <span>
-                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Areas:</strong>{' '}
+                <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Area estimates:</strong>{' '}
                 {formatShortDate(neighbourhoodLastUpdated)}
               </span>
             </div>
@@ -321,15 +322,15 @@ export default function Header({
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pb-2 text-[11px] text-zinc-500 dark:text-zinc-400 xl:hidden">
           <span className="inline-flex items-center gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Rates: <strong className="text-zinc-800 dark:text-zinc-200">{formatShortDate(ratesLastUpdated)}</strong>
+            BoC rates: <strong className="text-zinc-800 dark:text-zinc-200">{formatShortDate(ratesLastUpdated)}</strong>
           </span>
           <span>•</span>
           <span>
-            Cities: <strong className="text-zinc-800 dark:text-zinc-200">{formatShortDate(cityLastUpdated)}</strong>
+            City estimates ({reportMonth}): <strong className="text-zinc-800 dark:text-zinc-200">{formatShortDate(cityLastUpdated)}</strong>
           </span>
           <span>•</span>
           <span>
-            Areas: <strong className="text-zinc-800 dark:text-zinc-200">{formatShortDate(neighbourhoodLastUpdated)}</strong>
+            Area estimates: <strong className="text-zinc-800 dark:text-zinc-200">{formatShortDate(neighbourhoodLastUpdated)}</strong>
           </span>
         </div>
 

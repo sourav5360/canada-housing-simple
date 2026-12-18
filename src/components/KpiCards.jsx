@@ -1,5 +1,5 @@
 import { TrendingUp, TrendingDown, Minus, DollarSign, Percent, Layers, Clock } from 'lucide-react';
-import { formatCAD } from '../utils/mortgage';
+import { formatCAD, formatShortDate } from '../utils/mortgage';
 import { t } from '../utils/i18n';
 
 function TrendPill({ delta, label, goodWhenUp = false, neutral = false }) {
@@ -31,7 +31,7 @@ function TrendPill({ delta, label, goodWhenUp = false, neutral = false }) {
   );
 }
 
-export default function KpiCards({ resolved, rates, lang = 'en' }) {
+export default function KpiCards({ resolved, rates, reportMonth, lang = 'en' }) {
   const priceChangePct =
     resolved.previousMonthPrice > 0
       ? ((resolved.averagePrice - resolved.previousMonthPrice) / resolved.previousMonthPrice) * 100
@@ -72,7 +72,7 @@ export default function KpiCards({ resolved, rates, lang = 'en' }) {
             {t(lang, 'bigNumbersTitle')} — {resolved.shortLocationLabel}
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            {t(lang, 'bigNumbersSub')}
+            {t(lang, 'bigNumbersSub', reportMonth)}
           </p>
         </div>
       </div>
@@ -97,7 +97,7 @@ export default function KpiCards({ resolved, rates, lang = 'en' }) {
             </div>
           </div>
           <p className="mt-4 border-t border-zinc-100 pt-3 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-            {t(lang, 'typicalPriceNote')}
+            {t(lang, 'typicalPriceNote', reportMonth)}
           </p>
         </article>
 
@@ -121,6 +121,9 @@ export default function KpiCards({ resolved, rates, lang = 'en' }) {
                 <span className="font-display text-2xl font-bold text-zinc-950 tabular-nums dark:text-white">
                   {rates.policyRate.value.toFixed(2)}%
                 </span>
+                <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                  {formatShortDate(rates.policyRate.date)}
+                </span>
               </div>
               <div className="text-right">
                 <span className="block text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
@@ -128,6 +131,9 @@ export default function KpiCards({ resolved, rates, lang = 'en' }) {
                 </span>
                 <span className="font-display text-2xl font-bold text-zinc-950 tabular-nums dark:text-white">
                   {rates.primeRate.value.toFixed(2)}%
+                </span>
+                <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                  {formatShortDate(rates.primeRate.date)}
                 </span>
               </div>
             </div>
@@ -140,6 +146,9 @@ export default function KpiCards({ resolved, rates, lang = 'en' }) {
                 <span className="text-sm font-bold text-zinc-900 tabular-nums dark:text-zinc-100">
                   {rates.fixedFiveYear.value.toFixed(2)}%
                 </span>
+                <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                  {formatShortDate(rates.fixedFiveYear.date)}
+                </span>
               </div>
               <div className="border-l border-zinc-200 pl-2.5 dark:border-zinc-800">
                 <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -147,6 +156,9 @@ export default function KpiCards({ resolved, rates, lang = 'en' }) {
                 </span>
                 <span className="text-sm font-bold text-zinc-900 tabular-nums dark:text-zinc-100">
                   {rates.variableFiveYear.value.toFixed(2)}%
+                </span>
+                <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                  {formatShortDate(rates.variableFiveYear.date)}
                 </span>
               </div>
             </div>

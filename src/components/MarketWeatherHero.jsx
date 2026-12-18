@@ -75,7 +75,7 @@ export default function MarketWeatherHero({
             <span aria-hidden="true">•</span>
             <span>{propertyLabel}</span>
             <span aria-hidden="true">•</span>
-            <span>{reportMonth}</span>
+            <span>Estimate • {reportMonth}</span>
           </div>
 
           {resolved.isNeighbourhood ? (
@@ -128,7 +128,7 @@ export default function MarketWeatherHero({
           ) : null}
 
           <p className="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">
-            This colour badge gives you the 5-second answer on whether buyers or sellers hold the power right now.
+            This colour badge is based on the estimated {reportMonth} sales-to-new-listings ratio — it is not a live market reading.
           </p>
         </div>
 

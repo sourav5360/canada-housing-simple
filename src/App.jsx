@@ -360,6 +360,7 @@ export default function App() {
         selectedPropertyType={selectedPropertyType}
         onSelectPropertyType={setSelectedPropertyType}
         ratesLastUpdated={ratesData.lastUpdated}
+        reportMonth={housingData.reportMonth}
         cityLastUpdated={housingData.lastUpdatedCity}
         neighbourhoodLastUpdated={housingData.lastUpdatedNeighbourhood}
         darkMode={darkMode}
@@ -437,7 +438,7 @@ export default function App() {
         {activeTab === 'overview' || activeTab === 'all' ? (
           <>
             {/* 4 Big Numbers */}
-            <KpiCards resolved={resolved} rates={ratesData.rates} lang={lang} />
+            <KpiCards resolved={resolved} rates={ratesData.rates} reportMonth={housingData.reportMonth} lang={lang} />
 
             {/* Interactive Canada & GTA Market Map */}
             <MarketMap
@@ -472,6 +473,7 @@ export default function App() {
               locationLabel={resolved.locationLabel}
               propertyTypeId={selectedPropertyType}
               history={resolved.history5Year}
+              reportMonth={housingData.reportMonth}
               darkMode={darkMode}
             />
 
@@ -631,7 +633,12 @@ export default function App() {
       </main>
 
       {/* Footer Disclaimer, Attribution & Free Cloudflare D1 Feedback Form */}
-      <Footer lang={lang} />
+      <Footer
+        lang={lang}
+        reportMonth={housingData.reportMonth}
+        cityLastUpdated={housingData.lastUpdatedCity}
+        neighbourhoodLastUpdated={housingData.lastUpdatedNeighbourhood}
+      />
 
       {/* Floating Jargon Buster */}
       <JargonBusterDrawer lang={lang} />

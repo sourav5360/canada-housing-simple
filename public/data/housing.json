@@ -1,21 +1,21 @@
 {
   "_howToUpdate": [
     "2-MINUTE UPDATE GUIDE:",
-    "1. City stats (monthly, ~5th for TRREB / ~15th for CREA): update 'lastUpdatedCity', 'reportMonth', and any city's 'stats' block.",
-    "2. Neighbourhood stats (quarterly): update 'lastUpdatedNeighbourhood' and area prices under 'neighbourhoods'.",
+    "1. City estimates (hand-maintained, not official CREA/TRREB/Statistics Canada figures): update 'lastUpdatedCity', 'reportMonth', and any city's 'stats' block.",
+    "2. Neighbourhood estimates (hand-maintained): update 'lastUpdatedNeighbourhood' and area prices under 'neighbourhoods'.",
     "3. Interest rates live in public/data/rates.json and update automatically every weekday via GitHub Actions.",
     "4. Commit and push — Netlify or Cloudflare Pages rebuilds automatically."
   ],
   "_fieldGuide": {
-    "averagePrice": "Typical / benchmark price in CAD (whole number).",
+    "averagePrice": "Estimated typical price in CAD (rounded, hand-maintained — not an official benchmark).",
     "previousMonthPrice": "Last month's price in CAD (drives the trend arrow).",
     "monthsOfInventory": "Months it would take to sell every active listing at the current pace.",
     "daysOnMarket": "Typical number of days before a listing gets an accepted offer.",
     "salesToNewListingsRatio": "0-100%. Under 45 = Buyer's Market (Green), 45-65 = Balanced (Amber), Over 65 = Seller's Market (Red).",
     "salesVolume": "'Low', 'Medium', or 'High' recent monthly sales count.",
-    "rent": "Typical monthly rent for a 2-bedroom apartment in CAD."
+    "rent": "Estimated typical monthly rent for a 2-bedroom apartment in CAD (hand-maintained)."
   },
-  "source": "CREA, TRREB & Statistics Canada",
+  "source": "Hand-maintained estimates (not official CREA, TRREB, or Statistics Canada figures)",
   "lastUpdatedCity": "2026-11-16",
   "lastUpdatedNeighbourhood": "2026-10-15",
   "reportMonth": "October 2026",
@@ -171,7 +171,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 668500
         }
       ],
@@ -285,7 +285,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 847000
         }
       ],
@@ -595,7 +595,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1042000
         }
       ],
@@ -830,7 +830,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 965000
         }
       ],
@@ -1015,7 +1015,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1195000
         }
       ],
@@ -1190,7 +1190,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1185000
         }
       ],
@@ -1365,7 +1365,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1325000
         }
       ],
@@ -1540,7 +1540,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 968000
         }
       ],
@@ -1715,7 +1715,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1245000
         }
       ],
@@ -1870,7 +1870,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1310000
         }
       ],
@@ -2025,7 +2025,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1035000
         }
       ],
@@ -2180,7 +2180,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 985000
         }
       ],
@@ -2325,7 +2325,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 785000
         }
       ],
@@ -2470,7 +2470,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1235000
         }
       ],
@@ -2615,7 +2615,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1025000
         }
       ],
@@ -2760,7 +2760,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 935000
         }
       ],
@@ -2905,7 +2905,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 895000
         }
       ],
@@ -3050,7 +3050,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 935000
         }
       ],
@@ -3195,7 +3195,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 765000
         }
       ],
@@ -3340,7 +3340,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 815000
         }
       ],
@@ -3485,7 +3485,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 676000
         }
       ],
@@ -3660,7 +3660,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 765000
         }
       ],
@@ -3825,7 +3825,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 745000
         }
       ],
@@ -3980,7 +3980,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 725000
         }
       ],
@@ -4125,7 +4125,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 795000
         }
       ],
@@ -4270,7 +4270,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 625000
         }
       ],
@@ -4425,7 +4425,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 745000
         }
       ],
@@ -4570,7 +4570,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 545000
         }
       ],
@@ -4725,7 +4725,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 625000
         }
       ],
@@ -4870,7 +4870,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 635000
         }
       ],
@@ -5015,7 +5015,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 645000
         }
       ],
@@ -5160,7 +5160,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 595000
         }
       ],
@@ -5305,7 +5305,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 625000
         }
       ],
@@ -5450,7 +5450,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 475000
         }
       ],
@@ -5595,7 +5595,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 375000
         }
       ],
@@ -5740,7 +5740,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 335000
         }
       ],
@@ -5885,7 +5885,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 435000
         }
       ],
@@ -6030,7 +6030,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 515000
         }
       ],
@@ -6175,7 +6175,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 545000
         }
       ],
@@ -6320,7 +6320,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 425000
         }
       ],
@@ -6465,7 +6465,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 795000
         }
       ],
@@ -6610,7 +6610,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 695000
         }
       ],
@@ -6755,7 +6755,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1168000
         }
       ],
@@ -6940,7 +6940,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 965000
         }
       ],
@@ -7095,7 +7095,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1085000
         }
       ],
@@ -7250,7 +7250,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1125000
         }
       ],
@@ -7395,7 +7395,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1065000
         }
       ],
@@ -7540,7 +7540,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 985000
         }
       ],
@@ -7685,7 +7685,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 895000
         }
       ],
@@ -7840,7 +7840,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 785000
         }
       ],
@@ -7985,7 +7985,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 795000
         }
       ],
@@ -8130,7 +8130,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 725000
         }
       ],
@@ -8275,7 +8275,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 625000
         }
       ],
@@ -8420,7 +8420,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 735000
         }
       ],
@@ -8565,7 +8565,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 425000
         }
       ],
@@ -8710,7 +8710,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1485000
         }
       ],
@@ -8855,7 +8855,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 592000
         }
       ],
@@ -9040,7 +9040,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 425000
         }
       ],
@@ -9195,7 +9195,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 545000
         }
       ],
@@ -9340,7 +9340,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 575000
         }
       ],
@@ -9485,7 +9485,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1095000
         }
       ],
@@ -9630,7 +9630,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 395000
         }
       ],
@@ -9775,7 +9775,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 385000
         }
       ],
@@ -9920,7 +9920,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 355000
         }
       ],
@@ -10065,7 +10065,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 375000
         }
       ],
@@ -10210,7 +10210,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 564000
         }
       ],
@@ -10385,7 +10385,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 415000
         }
       ],
@@ -10530,7 +10530,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 545000
         }
       ],
@@ -10675,7 +10675,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 465000
         }
       ],
@@ -10820,7 +10820,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 535000
         }
       ],
@@ -10965,7 +10965,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 395000
         }
       ],
@@ -11110,7 +11110,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 345000
         }
       ],
@@ -11255,7 +11255,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 295000
         }
       ],
@@ -11400,7 +11400,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 395000
         }
       ],
@@ -11555,7 +11555,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 325000
         }
       ],
@@ -11700,7 +11700,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 415000
         }
       ],
@@ -11855,7 +11855,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 345000
         }
       ],
@@ -12000,7 +12000,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 275000
         }
       ],
@@ -12145,7 +12145,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 565000
         }
       ],
@@ -12300,7 +12300,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 295000
         }
       ],
@@ -12445,7 +12445,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 375000
         }
       ],
@@ -12590,7 +12590,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 335000
         }
       ],
@@ -12735,7 +12735,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 365000
         }
       ],
@@ -12880,7 +12880,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 385000
         }
       ],
@@ -13025,7 +13025,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 415000
         }
       ],
@@ -13170,7 +13170,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 585000
         }
       ],
@@ -13315,7 +13315,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 515000
         }
       ],
@@ -13460,7 +13460,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 595000
         }
       ],
@@ -13605,7 +13605,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 835000
         }
       ],
@@ -13750,7 +13750,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 845000
         }
       ],
@@ -13885,7 +13885,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 815000
         }
       ],
@@ -14030,7 +14030,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 935000
         }
       ],
@@ -14175,7 +14175,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 845000
         }
       ],
@@ -14320,7 +14320,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 745000
         }
       ],
@@ -14455,7 +14455,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 765000
         }
       ],
@@ -14590,7 +14590,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1045000
         }
       ],
@@ -14735,7 +14735,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1685000
         }
       ],
@@ -14880,7 +14880,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1145000
         }
       ],
@@ -15025,7 +15025,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1085000
         }
       ],
@@ -15170,7 +15170,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 775000
         }
       ],
@@ -15315,7 +15315,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1045000
         }
       ],
@@ -15450,7 +15450,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 895000
         }
       ],
@@ -15585,7 +15585,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 725000
         }
       ],
@@ -15720,7 +15720,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 685000
         }
       ],
@@ -15855,7 +15855,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 735000
         }
       ],
@@ -15990,7 +15990,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 625000
         }
       ],
@@ -16125,7 +16125,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 595000
         }
       ],
@@ -16260,7 +16260,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 815000
         }
       ],
@@ -16395,7 +16395,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 845000
         }
       ],
@@ -16530,7 +16530,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 815000
         }
       ],
@@ -16665,7 +16665,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1045000
         }
       ],
@@ -16800,7 +16800,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 565000
         }
       ],
@@ -16935,7 +16935,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 615000
         }
       ],
@@ -17070,7 +17070,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 785000
         }
       ],
@@ -17205,7 +17205,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 775000
         }
       ],
@@ -17340,7 +17340,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 645000
         }
       ],
@@ -17475,7 +17475,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 655000
         }
       ],
@@ -17610,7 +17610,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 575000
         }
       ],
@@ -17745,7 +17745,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 455000
         }
       ],
@@ -17880,7 +17880,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 515000
         }
       ],
@@ -18015,7 +18015,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 525000
         }
       ],
@@ -18150,7 +18150,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 695000
         }
       ],
@@ -18285,7 +18285,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 635000
         }
       ],
@@ -18420,7 +18420,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 725000
         }
       ],
@@ -18555,7 +18555,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 495000
         }
       ],
@@ -18690,7 +18690,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 315000
         }
       ],
@@ -18825,7 +18825,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 445000
         }
       ],
@@ -18960,7 +18960,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1085000
         }
       ],
@@ -19095,7 +19095,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 945000
         }
       ],
@@ -19230,7 +19230,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 815000
         }
       ],
@@ -19365,7 +19365,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1365000
         }
       ],
@@ -19500,7 +19500,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 1145000
         }
       ],
@@ -19645,7 +19645,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 665000
         }
       ],
@@ -19780,7 +19780,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 675000
         }
       ],
@@ -19915,7 +19915,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 735000
         }
       ],
@@ -20050,7 +20050,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 845000
         }
       ],
@@ -20185,7 +20185,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 695000
         }
       ],
@@ -20320,7 +20320,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 625000
         }
       ],
@@ -20455,7 +20455,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 695000
         }
       ],
@@ -20590,7 +20590,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 515000
         }
       ],
@@ -20725,7 +20725,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 495000
         }
       ],
@@ -20860,7 +20860,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 445000
         }
       ],
@@ -20995,7 +20995,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 455000
         }
       ],
@@ -21130,7 +21130,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 365000
         }
       ],
@@ -21265,7 +21265,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 435000
         }
       ],
@@ -21400,7 +21400,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 455000
         }
       ],
@@ -21535,7 +21535,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 765000
         }
       ],
@@ -21670,7 +21670,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 375000
         }
       ],
@@ -21805,7 +21805,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 425000
         }
       ],
@@ -21940,7 +21940,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 365000
         }
       ],
@@ -22075,7 +22075,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 285000
         }
       ],
@@ -22210,7 +22210,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 375000
         }
       ],
@@ -22345,7 +22345,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 445000
         }
       ],
@@ -22480,7 +22480,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 355000
         }
       ],
@@ -22615,7 +22615,7 @@
         },
         {
           "date": "2026-10",
-          "label": "Now",
+          "label": "Oct 2026",
           "price": 315000
         }
       ],
