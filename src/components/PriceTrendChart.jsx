@@ -29,7 +29,7 @@ function CustomTooltip({ active, payload, label }) {
         {label} ({point.date})
       </p>
       <p className="font-display mt-1 text-lg font-bold text-zinc-950 tabular-nums dark:text-white">
-        Estimated: {formatCAD(point.price)}
+        Modelled estimate: {formatCAD(point.price)}
       </p>
       {point.callout ? (
         <p className="mt-1.5 border-t border-zinc-100 pt-1.5 text-xs leading-snug text-emerald-700 dark:border-zinc-800 dark:text-emerald-300">
@@ -40,7 +40,7 @@ function CustomTooltip({ active, payload, label }) {
   );
 }
 
-export default function PriceTrendChart({ locationLabel, propertyTypeId, history, reportMonth, darkMode }) {
+export default function PriceTrendChart({ locationLabel, propertyTypeId, history, historyIsRescaled = false, isNeighbourhood = false, reportMonth, darkMode }) {
   const propertyLabel = PROPERTY_TYPES.find((p) => p.id === propertyTypeId)?.label ?? 'All Homes';
 
   const displayHistory = useMemo(
@@ -92,7 +92,10 @@ export default function PriceTrendChart({ locationLabel, propertyTypeId, history
             5-Year Modelled Price History (estimate) — {locationLabel} ({propertyLabel})
           </h2>
           <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-            Templated, modelled estimate history — not measured prices. The last point is the {reportMonth} estimate ({lastPointLabel}), not a live or current price.
+            {historyIsRescaled
+              ? `Rescaled modelled estimate — the city curve rescaled to this ${isNeighbourhood ? 'neighbourhood' : 'home type'}, not a measured ${isNeighbourhood ? 'neighbourhood' : 'per-type'} history.`
+              : 'Templated, modelled estimate history — not measured prices.'}{' '}
+            The last point is the {reportMonth} estimate ({lastPointLabel}), not a live or current price.
           </p>
         </div>
 
@@ -195,7 +198,10 @@ export default function PriceTrendChart({ locationLabel, propertyTypeId, history
       <p className="mt-4 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
         <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-500" />
         <span>
-          Hover or tap any point to inspect the modelled estimate for that month. The numbered pins are plain-English context for the modelled curve, not measured turning points.
+          Hover or tap any point to inspect the modelled estimate for that month.
+          {historyIsRescaled
+            ? ' This curve is rescaled from the city history, so it does not show measured turning points for this selection.'
+            : ' The numbered pins are plain-English context for the modelled curve, not measured turning points.'}
         </span>
       </p>
     </section>

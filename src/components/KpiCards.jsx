@@ -49,17 +49,10 @@ export default function KpiCards({ resolved, rates, reportMonth, lang = 'en' }) 
       ? t(lang, 'steadyVsUpdate')
       : `${policyDiff > 0 ? '+' : ''}${policyDiff.toFixed(2)}% ${t(lang, 'vsLastUpdate')}`;
 
-  const moiDiff = Number(
-    (resolved.monthsOfInventory - resolved.previousMonthsOfInventory).toFixed(1)
-  );
-  const moiTrendLabel =
-    Math.abs(moiDiff) < 0.05
-      ? t(lang, 'sameAsLastMo')
-      : `${moiDiff > 0 ? '+' : ''}${moiDiff.toFixed(1)} mo ${t(lang, 'vsLastMo')}`;
-
-  const domDiff = resolved.daysOnMarket - resolved.previousDaysOnMarket;
-  const domTrendLabel =
-    domDiff === 0 ? t(lang, 'sameAsLastMo') : `${domDiff > 0 ? '+' : ''}${domDiff}d ${t(lang, 'vsLastMo')}`;
+  // No measured prior-month MOI/DOM exists in the dataset, so there is no
+  // trend to show — only an honest "no prior-month data" pill.
+  const moiTrendLabel = t(lang, 'noPriorMonthData');
+  const domTrendLabel = t(lang, 'noPriorMonthData');
 
   return (
     <section aria-labelledby="big-numbers-heading">
@@ -74,6 +67,15 @@ export default function KpiCards({ resolved, rates, reportMonth, lang = 'en' }) 
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             {t(lang, 'bigNumbersSub', reportMonth)}
           </p>
+          {resolved.isNeighbourhoodTypeEstimate ? (
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              {t(lang, 'modelledNeighbourhoodTypeNote')}
+            </p>
+          ) : resolved.isTypeBreakdown ? (
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              {t(lang, 'modelledTypeNote')}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -192,7 +194,7 @@ export default function KpiCards({ resolved, rates, reportMonth, lang = 'en' }) 
               </span>
             </div>
             <div className="mt-2.5">
-              <TrendPill delta={moiDiff} label={moiTrendLabel} goodWhenUp={true} />
+              <TrendPill delta={0} label={moiTrendLabel} neutral />
             </div>
           </div>
           <p className="mt-4 border-t border-zinc-100 pt-3 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
@@ -220,7 +222,7 @@ export default function KpiCards({ resolved, rates, reportMonth, lang = 'en' }) 
               </span>
             </div>
             <div className="mt-2.5">
-              <TrendPill delta={domDiff} label={domTrendLabel} goodWhenUp={true} />
+              <TrendPill delta={0} label={domTrendLabel} neutral />
             </div>
           </div>
           <p className="mt-4 border-t border-zinc-100 pt-3 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">

@@ -48,7 +48,14 @@ All hand-maintained housing estimates (prices, rents, and market stats — not o
 
 1. **City Estimates (hand-maintained):** Update `"lastUpdatedCity"`, `"reportMonth"`, and `stats.all` fields (`averagePrice`, `previousMonthPrice`, `monthsOfInventory`, `daysOnMarket`, `salesToNewListingsRatio`).
 2. **Neighbourhood Estimates (hand-maintained):** Update `"lastUpdatedNeighbourhood"` and entries under `cities.[cityId].neighbourhoods.[areaId]`.
-3. **Commit & Push to GitHub:** Once connected to Cloudflare Pages, every push auto-deploys in ~30 seconds.
+3. **Modelled breakdowns (not measured):** Detached/townhouse/condo `stats` are constant offsets from `stats.all`; neighbourhood-by-type figures are synthesized in `resolveSelectionMetrics` (area price × type multiplier, MOI/DOM/SNLR = area + 0.6 × city type delta); neighbourhood/type price history is the city curve rescaled. The UI labels all of these as modelled estimates. There is no measured prior-month MOI/DOM, so the UI shows "No prior-month data" instead of a trend — do not re-add `previousMonthsOfInventory`/`previousDaysOnMarket` offsets as if they were data.
+4. **Commit & Push to GitHub:** Once connected to Cloudflare Pages, every push auto-deploys in ~30 seconds.
+
+### Scores & Mood Counts (no invented precision)
+
+- **Contract scanner:** counts-based verdict only (red-flag / watch-out / protection counts, checks run, words scanned). There is no numeric safety score — it is a keyword heuristic over the text provided, a no-flags verdict requires ≥300 words, and no-flags never means "clean". Do not re-add a clamped 0–100 score.
+- **Lifestyle notes:** no x.x/10 ratings. The app holds no sourced transit/walkability/school data, so those rows say "Not rated" with what to verify; the only derived row is a plain price band from the modelled typical-price estimate, labelled as not a value rating.
+- **YouTube commentator mood:** percentages are computed in the browser from the `tone` field of videos actually loaded from the feed, with counts shown (e.g. 2/12). No hard-coded fallback counts and no pre-load video count — loading/unavailable states show instead. Tone itself is a keyword match on title + description in the feed generators, disclosed in the UI.
 
 ---
 

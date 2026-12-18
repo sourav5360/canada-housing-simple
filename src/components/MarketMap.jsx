@@ -99,7 +99,10 @@ export default function MarketMap({
               {t(lang, 'mapTitle')} ({propertyLabel})
             </h2>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              {t(lang, 'mapSub')}
+              {t(lang, 'mapSub')}{' '}
+              {selectedPropertyType !== 'all'
+                ? t(lang, 'modelledTypeNote')
+                : 'Pin prices and colours use estimates, not measured stats.'}
             </p>
           </div>
         </div>
@@ -271,10 +274,11 @@ export default function MarketMap({
             <span className="text-zinc-500 dark:text-zinc-400">•</span>
             <span className="font-bold text-zinc-900 tabular-nums dark:text-zinc-100">
               {formatCAD(activeMetrics.averagePrice)}
+              {activeMetrics.isTypeBreakdown ? ' modelled est.' : ' est.'}
             </span>
             <span className="text-zinc-500 dark:text-zinc-400">•</span>
             <span className="text-zinc-600 dark:text-zinc-300">
-              {activeStatus.sublabel} ({activeMetrics.salesToNewListingsRatio}% SNLR, {activeMetrics.daysOnMarket} days to sell)
+              {activeStatus.sublabel} (est. {activeMetrics.salesToNewListingsRatio}% SNLR, est. {activeMetrics.daysOnMarket} days to sell)
             </span>
           </div>
           {selectedCityId !== activeCity.id ? (

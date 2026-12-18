@@ -74,20 +74,38 @@ export function formatShortDate(isoDate) {
 }
 
 /**
- * Resolves exact metrics + scaled 5-year history for any (city, neighbourhood, propertyType).
+ * Resolves modelled metrics + scaled 5-year history for any (city, neighbourhood, propertyType).
  * areaId === 'all' or absent resolves city-wide stats.
+ *
+ * Honesty notes (2026-12-18 audit, Stage B):
+ * - City detached/townhouse/condo breakdowns in housing.json are constant
+ *   offsets from the all-homes figures, not measured per-type stats.
+ * - Neighbourhood x property-type figures do not exist in the dataset; they
+ *   are synthesized below (area price x a type multiplier; MOI/DOM/SNLR =
+ *   area value + 0.6 x the city type delta, clamped).
+ * - The dataset's previous-month MOI/DOM values are invented constant
+ *   offsets (e.g. previousMOI = MOI + 0.1), so no prior-month MOI/DOM is
+ *   exposed: previousMonthsOfInventory / previousDaysOnMarket are null and
+ *   callers must show "no prior-month data" instead of a trend.
+ * - For a neighbourhood and/or a property type, history5Year is the city
+ *   curve rescaled by the current-price ratio, not a measured area/type
+ *   history; city callouts are dropped in that case.
+ * Callers use the isTypeBreakdown / isNeighbourhoodTypeEstimate /
+ * historyIsRescaled flags to label these as modelled estimates.
  */
 export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = 'all') {
   const cityAll = city.stats.all;
   const cityType = city.stats[propertyTypeId] || cityAll;
   const area = areaId && areaId !== 'all' ? city.neighbourhoods?.[areaId] || null : null;
+  const isTypeBreakdown = propertyTypeId !== 'all';
 
   let averagePrice = cityType.averagePrice;
   let previousMonthPrice = cityType.previousMonthPrice;
   let monthsOfInventory = cityType.monthsOfInventory;
-  let previousMonthsOfInventory = cityType.previousMonthsOfInventory;
+  // No measured prior-month MOI/DOM exists in the dataset (see note above).
+  const previousMonthsOfInventory = null;
   let daysOnMarket = cityType.daysOnMarket;
-  let previousDaysOnMarket = cityType.previousDaysOnMarket;
+  const previousDaysOnMarket = null;
   let salesToNewListingsRatio = cityType.salesToNewListingsRatio;
   let salesVolume = null;
   let vibe = null;
@@ -107,14 +125,7 @@ export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = '
     const snlrDelta = cityType.salesToNewListingsRatio - cityAll.salesToNewListingsRatio;
 
     monthsOfInventory = Number(Math.max(1.0, area.monthsOfInventory + moiDelta * 0.6).toFixed(1));
-    previousMonthsOfInventory = Number(
-      Math.max(1.0, monthsOfInventory + (averagePrice < previousMonthPrice ? -0.1 : 0.1)).toFixed(1)
-    );
     daysOnMarket = Math.max(10, Math.round(area.daysOnMarket + domDelta * 0.6));
-    previousDaysOnMarket = Math.max(
-      10,
-      daysOnMarket + (averagePrice < previousMonthPrice ? -1 : 1)
-    );
     salesToNewListingsRatio = Math.max(
       20,
       Math.min(85, Math.round(area.salesToNewListingsRatio + snlrDelta * 0.6))
@@ -123,16 +134,27 @@ export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = '
     vibe = area.vibe;
   }
 
-  // Scale city's 5-year history curve cleanly to match current averagePrice
+  // Scale city's modelled 5-year history curve to match current averagePrice.
+  // For a neighbourhood and/or property type this is a rescaled city curve,
+  // not a measured history for that area/type, so city callouts (which
+  // describe the city curve) are not carried over.
+  const historyIsRescaled = Boolean(area) || isTypeBreakdown;
   const baseCurrent = city.history[city.history.length - 1]?.price || cityAll.averagePrice || 1;
   const ratio = averagePrice / baseCurrent;
   const history5Year = city.history.map((pt, idx) => ({
     ...pt,
+    ...(historyIsRescaled ? { callout: null } : null),
     price: idx === city.history.length - 1 ? averagePrice : Math.round((pt.price * ratio) / 500) * 500,
   }));
 
   return {
     isNeighbourhood: Boolean(area),
+    propertyTypeId,
+    // City type breakdowns are constant-offset modelled estimates.
+    isTypeBreakdown,
+    // Neighbourhood x type figures are synthesized in this function.
+    isNeighbourhoodTypeEstimate: Boolean(area) && isTypeBreakdown,
+    historyIsRescaled,
     area,
     areaId: area ? areaId : 'all',
     locationLabel: area ? `${city.shortName} — ${area.name}` : city.name,
@@ -212,6 +234,11 @@ export function getMarketWeatherSummary(city, resolved, propertyTypeId) {
     : `in ${city.shortName}`;
 
   const homes = getPropertyPhrase(propertyTypeId);
+  const estimatePhrase = resolved.isNeighbourhoodTypeEstimate
+    ? 'In this modelled neighbourhood-by-type estimate'
+    : resolved.isTypeBreakdown
+    ? 'In this modelled type-breakdown estimate'
+    : 'In this estimate';
   const status = getMarketStatus(resolved.salesToNewListingsRatio);
   const priceDiff = resolved.averagePrice - resolved.previousMonthPrice;
   const priceDirection =
@@ -223,18 +250,18 @@ export function getMarketWeatherSummary(city, resolved, propertyTypeId) {
 
   if (status.key === 'buyer') {
     return (
-      `In this estimate, there are plenty of ${homes} for sale ${place}, and listings sit for about ${resolved.daysOnMarket} days before selling. ` +
+      `${estimatePhrase}, there are plenty of ${homes} for sale ${place}, and listings sit for about ${resolved.daysOnMarket} days before selling. ` +
       `Because buyers have lots of choice and prices are ${priceDirection}, you can take your time and negotiate a better deal.`
     );
   }
   if (status.key === 'balanced') {
     return (
-      `In this estimate, the number of ${homes} for sale ${place} matches the number of people looking to buy, with homes selling in around ${resolved.daysOnMarket} days. ` +
+      `${estimatePhrase}, the number of ${homes} for sale ${place} matches the number of people looking to buy, with homes selling in around ${resolved.daysOnMarket} days. ` +
       `Prices are ${priceDirection}, so neither buyers nor sellers are getting pushed around.`
     );
   }
   return (
-    `In this estimate, there are not enough ${homes} for sale ${place} to keep up with buyers, so listings get snapped up in roughly ${resolved.daysOnMarket} days. ` +
+    `${estimatePhrase}, there are not enough ${homes} for sale ${place} to keep up with buyers, so listings get snapped up in roughly ${resolved.daysOnMarket} days. ` +
     `With few choices and prices ${priceDirection}, sellers hold the power and popular homes can get multiple offers.`
   );
 }
@@ -1544,74 +1571,60 @@ export function calculateRentalInvestment({
 }
 
 /**
- * PRO FEATURE 5: Neighbourhood & City Lifestyle Scorecard (1–10 ELI5 ratings).
+ * PRO FEATURE 5: Neighbourhood & City Lifestyle Notes.
+ *
+ * Deliberately NOT scores: this app holds no sourced transit, walkability,
+ * school, or lot-size data, so rating those out of 10 from an area name or
+ * a price would be invented precision. Each row either states the basis it
+ * does have (the modelled typical-price estimate, as a plain price band)
+ * or says "Not rated" and what to verify instead.
  */
-export function getLifestyleScores(city, resolved) {
-  const id = city?.id || 'canada';
-  const areaName = (resolved?.shortLocationLabel || '').toLowerCase();
-  const price = resolved?.averagePrice || 680_000;
-
-  const majorTransitHubs = new Set(['toronto', 'montreal', 'vancouver', 'ottawa', 'calgary', 'edmonton', 'mississauga', 'brampton', 'vaughan', 'markham', 'richmond-hill', 'burnaby', 'surrey', 'laval', 'halifax', 'winnipeg', 'hamilton', 'kitchener', 'waterloo']);
-  const downtownKeywords = ['downtown', 'bay', 'king', 'queen', 'city centre', 'square one', 'beltline', 'yaletown', 'plateau', 'ville-marie', 'byward', 'corridor'];
-  const isDowntownArea = downtownKeywords.some((k) => areaName.includes(k));
-  const isMajorHub = majorTransitHubs.has(id);
-
-  const transitScore = isDowntownArea ? 9.4 : isMajorHub ? 7.8 : 5.6;
-  const walkScore = isDowntownArea ? 9.2 : id === 'toronto' || id === 'montreal' || id === 'vancouver' ? 8.4 : isMajorHub ? 7.1 : 6.2;
-  const familyScore = isDowntownArea ? 6.8 : price > 950_000 ? 8.8 : 8.5;
-  const spaceScore = isDowntownArea ? 5.2 : !isMajorHub ? 9.1 : 7.6;
-  const valueScore = Math.max(4.0, Math.min(9.6, Number((10.5 - price / 230_000).toFixed(1))));
+export function getLifestyleNotes(resolved) {
+  const price = Number(resolved?.averagePrice) || null;
+  const priceBand =
+    price == null
+      ? 'Price band unavailable'
+      : price < 500_000
+      ? 'Under $500k typical-price band'
+      : price < 800_000
+      ? '$500k–$800k typical-price band'
+      : price < 1_100_000
+      ? '$800k–$1.1M typical-price band'
+      : 'Over $1.1M typical-price band';
 
   return [
     {
       key: 'value',
-      label: 'Value for Money',
-      score: valueScore,
+      label: 'Price Level (Not a Value Rating)',
+      value: priceBand,
       note:
-        valueScore >= 7.5
-          ? 'Your dollar stretches much further here than in big-city cores.'
-          : valueScore >= 6.0
-          ? 'Middle-of-the-road Canadian pricing for the jobs and shops nearby.'
-          : 'Pricier area — you pay extra for top location and high demand.',
-    },
-    {
-      key: 'family',
-      label: 'Family & Schools',
-      score: familyScore,
-      note: isDowntownArea
-        ? 'Great parks and culture, though most homes are smaller condos.'
-        : 'Quiet streets, parks, and family-sized layouts make it popular with parents.',
+        price == null
+          ? 'No typical-price estimate is loaded for this selection, so no price band is shown.'
+          : `Basis: only this app's modelled typical-price estimate (${formatCAD(price)}) for the selected area and home type. A lower band means a lower estimated price — it says nothing about value for money, which depends on the specific home, street, and what you need nearby.`,
     },
     {
       key: 'transit',
       label: 'Commute & Transit',
-      score: transitScore,
-      note:
-        transitScore >= 8.5
-          ? 'Easy buses, trains, or subway right outside your door.'
-          : transitScore >= 7.0
-          ? 'Good highways and commuter rail/bus links into major job centres.'
-          : 'Mostly a driving town — plan on owning a car for daily errands.',
-    },
-    {
-      key: 'space',
-      label: 'Space & Yards',
-      score: spaceScore,
-      note:
-        spaceScore >= 8.5
-          ? 'Bigger driveways, backyards, and breathing room compared to downtown.'
-          : spaceScore >= 7.0
-          ? 'Healthy mix of family backyards, townhomes, and newer condos.'
-          : 'High-rise living — trade a backyard for short walks to restaurants.',
+      value: 'Not rated — no sourced data',
+      note: 'This app has no transit schedules, station distances, or commute-time data, so we do not guess a rating from the city or area name. Check the actual route to work/school at rush hour before offering.',
     },
     {
       key: 'walk',
       label: 'Walkability & Shops',
-      score: walkScore,
-      note:
-        walkScore >= 8.0
-          ? 'Coffee, groceries, and dining are an easy stroll away.'
-          : 'Main plazas and parks are a short drive or quick bike ride away.',
+      value: 'Not rated — no sourced data',
+      note: 'No walkability or amenity dataset is loaded here. Walk the street yourself and check groceries, pharmacy, and daily errands from the exact address.',
+    },
+    {
+      key: 'family',
+      label: 'Family & Schools',
+      value: 'Not rated — no sourced data',
+      note: 'School quality and catchments cannot be inferred from price or from whether an area name sounds suburban. Confirm the assigned schools and catchment boundaries with the local school board for the exact address.',
+    },
+    {
+      key: 'space',
+      label: 'Space & Yards',
+      value: 'Not rated — depends on the property',
+      note: 'Lot size, yard, and interior space vary home by home, not by neighbourhood label. Compare the listing\u2019s lot dimensions and finished square footage for each property you tour.',
     },
   ];
 }

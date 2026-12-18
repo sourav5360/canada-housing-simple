@@ -141,7 +141,10 @@ export default function CityComparison({ cities, selectedPropertyType, rates }) 
           City-to-City or Area-to-Area Comparison ({propertyLabel})
         </h2>
         <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-          Compare any two cities or two specific neighbourhoods side-by-side to see the exact monthly payment difference.
+          Compare any two cities or two specific neighbourhoods side-by-side to see the estimated monthly payment difference.
+          {selectedPropertyType !== 'all'
+            ? ' Detached / townhouse / condo figures are modelled estimates (constant offsets from all homes; neighbourhood-by-type figures are synthesized), not measured per-type stats.'
+            : ' Prices, days on market, and competition levels are estimates, not measured stats.'}
         </p>
       </div>
 
@@ -207,7 +210,7 @@ export default function CityComparison({ cities, selectedPropertyType, rates }) 
             <dl className="mt-4 divide-y divide-zinc-200/70 dark:divide-zinc-800">
               <div className="flex items-center justify-between py-2.5">
                 <dt className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Typical Home Price
+                  Estimated Home Price{resolved.isTypeBreakdown ? ' (modelled)' : ''}
                 </dt>
                 <dd className="font-display text-base font-bold text-zinc-950 tabular-nums dark:text-white">
                   {formatCAD(resolved.averagePrice)}
@@ -225,7 +228,7 @@ export default function CityComparison({ cities, selectedPropertyType, rates }) 
 
               <div className="flex items-center justify-between py-2.5">
                 <dt className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Typical Time to Sell
+                  Estimated Time to Sell{resolved.isTypeBreakdown ? ' (modelled)' : ''}
                 </dt>
                 <dd className="text-xs font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
                   {resolved.daysOnMarket} days
@@ -234,7 +237,7 @@ export default function CityComparison({ cities, selectedPropertyType, rates }) 
 
               <div className="flex items-center justify-between py-2.5">
                 <dt className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Competition Level
+                  Estimated Competition Level{resolved.isTypeBreakdown ? ' (modelled)' : ''}
                 </dt>
                 <dd className="text-xs font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
                   {status.sublabel} ({resolved.salesToNewListingsRatio}%)
@@ -253,7 +256,7 @@ export default function CityComparison({ cities, selectedPropertyType, rates }) 
           </span>
         ) : (
           <span>
-            <strong className="text-zinc-900 dark:text-white">Plain-English takeaway:</strong> Buying a typical home in{' '}
+            <strong className="text-zinc-900 dark:text-white">Plain-English takeaway (based on modelled estimates):</strong> Buying a typical home in{' '}
             <strong className="text-zinc-900 dark:text-white">{cheaper.locationLabel}</strong> costs{' '}
             <strong className="text-emerald-700 dark:text-emerald-400">{formatCAD(priceGap)} less</strong> than in{' '}
             <strong className="text-zinc-900 dark:text-white">{pricier.locationLabel}</strong>, saving you roughly{' '}

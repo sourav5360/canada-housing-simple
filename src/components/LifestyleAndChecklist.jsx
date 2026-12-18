@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Compass, ClipboardCheck, RotateCcw, Sparkles } from 'lucide-react';
-import { getLifestyleScores } from '../utils/mortgage';
+import { getLifestyleNotes } from '../utils/mortgage';
 import { t } from '../utils/i18n';
 
 const CHECKLIST_STORAGE_KEY = 'chp-buyer-checklist-v1';
@@ -43,8 +43,8 @@ const BUYER_STEPS = [
   },
 ];
 
-export default function LifestyleAndChecklist({ city, resolved, lang = 'en' }) {
-  const scores = getLifestyleScores(city, resolved);
+export default function LifestyleAndChecklist({ resolved, lang = 'en' }) {
+  const notes = getLifestyleNotes(resolved);
 
   const [checkedIds, setCheckedIds] = useState(() => {
     if (typeof window === 'undefined') return [];
@@ -79,7 +79,7 @@ export default function LifestyleAndChecklist({ city, resolved, lang = 'en' }) {
       id="pro-lifestyle-checklist"
       className="scroll-mt-24 grid grid-cols-1 gap-6 lg:grid-cols-12"
     >
-      {/* Left: Area Lifestyle & Livability Scorecard */}
+      {/* Left: Area Lifestyle Notes (no invented scores — see getLifestyleNotes) */}
       <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-xs lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900 sm:p-6">
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400">
@@ -102,35 +102,21 @@ export default function LifestyleAndChecklist({ city, resolved, lang = 'en' }) {
         </div>
 
         <div className="mt-5 space-y-4">
-          {scores.map((item) => {
-            const barColor =
-              item.score >= 8
-                ? 'bg-emerald-500'
-                : item.score >= 6.5
-                ? 'bg-amber-500'
-                : 'bg-indigo-500';
-            return (
-              <div key={item.key}>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {item.label}
-                  </span>
-                  <span className="font-display text-sm font-bold text-zinc-950 tabular-nums dark:text-white">
-                    {item.score.toFixed(1)} / 10
-                  </span>
-                </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${barColor}`}
-                    style={{ width: `${Math.min(100, Math.round(item.score * 10))}%` }}
-                  />
-                </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                  {item.note}
-                </p>
+          {notes.map((item) => (
+            <div key={item.key}>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  {item.label}
+                </span>
+                <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-bold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                  {item.value}
+                </span>
               </div>
-            );
-          })}
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                {item.note}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
