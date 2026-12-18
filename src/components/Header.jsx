@@ -178,7 +178,7 @@ export default function Header({
   };
 
   return (
-    <header className="border-b border-zinc-200/80 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur-md md:sticky md:top-0 md:z-30 dark:border-zinc-800/80 dark:bg-zinc-950/95">
+    <header className="relative z-30 border-b border-zinc-200/80 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95">
       <div className="mx-auto max-w-6xl px-3.5 sm:px-6 lg:px-8 2xl:max-w-7xl">
         {/* Top bar: Brand + Timestamps + Watchlist Save + Share + Print + EN/FR + Theme */}
         <div className="flex flex-wrap items-center justify-between gap-2 py-3 sm:py-3.5">
@@ -365,7 +365,7 @@ export default function Header({
                     <span>{m.shortLocationLabel}</span>
                     <span className="text-[11px] font-bold opacity-75 tabular-nums">
                       {formatCAD(m.averagePrice, true)}
-                      {m.isTypeBreakdown ? ' modelled est.' : ' est.'}
+                      {m.isTypeBreakdown ? ' modelled est.' : m.isOfficialBoard ? '' : ' est.'}
                     </span>
                   </button>
                   <button
