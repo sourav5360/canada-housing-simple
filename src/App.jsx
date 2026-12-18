@@ -585,12 +585,8 @@ export default function App() {
               rates={ratesData.rates}
             />
 
-            {/* PRO: Area Lifestyle Scorecard & Interactive Home-Buying Readiness Checklist */}
-            <LifestyleAndChecklist
-              city={city}
-              resolved={resolved}
-              lang={lang}
-            />
+            {/* PRO: Area Lifestyle Notes (unrated — no sourced data) & Home-Buying Checklist */}
+            <LifestyleAndChecklist resolved={resolved} lang={lang} />
           </>
         ) : null}
 
