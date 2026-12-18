@@ -58,8 +58,9 @@ export default function AffordabilityFinder({
         downPaymentCash,
         monthlyDebts,
         annualRatePercent: fixedRate,
+        city: currentCity,
       }),
-    [annualIncome, downPaymentCash, monthlyDebts, fixedRate]
+    [annualIncome, downPaymentCash, monthlyDebts, fixedRate, currentCity]
   );
 
   const allCityRows = useMemo(() => {

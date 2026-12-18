@@ -76,11 +76,13 @@ export default function MarketWeatherHero({
             <span>{propertyLabel}</span>
             <span aria-hidden="true">•</span>
             <span>
-              {resolved.isNeighbourhoodTypeEstimate
+              {resolved.isOfficialBoard
+                ? `Official Board Data (${resolved.boardSource})`
+                : resolved.isNeighbourhoodTypeEstimate
                 ? 'Modelled neighbourhood-by-type estimate'
                 : resolved.isTypeBreakdown
                 ? 'Modelled type-breakdown estimate'
-                : 'Estimate'}{' '}
+                : 'Regional estimate'}{' '}
               • {reportMonth}
             </span>
           </div>
@@ -135,11 +137,13 @@ export default function MarketWeatherHero({
           ) : null}
 
           <p className="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">
-            This colour badge is based on the estimated {reportMonth} sales-to-new-listings ratio — it is not a live market reading.
+            {resolved.isOfficialBoard
+              ? `Backed by published ${reportMonth} figures from ${resolved.boardSource} (${resolved.priceMetricLabel}). Monthly resale reports update once per month (not minute-by-minute).`
+              : `This colour badge uses our ${reportMonth} regional estimate (smaller towns and sub-areas do not publish a free monthly board feed).`}
             {resolved.isNeighbourhoodTypeEstimate
-              ? ' The neighbourhood-by-type price, months of inventory, days on market, and ratio behind it are modelled estimates synthesized from the area and city type estimates, not measured stats.'
+              ? ' The neighbourhood-by-type price, months of inventory, days on market, and ratio behind it are modelled estimates synthesized from the area and city figures, not measured stats.'
               : resolved.isTypeBreakdown
-              ? ' The detached / townhouse / condo figures behind it are modelled estimates (constant offsets from all homes), not measured per-type stats.'
+              ? ' The detached / townhouse / condo figures behind it are modelled offsets from all homes, not measured per-type board stats.'
               : ''}
           </p>
         </div>

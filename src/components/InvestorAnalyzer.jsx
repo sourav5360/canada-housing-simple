@@ -20,6 +20,7 @@ export default function InvestorAnalyzer({
   const [monthlyRent, setMonthlyRent] = useState(smartDefaultRent);
   const [downPaymentPct, setDownPaymentPct] = useState(20);
   const [vacancyPct, setVacancyPct] = useState(8);
+  const [expectedGrowthPct, setExpectedGrowthPct] = useState(3);
 
   useEffect(() => {
     setMonthlyRent(smartDefaultRent);
@@ -34,6 +35,7 @@ export default function InvestorAnalyzer({
     city,
     propertyTypeId,
     vacancyAndRepairsPct: vacancyPct,
+    expectedAppreciationPct: expectedGrowthPct,
   });
 
   const badgeTone = {
@@ -77,8 +79,8 @@ export default function InvestorAnalyzer({
         </span>
       </div>
 
-      {/* 3 Simple Sliders */}
-      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {/* 4 Simple Editable Sliders */}
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
           <div className="flex items-center justify-between text-xs">
             <label htmlFor="slider-inv-rent" className="font-semibold text-zinc-800 dark:text-zinc-200">
@@ -150,6 +152,30 @@ export default function InvestorAnalyzer({
             Smart landlords set aside ~8% of rent for broken appliances and weeks between tenants.
           </p>
         </div>
+
+        <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+          <div className="flex items-center justify-between text-xs">
+            <label htmlFor="slider-inv-growth" className="font-semibold text-zinc-800 dark:text-zinc-200">
+              Assumed Home Growth
+            </label>
+            <span className="font-display text-base font-bold text-zinc-950 tabular-nums dark:text-white">
+              {expectedGrowthPct}% / yr
+            </span>
+          </div>
+          <input
+            id="slider-inv-growth"
+            type="range"
+            min={0}
+            max={6}
+            step={0.5}
+            value={expectedGrowthPct}
+            onChange={(e) => setExpectedGrowthPct(Number(e.target.value))}
+            className="fintech-slider mt-3 bg-zinc-200 dark:bg-zinc-800"
+          />
+          <p className="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+            Your own guess for yearly home appreciation (set to 0% for pure cash-flow + paydown only).
+          </p>
+        </div>
       </div>
 
       {/* 4 ELI5 Pro Investor KPI Cards */}
@@ -204,13 +230,13 @@ export default function InvestorAnalyzer({
 
         <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/25">
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-            Total Return (w/ Paydown + 3% Growth)
+            Total Return (w/ Paydown + {expectedGrowthPct}% Growth)
           </span>
           <p className="font-display mt-1 text-2xl font-bold text-zinc-950 tabular-nums dark:text-white">
             {inv.totalReturnPct > 0 ? `+${inv.totalReturnPct}%` : `${inv.totalReturnPct}%`}/yr
           </p>
           <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-            Includes ~{formatCAD(inv.year1PrincipalPaid)}/yr of your mortgage paid off by the tenant plus modest 3% home value growth.
+            Includes ~{formatCAD(inv.year1PrincipalPaid)}/yr of your mortgage paid off by the tenant plus your {expectedGrowthPct}% growth assumption.
           </p>
         </div>
       </div>

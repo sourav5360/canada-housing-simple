@@ -21,6 +21,7 @@ export default function SellerAndBreakTools({
   );
   const [commissionPct, setCommissionPct] = useState(4.5);
   const [sellerPenalty, setSellerPenalty] = useState(0);
+  const [sellerLegalFees, setSellerLegalFees] = useState(2000);
 
   useEffect(() => {
     setSalePrice(resolved.averagePrice);
@@ -32,7 +33,7 @@ export default function SellerAndBreakTools({
     remainingMortgage,
     commissionPct,
     provinceCode: city.provinceCode,
-    legalFees: 2000,
+    legalFees: sellerLegalFees,
     mortgagePenalty: sellerPenalty,
   });
 
@@ -41,6 +42,7 @@ export default function SellerAndBreakTools({
   const [oldRate, setOldRate] = useState(5.79);
   const [monthsLeft, setMonthsLeft] = useState(24);
   const [mortgageType, setMortgageType] = useState('variable'); // 'variable' | 'fixed'
+  const [dischargeFees, setDischargeFees] = useState(1000);
 
   const liveNewRate =
     mortgageType === 'fixed' ? rates.fixedFiveYear.value : rates.variableFiveYear.value;
@@ -51,6 +53,7 @@ export default function SellerAndBreakTools({
     newRate: liveNewRate,
     monthsRemaining: monthsLeft,
     mortgageType,
+    dischargeAndSwitchFees: dischargeFees,
   });
 
   const breakTone = {
@@ -204,8 +207,23 @@ export default function SellerAndBreakTools({
                   <span>Realtor fees + {city.province} tax ({seller.commissionTaxPct}%)</span>
                   <span className="font-semibold text-rose-300">-{formatCAD(seller.totalCommissionWithTax)}</span>
                 </div>
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="seller-legal-fees" className="text-zinc-300">
+                    Legal fees (edit):
+                  </label>
+                  <input
+                    id="seller-legal-fees"
+                    type="number"
+                    min={0}
+                    max={25000}
+                    step={250}
+                    value={sellerLegalFees}
+                    onChange={(e) => setSellerLegalFees(Math.max(0, Number(e.target.value)))}
+                    className="w-24 rounded-md border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-right font-semibold text-white tabular-nums focus:border-emerald-400 focus:outline-none"
+                  />
+                </div>
                 <div className="flex justify-between">
-                  <span>Mortgage payoff + legal (~$2,000) + penalty</span>
+                  <span>Mortgage payoff + legal + penalty</span>
                   <span className="font-semibold text-rose-300">
                     -{formatCAD(seller.remainingMortgage + seller.legalFees + seller.mortgagePenalty)}
                   </span>
@@ -384,7 +402,18 @@ export default function SellerAndBreakTools({
                 {formatCAD(brk.totalCostToSwitch)}
               </p>
               <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-                ~{formatCAD(brk.estimatedPenalty)} bank penalty + ~$1,000 discharge/legal fees.
+                ~{formatCAD(brk.estimatedPenalty)} bank penalty +{' '}
+                <input
+                  type="number"
+                  aria-label="Discharge and switch fees"
+                  min={0}
+                  max={10000}
+                  step={100}
+                  value={dischargeFees}
+                  onChange={(e) => setDischargeFees(Math.max(0, Number(e.target.value)))}
+                  className="inline-block w-16 rounded border border-zinc-300 bg-white px-1 py-0.5 text-right text-[11px] font-bold text-zinc-900 tabular-nums dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+                />{' '}
+                discharge/legal fees (edit).
               </p>
             </div>
 

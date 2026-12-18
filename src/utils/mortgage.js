@@ -97,7 +97,13 @@ export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = '
   const cityAll = city.stats.all;
   const cityType = city.stats[propertyTypeId] || cityAll;
   const area = areaId && areaId !== 'all' ? city.neighbourhoods?.[areaId] || null : null;
-  const isTypeBreakdown = propertyTypeId !== 'all';
+  const isOfficialCityBoard = city.dataBasis === 'official_board';
+  const hasMeasuredCityType =
+    propertyTypeId === 'all'
+      ? isOfficialCityBoard
+      : Boolean(city.hasMeasuredTypeStats && cityType?.isMeasured);
+  const isTypeBreakdown = propertyTypeId !== 'all' && !hasMeasuredCityType;
+  const isOfficialSelection = !area && hasMeasuredCityType;
 
   let averagePrice = cityType.averagePrice;
   let previousMonthPrice = cityType.previousMonthPrice;
@@ -138,7 +144,7 @@ export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = '
   // For a neighbourhood and/or property type this is a rescaled city curve,
   // not a measured history for that area/type, so city callouts (which
   // describe the city curve) are not carried over.
-  const historyIsRescaled = Boolean(area) || isTypeBreakdown;
+  const historyIsRescaled = Boolean(area) || propertyTypeId !== 'all';
   const baseCurrent = city.history[city.history.length - 1]?.price || cityAll.averagePrice || 1;
   const ratio = averagePrice / baseCurrent;
   const history5Year = city.history.map((pt, idx) => ({
@@ -150,10 +156,14 @@ export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = '
   return {
     isNeighbourhood: Boolean(area),
     propertyTypeId,
-    // City type breakdowns are constant-offset modelled estimates.
+    // True when this selection's price/stats come directly from an official board report.
+    isOfficialBoard: isOfficialSelection,
+    boardSource: isOfficialSelection ? city.boardSource || null : null,
+    priceMetricLabel: isOfficialSelection ? city.priceMetricLabel || 'MLS® HPI Benchmark' : 'Regional Estimate',
+    // True when detached/townhouse/condo figures are modelled offsets rather than board-published per-type stats.
     isTypeBreakdown,
     // Neighbourhood x type figures are synthesized in this function.
-    isNeighbourhoodTypeEstimate: Boolean(area) && isTypeBreakdown,
+    isNeighbourhoodTypeEstimate: Boolean(area) && propertyTypeId !== 'all',
     historyIsRescaled,
     area,
     areaId: area ? areaId : 'all',
@@ -170,6 +180,7 @@ export function resolveSelectionMetrics(city, areaId = 'all', propertyTypeId = '
     vibe,
     history5Year,
     rent: city.rent,
+    rentSource: city.rentSource || null,
   };
 }
 
@@ -234,11 +245,13 @@ export function getMarketWeatherSummary(city, resolved, propertyTypeId) {
     : `in ${city.shortName}`;
 
   const homes = getPropertyPhrase(propertyTypeId);
-  const estimatePhrase = resolved.isNeighbourhoodTypeEstimate
+  const estimatePhrase = resolved.isOfficialBoard
+    ? `In the latest ${resolved.boardSource || 'official board'} report`
+    : resolved.isNeighbourhoodTypeEstimate
     ? 'In this modelled neighbourhood-by-type estimate'
     : resolved.isTypeBreakdown
     ? 'In this modelled type-breakdown estimate'
-    : 'In this estimate';
+    : 'In this regional estimate';
   const status = getMarketStatus(resolved.salesToNewListingsRatio);
   const priceDiff = resolved.averagePrice - resolved.previousMonthPrice;
   const priceDirection =
@@ -286,7 +299,7 @@ export function getMinimumDownPaymentDollars(homePrice) {
 }
 
 /**
- * Computes Ontario marginal Land Transfer Tax (also used by Toronto's matching municipal brackets).
+ * Computes Ontario provincial marginal Land Transfer Tax brackets (2026).
  */
 function calcOntarioBrackets(price) {
   let tax = 0;
@@ -299,13 +312,51 @@ function calcOntarioBrackets(price) {
 }
 
 /**
- * Estimates Provincial (and Toronto Municipal) Land Transfer Tax + First-Time Buyer Rebates.
+ * Computes City of Toronto Municipal Land Transfer Tax (MLTT) brackets,
+ * including the official April 1, 2026 luxury home rate increases above $3M.
+ * Source: City of Toronto (toronto.ca/services-payments/property-taxes-utilities/municipal-land-transfer-tax-mltt).
+ */
+function calcTorontoMunicipalBrackets(price) {
+  let tax = 0;
+  if (price > 0) tax += Math.min(price, 55_000) * 0.005;
+  if (price > 55_000) tax += (Math.min(price, 250_000) - 55_000) * 0.01;
+  if (price > 250_000) tax += (Math.min(price, 400_000) - 250_000) * 0.015;
+  if (price > 400_000) tax += (Math.min(price, 2_000_000) - 400_000) * 0.02;
+  if (price > 2_000_000) tax += (Math.min(price, 3_000_000) - 2_000_000) * 0.025;
+  if (price > 3_000_000) tax += (Math.min(price, 4_000_000) - 3_000_000) * 0.044;
+  if (price > 4_000_000) tax += (Math.min(price, 5_000_000) - 4_000_000) * 0.0545;
+  if (price > 5_000_000) tax += (Math.min(price, 10_000_000) - 5_000_000) * 0.065;
+  if (price > 10_000_000) tax += (Math.min(price, 20_000_000) - 10_000_000) * 0.0755;
+  if (price > 20_000_000) tax += (price - 20_000_000) * 0.086;
+  return tax;
+}
+
+/**
+ * Provincial Sales Tax charged in CASH on closing day on CMHC mortgage default insurance premiums.
+ * Statutory rates: ON 8% PST, QC 9% QST, MB 7% PST, SK 6% PST. Other provinces/territories: 0%.
+ */
+const CMHC_PST_BY_PROVINCE = {
+  ON: 0.08,
+  QC: 0.09,
+  MB: 0.07,
+  SK: 0.06,
+};
+
+export function getCmhcPstRate(provinceCode) {
+  return CMHC_PST_BY_PROVINCE[provinceCode] ?? 0;
+}
+
+/**
+ * Estimates Provincial (and Toronto Municipal) Land Transfer Tax + First-Time Buyer Rebates
+ * + statutory Provincial Sales Tax on CMHC insurance (paid in cash at closing).
  */
 export function calculateClosingCosts({
   homePrice,
   downPaymentPercent,
   city,
   isFirstTimeBuyer = false,
+  amortizationYears = 25,
+  customLegalFees,
 }) {
   const provCode = city?.provinceCode || 'ON';
   const isToronto = city?.id === 'toronto';
@@ -315,8 +366,10 @@ export function calculateClosingCosts({
   const minDownPaymentDollars = getMinimumDownPaymentDollars(homePrice);
   const chosenDownPaymentDollars = homePrice * (downPaymentPercent / 100);
   const baseLoan = Math.max(0, homePrice - chosenDownPaymentDollars);
-  const cmhcRate = getCmhcRate(downPaymentPercent, homePrice);
+  const cmhcRate = getCmhcRate(downPaymentPercent, homePrice, amortizationYears);
   const cmhcPremium = baseLoan * cmhcRate;
+  const cmhcPstRate = getCmhcPstRate(isNational ? 'ON' : provCode);
+  const cmhcPst = cmhcPremium * cmhcPstRate;
 
   let provincialLtt = 0;
   let municipalLtt = 0;
@@ -330,76 +383,100 @@ export function calculateClosingCosts({
       provincialRebate = Math.min(4000, provincialLtt);
     }
     if (isToronto) {
-      municipalLtt = calcOntarioBrackets(homePrice);
+      municipalLtt = calcTorontoMunicipalBrackets(homePrice);
       if (isFirstTimeBuyer) {
         municipalRebate = Math.min(4475, municipalLtt);
       }
-      taxNote = 'Toronto charges BOTH Ontario provincial tax AND a second City of Toronto tax on closing day.';
+      taxNote =
+        'Toronto charges BOTH Ontario provincial tax AND a second City of Toronto MLTT (including April 2026 luxury rates above $3M).';
     } else if (isNational) {
       taxNote = 'Estimated using Ontario rules as a benchmark — pick your city above for exact provincial tax.';
     }
   } else if (provCode === 'BC') {
     if (homePrice > 0) provincialLtt += Math.min(homePrice, 200_000) * 0.01;
     if (homePrice > 200_000) provincialLtt += (Math.min(homePrice, 2_000_000) - 200_000) * 0.02;
-    if (homePrice > 2_000_000) provincialLtt += (homePrice - 2_000_000) * 0.03;
-    if (isFirstTimeBuyer && homePrice <= 835_000) {
-      // BC First-Time Home Buyers' Program: exempt on first $500K (phased out $835K-$860K)
-      provincialRebate = Math.min(8000, provincialLtt);
+    if (homePrice > 2_000_000) provincialLtt += (Math.min(homePrice, 3_000_000) - 2_000_000) * 0.03;
+    // BC additional 2% residential PTT surtax above $3,000,000 (total 5% marginal rate)
+    if (homePrice > 3_000_000) provincialLtt += (homePrice - 3_000_000) * 0.05;
+    if (isFirstTimeBuyer && homePrice < 860_000) {
+      // BC First-Time Home Buyers' Program: exempt on first $500K (up to $8,000 off) up to $835K,
+      // phasing out linearly between $835,000 and $860,000.
+      const fullCredit = Math.min(8000, provincialLtt);
+      if (homePrice <= 835_000) {
+        provincialRebate = fullCredit;
+      } else {
+        provincialRebate = fullCredit * ((860_000 - homePrice) / 25_000);
+      }
     }
-    taxNote = 'BC Property Transfer Tax paid at closing (first-time buyers get up to $8,000 off under $835K).';
+    taxNote =
+      'BC Property Transfer Tax (1%–3%, plus 2% residential surtax over $3M; first-time buyers get up to $8,000 off under $835K, phasing out to $860K).';
   } else if (provCode === 'AB') {
     provincialLtt = 50 + Math.ceil(homePrice / 5000) * 5 + 50 + Math.ceil(baseLoan / 5000) * 5;
-    taxNote = 'Good news: Alberta has no big Land Transfer Tax — just a small land title registration fee.';
+    taxNote = 'Good news: Alberta has no Land Transfer Tax — just statutory land title transfer & mortgage registration fees ($50 + $5 per $5,000 each).';
   } else if (provCode === 'QC') {
-    if (homePrice > 0) provincialLtt += Math.min(homePrice, 58_900) * 0.005;
-    if (homePrice > 58_900) provincialLtt += (Math.min(homePrice, 294_600) - 58_900) * 0.01;
-    if (homePrice > 294_600) {
-      const cap = isMontreal ? 500_000 : homePrice;
-      provincialLtt += (Math.min(homePrice, cap) - 294_600) * 0.015;
+    // Official 2026 Quebec CPI-indexed Welcome Tax (Taxe de bienvenue) thresholds: $62,900 & $315,000
+    if (homePrice > 0) provincialLtt += Math.min(homePrice, 62_900) * 0.005;
+    if (homePrice > 62_900) provincialLtt += (Math.min(homePrice, 315_000) - 62_900) * 0.01;
+    if (homePrice > 315_000) {
+      const cap = isMontreal ? 552_300 : homePrice;
+      provincialLtt += (Math.min(homePrice, cap) - 315_000) * 0.015;
     }
-    if (isMontreal && homePrice > 500_000) {
-      provincialLtt += (Math.min(homePrice, 1_000_000) - 500_000) * 0.02;
-      if (homePrice > 1_000_000) provincialLtt += (homePrice - 1_000_000) * 0.025;
+    if (isMontreal && homePrice > 552_300) {
+      provincialLtt += (Math.min(homePrice, 1_104_700) - 552_300) * 0.02;
+      if (homePrice > 1_104_700) provincialLtt += (Math.min(homePrice, 2_136_500) - 1_104_700) * 0.025;
+      if (homePrice > 2_136_500) provincialLtt += (Math.min(homePrice, 3_113_000) - 2_136_500) * 0.035;
+      if (homePrice > 3_113_000) provincialLtt += (homePrice - 3_113_000) * 0.04;
     }
-    taxNote = 'Quebec\'s "Welcome Tax" (Taxe de bienvenue), billed by the city shortly after closing.';
+    taxNote = isMontreal
+      ? 'City of Montreal 2026 "Welcome Tax" (Taxe de bienvenue), billed shortly after closing.'
+      : 'Quebec 2026 indexed "Welcome Tax" (Taxe de bienvenue), billed by the municipality after closing.';
   } else if (provCode === 'MB') {
+    provincialLtt = 70; // Statutory $70 Manitoba Land Titles registration fee
     if (homePrice > 30_000) provincialLtt += (Math.min(homePrice, 90_000) - 30_000) * 0.005;
     if (homePrice > 90_000) provincialLtt += (Math.min(homePrice, 150_000) - 90_000) * 0.01;
     if (homePrice > 150_000) provincialLtt += (Math.min(homePrice, 200_000) - 150_000) * 0.015;
     if (homePrice > 200_000) provincialLtt += (homePrice - 200_000) * 0.02;
+    taxNote = 'Manitoba Land Transfer Tax brackets plus the statutory $70 land titles registration fee.';
   } else if (provCode === 'SK') {
     provincialLtt = homePrice * 0.004;
-    taxNote = 'Saskatchewan charges a modest ~0.4% land title transfer fee instead of a steep LTT.';
+    taxNote = 'Saskatchewan charges a statutory 0.4% ISC land title transfer fee instead of a steep LTT.';
   } else if (provCode === 'NS') {
     provincialLtt = homePrice * 0.015;
-    taxNote = 'Nova Scotia municipalities charge a ~1.5% Deed Transfer Tax when you buy.';
+    taxNote = 'Nova Scotia municipalities charge a municipal Deed Transfer Tax (1.5% in Halifax; varies by town).';
   } else if (provCode === 'NB') {
     provincialLtt = homePrice * 0.01;
-    taxNote = 'New Brunswick charges a flat 1% Land Transfer Tax on closing day.';
+    taxNote = 'New Brunswick charges a flat 1% provincial Real Property Transfer Tax on closing day.';
   } else if (provCode === 'PE') {
     provincialLtt = homePrice * 0.01;
     if (isFirstTimeBuyer && homePrice <= 200_000) provincialRebate = provincialLtt;
+    taxNote = 'PEI charges a 1% Real Property Transfer Tax (exempt for eligible first-time buyers up to $200,000).';
   } else if (provCode === 'NL') {
     provincialLtt = 100 + Math.max(0, Math.ceil((homePrice - 500) / 100) * 0.4);
-    taxNote = 'Newfoundland charges a smaller registration fee instead of a percentage land transfer tax.';
+    taxNote = 'Newfoundland & Labrador charges a deed registration fee ($100 + $0.40 per $100 over $500).';
   } else {
     provincialLtt = 450;
-    taxNote = 'Northern territories charge a small flat land titles registration fee at closing.';
+    taxNote = 'Northern territories charge a small statutory land titles registration fee at closing.';
   }
 
   const netProvincialLtt = Math.max(0, provincialLtt - provincialRebate);
   const netMunicipalLtt = Math.max(0, municipalLtt - municipalRebate);
   const totalNetLtt = netProvincialLtt + netMunicipalLtt;
   const totalRebate = provincialRebate + municipalRebate;
-  const legalAndClosingFees = 3000;
+  const legalAndClosingFees =
+    customLegalFees !== undefined && Number.isFinite(Number(customLegalFees))
+      ? Math.max(0, Number(customLegalFees))
+      : 3000;
 
-  // Note: CMHC insurance is typically added to the mortgage loan (not cash at closing)
-  const totalCashNeeded = chosenDownPaymentDollars + totalNetLtt + legalAndClosingFees;
+  // CMHC insurance premium is usually added to the loan, EXCEPT provincial sales tax on CMHC (ON/QC/MB/SK), which must be paid in cash at closing.
+  const totalCashNeeded = chosenDownPaymentDollars + totalNetLtt + cmhcPst + legalAndClosingFees;
 
   return {
     minDownPaymentDollars,
     chosenDownPaymentDollars,
+    cmhcRate,
     cmhcPremium,
+    cmhcPstRate,
+    cmhcPst,
     provincialLtt,
     municipalLtt,
     provincialRebate,
@@ -417,13 +494,16 @@ export function calculateClosingCosts({
 }
 
 /**
- * CMHC mortgage default insurance premium rate when down payment is under 20%.
+ * CMHC mortgage default insurance premium rate when down payment is under 20% and home price < $1.5M.
+ * Includes the official +0.20% surcharge for 30-year insured amortizations (Dec 15, 2024 federal reform).
  */
-export function getCmhcRate(downPaymentPercent, homePrice) {
+export function getCmhcRate(downPaymentPercent, homePrice, amortizationYears = 25) {
   if (downPaymentPercent >= 20 || homePrice >= 1_500_000) return 0;
-  if (downPaymentPercent >= 15) return 0.028;
-  if (downPaymentPercent >= 10) return 0.031;
-  return 0.04;
+  let baseRate = 0.04;
+  if (downPaymentPercent >= 15) baseRate = 0.028;
+  else if (downPaymentPercent >= 10) baseRate = 0.031;
+  const surcharge30Yr = amortizationYears > 25 ? 0.002 : 0;
+  return Number((baseRate + surcharge30Yr).toFixed(4));
 }
 
 /**
@@ -441,17 +521,18 @@ export function calculateCanadianMonthlyPayment(principal, annualRatePercent, am
 }
 
 /**
- * Full Canadian affordability calculation including CMHC & Stress Test.
+ * Full Canadian affordability calculation including CMHC (w/ 30-yr surcharge) & OSFI B-20 Stress Test.
  */
 export function calculateAffordability({
   homePrice,
   downPaymentPercent,
   annualRatePercent,
   amortizationYears = 25,
+  city = null,
 }) {
   const downPaymentDollars = homePrice * (downPaymentPercent / 100);
   const baseLoan = Math.max(0, homePrice - downPaymentDollars);
-  const cmhcRate = getCmhcRate(downPaymentPercent, homePrice);
+  const cmhcRate = getCmhcRate(downPaymentPercent, homePrice, amortizationYears);
   const cmhcPremium = baseLoan * cmhcRate;
   const totalMortgage = baseLoan + cmhcPremium;
 
@@ -461,7 +542,7 @@ export function calculateAffordability({
     amortizationYears
   );
 
-  // Canadian Mortgage Stress Test: higher of 5.25% or contract rate + 2%
+  // Canadian OSFI B-20 Mortgage Stress Test: higher of 5.25% or contract rate + 2%
   const stressTestRate = Math.max(5.25, Number((annualRatePercent + 2).toFixed(2)));
   const stressedMonthlyMortgage = calculateCanadianMonthlyPayment(
     totalMortgage,
@@ -469,9 +550,11 @@ export function calculateAffordability({
     amortizationYears
   );
 
-  const estMonthlyTax = (homePrice * 0.0085) / 12;
+  const taxRatePct = getMunicipalPropertyTaxRate(city);
+  const estMonthlyTax = (homePrice * (taxRatePct / 100)) / 12;
   const estMonthlyHeat = 150;
   const totalMonthlyHousingAtStress = stressedMonthlyMortgage + estMonthlyTax + estMonthlyHeat;
+  // CMHC standard 39% Gross Debt Service (GDS) ceiling
   const requiredGrossAnnualIncome = (totalMonthlyHousingAtStress / 0.39) * 12;
 
   return {
@@ -483,6 +566,8 @@ export function calculateAffordability({
     monthlyMortgage,
     stressTestRate,
     stressedMonthlyMortgage,
+    taxRatePct,
+    estMonthlyHeat,
     requiredGrossAnnualIncome,
   };
 }
@@ -703,260 +788,130 @@ export function buildLiveListingUrls(city, resolved, propertyTypeId = 'all', fil
   };
 }
 
-const CITY_STREETS = {
-  brampton: ['Creditview Rd', 'Queen St E', 'Bovaird Dr W', 'Sandalwood Pkwy E', 'Chinguacousy Rd', 'Main St N'],
-  tottenham: ['Mill St W', 'Queen St N', 'Dillane St E', 'Nolan Rd', 'Rogers Rd', 'Dufferin St'],
-  toronto: ['Bay St', 'Queen St E', 'Yonge St', 'Bloor St W', 'King St W', 'Danforth Ave'],
-  mississauga: ['Hurontario St', 'Lakeshore Rd E', 'Erin Mills Pkwy', 'Burnhamthorpe Rd W', 'Queen St S', 'Eglinton Ave W'],
-  caledon: ['King St E', 'Mayfield Rd', 'Old Church Rd', 'Airport Rd', 'Queen St S', 'Highway 50'],
-  vaughan: ['Major Mackenzie Dr W', 'Weston Rd', 'Islington Ave', 'Rutherford Rd', 'Highway 7', 'Bathurst St'],
-  oakville: ['Lakeshore Rd E', 'Trafalgar Rd', 'Upper Middle Rd', 'Bronte Rd', 'Dundas St E', 'Speers Rd'],
-  milton: ['Main St E', 'Derry Rd W', 'Thompson Rd S', 'Bronte St S', 'Louis St. Laurent Ave', 'Ontario St S'],
-  calgary: ['17 Ave SW', 'Kensington Rd NW', 'Crowchild Trail NW', 'Mahogany Blvd SE', 'Tuscany Blvd NW', '14 St SW'],
-  vancouver: ['West 4th Ave', 'Robson St', 'Main St', 'Cambie St', 'Commercial Dr', 'West Broadway'],
-  montreal: ['Rue Saint-Denis', 'Rue Sherbrooke O', 'Rue Notre-Dame O', 'Avenue du Mont-Royal E', 'Rue Peel', 'Boulevard Rosemont'],
-  ottawa: ['Bank St', 'Richmond Rd', 'Terry Fox Dr', 'Strandherd Dr', 'St-Joseph Blvd', 'Wellington St W'],
-  halifax: ['Spring Garden Rd', 'Bedford Hwy', 'Portland St', 'Barrington St', 'Quinpool Rd', 'Robie St'],
-  default: ['Main St', 'Maple Ave', 'King St W', 'Parkview Dr', 'Oakridge Blvd', 'Cedar Lane'],
-};
-
-function buildSampleAddress(city, resolved, item, idx) {
-  const streets = CITY_STREETS[city.id] || CITY_STREETS.default;
-  const street = streets[idx % streets.length];
-  const baseNum = 104 + ((city.id.charCodeAt(0) * 17 + idx * 43) % 780);
-  const prov = city.provinceCode && city.provinceCode !== 'CA' ? `, ${city.provinceCode}` : '';
-  const unitPrefix = item.type === 'condo' ? `Unit ${(idx + 4) * 100 + 12} - ` : '';
-  const areaPart = resolved.isNeighbourhood
-    ? `${resolved.shortLocationLabel}, ${city.shortName}${prov}`
-    : city.id === 'canada'
-    ? 'Sample Canadian Neighbourhood'
-    : `${city.shortName}${prov}`;
-  return `${unitPrefix}${baseNum} ${street}, ${areaPart}`;
-}
-
 /**
- * Generates realistic, clearly labeled "Typical Example Listings" showing what different
- * budgets actually buy in the selected city / neighbourhood & home type, with local photos & sample street addresses.
+ * Official 2026 Canadian municipal residential property tax rates (% of assessed value).
+ * Sources: Municipal 2026 final tax bylaws, millrate.ca, glasslayer.ca, canadianpropertytax.com.
+ * Note: Ontario rates apply to MPAC 2016 assessed values (often below current market value).
  */
-export function buildTypicalSampleListings(city, resolved, propertyTypeId, fixedRate) {
-  const base = resolved.averagePrice;
-  const place = resolved.shortLocationLabel;
-  const cityLabel = resolved.isNeighbourhood ? `${place}, ${city.shortName}` : city.name;
-  const areaNames = Object.values(city.neighbourhoods || {}).map((a) => a.name);
-  const pickSpot = (idx) => {
-    if (resolved.isNeighbourhood) return `${place}, ${city.shortName}`;
-    if (areaNames.length > 0) return `${areaNames[idx % areaNames.length]}, ${city.shortName}`;
-    return cityLabel;
-  };
-
-  const templates = {
-    all: [
-      {
-        id: 'starter-condo',
-        title: 'Bright 1-Bed + Den Condo',
-        type: 'condo',
-        typeLabel: 'Condo',
-        photo: '/images/listings/condo-interior.jpg',
-        mult: 0.64,
-        beds: 1,
-        baths: 1,
-        sqft: 660,
-        domDelta: 8,
-        summary: 'Lowest monthly payment option here — great for a first-time solo buyer or couple who want transit nearby.',
-      },
-      {
-        id: 'family-condo',
-        title: 'Spacious 2-Bed Corner Condo',
-        type: 'condo',
-        typeLabel: 'Condo',
-        photo: '/images/listings/condo-tower.jpg',
-        mult: 0.78,
-        beds: 2,
-        baths: 2,
-        sqft: 920,
-        domDelta: 5,
-        summary: 'Two full bathrooms and a balcony without worrying about shovelling snow or lawn care.',
-      },
-      {
-        id: 'starter-town',
-        title: '3-Bed Family Townhouse',
-        type: 'townhouse',
-        typeLabel: 'Townhouse',
-        photo: '/images/listings/townhouse-modern.jpg',
-        mult: 0.91,
-        beds: 3,
-        baths: 3,
-        sqft: 1580,
-        domDelta: -2,
-        summary: 'The popular middle-ground family home with a garage, small backyard, and three bedrooms upstairs.',
-      },
-      {
-        id: 'typical-semi',
-        title: 'Move-In Ready 3-Bed Detached',
-        type: 'detached',
-        typeLabel: 'Detached House',
-        photo: '/images/listings/detached-bungalow.jpg',
-        mult: 1.0,
-        beds: 3,
-        baths: 3,
-        sqft: 1850,
-        domDelta: 0,
-        summary: 'Right on the typical benchmark price for this area — finished basement and fenced yard.',
-      },
-      {
-        id: 'family-detached',
-        title: '4-Bed Double-Garage Family House',
-        type: 'detached',
-        typeLabel: 'Detached House',
-        photo: '/images/listings/detached-family.jpg',
-        mult: 1.18,
-        beds: 4,
-        baths: 4,
-        sqft: 2450,
-        domDelta: -3,
-        summary: 'Extra bedroom and wider lot for growing families upgrading from a starter townhome.',
-      },
-      {
-        id: 'executive-detached',
-        title: 'Executive 4+1 Bed Upgraded Detached',
-        type: 'detached',
-        typeLabel: 'Detached House',
-        photo: '/images/listings/detached-executive.jpg',
-        mult: 1.38,
-        beds: 5,
-        baths: 4,
-        sqft: 3150,
-        domDelta: 6,
-        summary: 'Top-end spacious home on a quiet street — sits a bit longer on the market because fewer buyers stretch this high.',
-      },
-    ],
-    detached: [
-      { id: 'det-1', title: 'Cozy 2+1 Bed Starter Bungalow', type: 'detached', typeLabel: 'Detached House', photo: '/images/listings/detached-bungalow.jpg', mult: 0.82, beds: 3, baths: 2, sqft: 1280, domDelta: -2, summary: 'Older single-storey home with a full backyard — lowest entry point for a detached house here.' },
-      { id: 'det-2', title: '3-Bed Classic Family Backsplit', type: 'detached', typeLabel: 'Detached House', photo: '/images/listings/detached-family.jpg', mult: 0.93, beds: 3, baths: 2, sqft: 1650, domDelta: -1, summary: 'Solid neighbourhood house with separate side entrance potential and mature trees.' },
-      { id: 'det-3', title: '3-Bed Two-Storey Detached', type: 'detached', typeLabel: 'Detached House', photo: '/images/listings/detached-family.jpg', mult: 1.0, beds: 3, baths: 3, sqft: 1980, domDelta: 0, summary: 'Typical detached home right at the area average with modern kitchen and private yard.' },
-      { id: 'det-4', title: '4-Bed Double-Garage Family Home', type: 'detached', typeLabel: 'Detached House', photo: '/images/listings/detached-executive.jpg', mult: 1.12, beds: 4, baths: 3, sqft: 2480, domDelta: 2, summary: 'Roomy layout with main-floor office and double garage close to schools.' },
-      { id: 'det-5', title: '4-Bed Ravine / Corner-Lot House', type: 'detached', typeLabel: 'Detached House', photo: '/images/listings/detached-family.jpg', mult: 1.24, beds: 4, baths: 4, sqft: 2850, domDelta: 4, summary: 'Wider premium lot with finished basement and upgraded finishes throughout.' },
-      { id: 'det-6', title: '5-Bed Custom Executive Residence', type: 'detached', typeLabel: 'Detached House', photo: '/images/listings/detached-executive.jpg', mult: 1.42, beds: 5, baths: 5, sqft: 3500, domDelta: 9, summary: 'Luxury family house at the top of the local market with room for multi-generational living.' },
-    ],
-    townhouse: [
-      { id: 'twn-1', title: '2-Bed Stacked Townhouse', type: 'townhouse', typeLabel: 'Townhouse', photo: '/images/listings/townhouse-modern.jpg', mult: 0.80, beds: 2, baths: 2, sqft: 1050, domDelta: 4, summary: 'Most affordable townhome style with lower entry price and a small monthly condo fee.' },
-      { id: 'twn-2', title: '3-Bed Condo Townhome w/ Patio', type: 'townhouse', typeLabel: 'Townhouse', photo: '/images/listings/condo-interior.jpg', mult: 0.91, beds: 3, baths: 2, sqft: 1380, domDelta: 1, summary: 'Budget-friendly 3-bedroom layout where exterior roof and snow clearing are handled for you.' },
-      { id: 'twn-3', title: '3-Bed Freehold Middle-Unit Town', type: 'townhouse', typeLabel: 'Townhouse', photo: '/images/listings/townhouse-modern.jpg', mult: 1.0, beds: 3, baths: 3, sqft: 1620, domDelta: 0, summary: 'No monthly condo fees — right at the typical townhouse price for this area.' },
-      { id: 'twn-4', title: '3-Bed Freehold End-Unit Townhouse', type: 'townhouse', typeLabel: 'Townhouse', photo: '/images/listings/townhouse-modern.jpg', mult: 1.09, beds: 3, baths: 3, sqft: 1840, domDelta: -3, summary: 'Extra side windows make it feel almost like a semi-detached house, so these sell fast.' },
-      { id: 'twn-5', title: '4-Bed Executive Three-Storey Town', type: 'townhouse', typeLabel: 'Townhouse', photo: '/images/listings/detached-family.jpg', mult: 1.18, beds: 4, baths: 4, sqft: 2120, domDelta: 2, summary: 'Large modern townhome with double garage and ground-floor bedroom or home office.' },
-      { id: 'twn-6', title: '4-Bed Upgraded Ravine End-Unit', type: 'townhouse', typeLabel: 'Townhouse', photo: '/images/listings/townhouse-modern.jpg', mult: 1.26, beds: 4, baths: 4, sqft: 2290, domDelta: 5, summary: 'Top-spec townhome backing onto green space with a walkout basement.' },
-    ],
-    condo: [
-      { id: 'cnd-1', title: 'Smart Studio / Junior 1-Bed', type: 'condo', typeLabel: 'Condo', photo: '/images/listings/condo-interior.jpg', mult: 0.76, beds: 1, baths: 1, sqft: 480, domDelta: 7, summary: 'Cheapest way to own in this area — lots of competing listings give buyers strong leverage.' },
-      { id: 'cnd-2', title: '1-Bed + Den Transit Condo', type: 'condo', typeLabel: 'Condo', photo: '/images/listings/condo-tower.jpg', mult: 0.90, beds: 1, baths: 1, sqft: 650, domDelta: 3, summary: 'Includes a work-from-home den and underground parking close to transit and groceries.' },
-      { id: 'cnd-3', title: '2-Bed Split-Layout Condo', type: 'condo', typeLabel: 'Condo', photo: '/images/listings/condo-interior.jpg', mult: 1.0, beds: 2, baths: 2, sqft: 840, domDelta: 0, summary: 'Typical 2-bedroom unit right at the benchmark condo price with bedrooms on opposite sides.' },
-      { id: 'cnd-4', title: '2-Bed + Den High-Floor Corner Suite', type: 'condo', typeLabel: 'Condo', photo: '/images/listings/condo-tower.jpg', mult: 1.14, beds: 2, baths: 2, sqft: 980, domDelta: 2, summary: 'Wrap-around windows, unobstructed views, and extra space for a nursery or office.' },
-      { id: 'cnd-5', title: '3-Bed Family-Size Condo Suite', type: 'condo', typeLabel: 'Condo', photo: '/images/listings/condo-interior.jpg', mult: 1.28, beds: 3, baths: 2, sqft: 1210, domDelta: 5, summary: 'Rare larger apartment built for families or downsizers who want one-level living.' },
-      { id: 'cnd-6', title: 'Penthouse / Terrace 3-Bed Suite', type: 'condo', typeLabel: 'Condo', photo: '/images/listings/condo-tower.jpg', mult: 1.46, beds: 3, baths: 3, sqft: 1480, domDelta: 10, summary: 'Top-floor showcase condo with oversized outdoor terrace and two parking spots.' },
-    ],
-  };
-
-  const list = templates[propertyTypeId] || templates.all;
-  return list.map((item, idx) => {
-    const price = Math.round((base * item.mult) / 500) * 500;
-    const calc = calculateAffordability({
-      homePrice: price,
-      downPaymentPercent: 20,
-      annualRatePercent: fixedRate,
-    });
-    const diffPct = Math.round(((price - base) / Math.max(1, base)) * 100);
-    return {
-      ...item,
-      address: buildSampleAddress(city, resolved, item, idx),
-      location: pickSpot(idx),
-      price,
-      monthlyMortgage: Math.round(calc.monthlyMortgage),
-      estDaysOnMarket: Math.max(8, resolved.daysOnMarket + item.domDelta),
-      diffPct,
-    };
-  });
-}
-
 const CITY_TAX_RATES = {
-  toronto: 0.72,
-  brampton: 1.05,
-  mississauga: 0.91,
-  caledon: 0.94,
-  tottenham: 0.96,
-  vaughan: 0.71,
-  oakville: 0.75,
-  milton: 0.73,
-  markham: 0.67,
-  'richmond-hill': 0.69,
-  burlington: 0.85,
-  ottawa: 1.19,
-  hamilton: 1.29,
-  'kitchener-waterloo': 1.16,
-  london: 1.38,
-  windsor: 1.78,
-  barrie: 1.15,
-  vancouver: 0.30,
-  surrey: 0.42,
-  burnaby: 0.34,
-  victoria: 0.48,
-  kelowna: 0.56,
-  calgary: 0.66,
-  edmonton: 0.99,
-  montreal: 0.77,
-  'quebec-city': 0.92,
-  winnipeg: 1.28,
-  saskatoon: 0.98,
-  regina: 1.12,
-  halifax: 1.15,
-  moncton: 1.48,
-  'st-johns': 0.89,
+  toronto: 0.767,
+  brampton: 1.253,
+  mississauga: 1.088,
+  caledon: 1.045,
+  tottenham: 1.06,
+  vaughan: 0.806,
+  oakville: 0.858,
+  milton: 0.843,
+  markham: 0.727,
+  'richmond-hill': 0.752,
+  burlington: 0.946,
+  ajax: 1.336,
+  pickering: 1.337,
+  whitby: 1.382,
+  aurora: 0.874,
+  ottawa: 1.272,
+  hamilton: 1.557,
+  'kitchener-waterloo': 1.419,
+  kitchener: 1.406,
+  waterloo: 1.432,
+  cambridge: 1.512,
+  guelph: 1.494,
+  peterborough: 1.889,
+  london: 1.525,
+  windsor: 1.988,
+  barrie: 1.468,
+  vancouver: 0.336,
+  'north-vancouver': 0.328,
+  surrey: 0.34,
+  burnaby: 0.351,
+  victoria: 0.495,
+  kelowna: 0.562,
+  calgary: 0.665,
+  edmonton: 1.036,
+  montreal: 0.702,
+  'quebec-city': 0.83,
+  winnipeg: 1.321,
+  saskatoon: 1.0,
+  regina: 1.28,
+  halifax: 1.113,
+  moncton: 1.45,
+  'st-johns': 0.91,
   charlottetown: 1.35,
 };
 
 const PROVINCE_TAX_FALLBACK = {
-  ON: 1.05,
-  BC: 0.48,
-  AB: 0.78,
-  QC: 0.88,
-  MB: 1.25,
-  SK: 1.02,
-  NS: 1.18,
+  ON: 1.15,
+  BC: 0.45,
+  AB: 0.85,
+  QC: 0.82,
+  MB: 1.3,
+  SK: 1.08,
+  NS: 1.15,
   NB: 1.42,
   NL: 0.92,
-  PE: 1.30,
+  PE: 1.3,
   YT: 1.15,
-  NT: 1.10,
-  NU: 1.10,
+  NT: 1.1,
+  NU: 1.1,
   CA: 0.95,
 };
+
+export function isExactCityPropertyTaxRate(city) {
+  return Boolean(city?.id && Object.prototype.hasOwnProperty.call(CITY_TAX_RATES, city.id));
+}
 
 export function getMunicipalPropertyTaxRate(city) {
   if (!city) return 0.95;
   return CITY_TAX_RATES[city.id] ?? PROVINCE_TAX_FALLBACK[city.provinceCode] ?? 0.95;
 }
 
+export function getDefaultMonthlyBills(propertyTypeId = 'all') {
+  return {
+    condoFee:
+      propertyTypeId === 'condo'
+        ? 580
+        : propertyTypeId === 'townhouse'
+        ? 210
+        : propertyTypeId === 'all'
+        ? 140
+        : 0,
+    insurance: propertyTypeId === 'condo' ? 55 : 145,
+    utilitiesAndUpkeep: propertyTypeId === 'condo' ? 140 : 310,
+  };
+}
+
 /**
  * Full monthly ownership cost ("The Hidden Bills"):
  * Mortgage + Local Property Tax + Condo/Maintenance Fee + Home Insurance + Utilities & Upkeep.
+ * Users can override condoFee, insurance, and utilitiesAndUpkeep with their own real quotes.
  */
 export function calculateTrueMonthlyCost({
   homePrice,
   monthlyMortgage,
   city,
   propertyTypeId = 'all',
+  customCondoFee,
+  customInsurance,
+  customUtilities,
 }) {
   const taxRatePct = getMunicipalPropertyTaxRate(city);
+  const isExactTaxRate = isExactCityPropertyTaxRate(city);
   const monthlyPropertyTax = (homePrice * (taxRatePct / 100)) / 12;
+  const defaults = getDefaultMonthlyBills(propertyTypeId);
+
   const monthlyCondoFee =
-    propertyTypeId === 'condo'
-      ? 580
-      : propertyTypeId === 'townhouse'
-      ? 210
-      : propertyTypeId === 'all'
-      ? 140
-      : 0;
-  const monthlyInsurance = propertyTypeId === 'condo' ? 55 : 145;
-  const monthlyUtilitiesAndUpkeep = propertyTypeId === 'condo' ? 140 : 310;
+    customCondoFee !== undefined && Number.isFinite(Number(customCondoFee))
+      ? Math.max(0, Number(customCondoFee))
+      : defaults.condoFee;
+  const monthlyInsurance =
+    customInsurance !== undefined && Number.isFinite(Number(customInsurance))
+      ? Math.max(0, Number(customInsurance))
+      : defaults.insurance;
+  const monthlyUtilitiesAndUpkeep =
+    customUtilities !== undefined && Number.isFinite(Number(customUtilities))
+      ? Math.max(0, Number(customUtilities))
+      : defaults.utilitiesAndUpkeep;
+
   const totalMonthlyCost =
     monthlyMortgage +
     monthlyPropertyTax +
@@ -966,6 +921,7 @@ export function calculateTrueMonthlyCost({
 
   return {
     taxRatePct,
+    isExactTaxRate,
     monthlyPropertyTax,
     monthlyCondoFee,
     monthlyInsurance,
@@ -977,23 +933,26 @@ export function calculateTrueMonthlyCost({
 /**
  * Reverse Canadian affordability engine ("What Can I Afford?"):
  * Given household income, down payment cash, and monthly debts, solves for the highest
- * home price passing Canadian GDS (39%), TDS (44%), stress-test, and minimum down payment rules.
+ * home price passing Canadian GDS (39%), TDS (44%), OSFI B-20 stress test, and minimum down payment rules.
  */
 export function calculateMaxAffordableHomePrice({
   annualIncome,
   downPaymentCash,
   monthlyDebts = 0,
-  annualRatePercent = 4.66,
+  annualRatePercent = 4.73,
   amortizationYears = 25,
+  city = null,
 }) {
   const grossMonthly = Math.max(0, annualIncome) / 12;
   const cash = Math.max(0, downPaymentCash);
   const debts = Math.max(0, monthlyDebts);
+  const taxRatePct = getMunicipalPropertyTaxRate(city);
   if (grossMonthly <= 0 || cash < 5000) {
     return {
       maxHomePrice: 0,
       estMonthlyMortgage: 0,
       limitingFactor: 'downPayment',
+      taxRatePct,
       stressTestRate: Math.max(5.25, Number((annualRatePercent + 2).toFixed(2))),
     };
   }
@@ -1020,21 +979,21 @@ export function calculateMaxAffordableHomePrice({
   let lo = 50_000;
   let hi = Math.min(cashMaxPrice, 4_000_000);
   if (hi < lo) {
-    return { maxHomePrice: 0, estMonthlyMortgage: 0, limitingFactor: 'downPayment', stressTestRate };
+    return { maxHomePrice: 0, estMonthlyMortgage: 0, limitingFactor: 'downPayment', taxRatePct, stressTestRate };
   }
 
   const passesIncome = (price) => {
     const downPct = Math.min(100, (cash / price) * 100);
     const baseLoan = Math.max(0, price - cash);
-    const cmhc = baseLoan * getCmhcRate(downPct, price);
+    const cmhc = baseLoan * getCmhcRate(downPct, price, amortizationYears);
     const stressedPmt = calculateCanadianMonthlyPayment(baseLoan + cmhc, stressTestRate, amortizationYears);
-    const estTax = (price * 0.0085) / 12;
+    const estTax = (price * (taxRatePct / 100)) / 12;
     const estHeat = 150;
     return stressedPmt + estTax + estHeat <= maxAllowedHousing;
   };
 
   if (!passesIncome(lo)) {
-    return { maxHomePrice: 0, estMonthlyMortgage: 0, limitingFactor: 'income', stressTestRate };
+    return { maxHomePrice: 0, estMonthlyMortgage: 0, limitingFactor: 'income', taxRatePct, stressTestRate };
   }
 
   for (let i = 0; i < 28; i++) {
@@ -1046,7 +1005,7 @@ export function calculateMaxAffordableHomePrice({
   const maxHomePrice = Math.floor(lo / 1000) * 1000;
   const downPct = Math.min(100, (cash / Math.max(1, maxHomePrice)) * 100);
   const baseLoan = Math.max(0, maxHomePrice - cash);
-  const cmhc = baseLoan * getCmhcRate(downPct, maxHomePrice);
+  const cmhc = baseLoan * getCmhcRate(downPct, maxHomePrice, amortizationYears);
   const estMonthlyMortgage = calculateCanadianMonthlyPayment(baseLoan + cmhc, annualRatePercent, amortizationYears);
   const limitingFactor = cashMaxPrice - maxHomePrice < 5000 ? 'downPayment' : 'income';
 
@@ -1054,18 +1013,22 @@ export function calculateMaxAffordableHomePrice({
     maxHomePrice,
     estMonthlyMortgage,
     limitingFactor,
+    taxRatePct,
     stressTestRate,
   };
 }
 
 /**
  * FHSA + RRSP Down Payment Savings Timeline simulator.
+ * Statutory FHSA rules: $8,000/yr contribution room, $40,000 lifetime cap.
+ * Illustrative assumptions: 3.0% HISA/GIC yield, 30% marginal tax refund bracket.
  */
 export function calculateSavingsTimeline({
   targetCash,
   currentSavings = 25000,
   monthlySavings = 1500,
   useFhsa = true,
+  savingsYieldPct = 3.0,
 }) {
   const goal = Math.max(0, targetCash);
   const start = Math.max(0, currentSavings);
@@ -1080,7 +1043,7 @@ export function calculateSavingsTimeline({
     let fhsaLifetime = 0;
     let yearContrib = 0;
     let taxBonusTotal = 0;
-    const monthlyGrowth = 0.04 / 12; // modest 4% savings / GIC yield
+    const monthlyGrowth = (Math.max(0, savingsYieldPct) / 100) / 12;
 
     while (bal < goal && months < 360) {
       months++;
@@ -1092,7 +1055,7 @@ export function calculateSavingsTimeline({
         yearContrib += fhsaAdd;
         fhsaLifetime += fhsaAdd;
       }
-      // Annual tax refund reinvested every 12 months (~30% marginal rate)
+      // Annual tax refund reinvested every 12 months (~30% illustrative marginal bracket)
       if (months % 12 === 0) {
         if (withFhsa && yearContrib > 0) {
           const refund = yearContrib * 0.3;
@@ -1123,7 +1086,7 @@ export function calculateSavingsTimeline({
 export function calculateFiveYearWealth({
   homePrice,
   downPaymentPercent = 20,
-  annualRatePercent = 4.66,
+  annualRatePercent = 4.73,
   amortizationYears = 25,
   city,
   propertyTypeId = 'all',
@@ -1136,12 +1099,14 @@ export function calculateFiveYearWealth({
     downPaymentPercent,
     city,
     isFirstTimeBuyer,
+    amortizationYears,
   });
   const afford = calculateAffordability({
     homePrice,
     downPaymentPercent,
     annualRatePercent,
     amortizationYears,
+    city,
   });
   const trueCost = calculateTrueMonthlyCost({
     homePrice,
@@ -1285,12 +1250,13 @@ export function evaluateHomeDeal({
 export function calculateBuyNowVsWait({
   homePrice,
   downPaymentPercent = 20,
-  currentRate = 4.66,
+  currentRate = 4.73,
   amortizationYears = 25,
   city,
   propertyTypeId = 'all',
   priceMovePct = 0, // -10 to +10 (%)
   rateMovePct = -0.25, // -1.00 to +1.00 (%)
+  savingsYieldPct = 3.0, // Realistic 2026 Canadian HISA/GIC yield near 2.75% BoC policy rate
   isFirstTimeBuyer = true,
 }) {
   const nowAfford = calculateAffordability({
@@ -1298,12 +1264,14 @@ export function calculateBuyNowVsWait({
     downPaymentPercent,
     annualRatePercent: currentRate,
     amortizationYears,
+    city,
   });
   const nowClosing = calculateClosingCosts({
     homePrice,
     downPaymentPercent,
     city,
     isFirstTimeBuyer,
+    amortizationYears,
   });
   const nowTrueCost = calculateTrueMonthlyCost({
     homePrice,
@@ -1320,10 +1288,11 @@ export function calculateBuyNowVsWait({
     downPaymentPercent,
     annualRatePercent: futureRate,
     amortizationYears,
+    city,
   });
 
   const rentPaidWhileWaiting = Math.round(city.rent * 12);
-  const cashInterestEarnedWaiting = Math.round(nowClosing.totalCashNeeded * 0.04); // 4% safe GIC / savings
+  const cashInterestEarnedWaiting = Math.round(nowClosing.totalCashNeeded * (Math.max(0, savingsYieldPct) / 100));
   const monthlyPaymentChange = Math.round(futureAfford.monthlyMortgage - nowAfford.monthlyMortgage);
 
   // 5-year comparative financial impact of waiting 1 year:
@@ -1382,7 +1351,7 @@ export function calculateBuyNowVsWait({
 export function calculatePayoffAcceleration({
   homePrice,
   downPaymentPercent = 20,
-  annualRatePercent = 4.66,
+  annualRatePercent = 4.73,
   amortizationYears = 25,
   acceleratedBiWeekly = true,
   extraMonthly = 250,
@@ -1479,12 +1448,13 @@ export function calculatePayoffAcceleration({
 export function calculateRentalInvestment({
   homePrice,
   downPaymentPercent = 20,
-  annualRatePercent = 4.66,
+  annualRatePercent = 4.73,
   amortizationYears = 25,
   monthlyRent = 2500,
   city,
   propertyTypeId = 'all',
   vacancyAndRepairsPct = 8, // % of gross rent set aside for vacancies & maintenance
+  expectedAppreciationPct = 3.0, // user-editable assumption (not guaranteed)
 }) {
   const safeDownPct = Math.max(20, downPaymentPercent); // Investment properties in Canada require >=20% down
   const afford = calculateAffordability({
@@ -1492,23 +1462,19 @@ export function calculateRentalInvestment({
     downPaymentPercent: safeDownPct,
     annualRatePercent,
     amortizationYears,
+    city,
   });
   const closing = calculateClosingCosts({
     homePrice,
     downPaymentPercent: safeDownPct,
     city,
     isFirstTimeBuyer: false,
+    amortizationYears,
   });
   const taxRatePct = getMunicipalPropertyTaxRate(city);
   const monthlyPropertyTax = (homePrice * (taxRatePct / 100)) / 12;
-  const monthlyCondoFee =
-    propertyTypeId === 'condo'
-      ? 580
-      : propertyTypeId === 'townhouse'
-      ? 210
-      : propertyTypeId === 'all'
-      ? 140
-      : 0;
+  const defaults = getDefaultMonthlyBills(propertyTypeId);
+  const monthlyCondoFee = defaults.condoFee;
   const monthlyInsurance = propertyTypeId === 'condo' ? 65 : 165;
   const monthlyReserve = monthlyRent * (vacancyAndRepairsPct / 100);
 
@@ -1535,8 +1501,8 @@ export function calculateRentalInvestment({
     bal = Math.max(0, bal - princ);
   }
 
-  // Total Year 1 Return (Cash Flow + Principal Paydown + modest 3% appreciation)
-  const estAnnualAppreciation = homePrice * 0.03;
+  // Total Year 1 Return (Cash Flow + Principal Paydown + user-chosen home appreciation assumption)
+  const estAnnualAppreciation = homePrice * (Math.max(-10, Math.min(15, expectedAppreciationPct)) / 100);
   const totalYear1Gain = annualCashFlow + year1PrincipalPaid + estAnnualAppreciation;
   const totalReturnPct = (totalYear1Gain / totalCashInvested) * 100;
 
@@ -1635,7 +1601,7 @@ export function getLifestyleNotes(resolved) {
 export function compareTwoHomes({
   homeA,
   homeB,
-  annualRatePercent = 4.66,
+  annualRatePercent = 4.73,
   amortizationYears = 25,
   city,
 }) {
@@ -1653,6 +1619,7 @@ export function compareTwoHomes({
       downPaymentPercent: downPct,
       annualRatePercent,
       amortizationYears,
+      city,
     });
     const monthlyTax = (price * (taxRatePct / 100)) / 12;
     const monthlyInsurance = isCondo ? 55 : 145;
@@ -1715,11 +1682,12 @@ export function compareTwoHomes({
 }
 
 /**
- * Provincial sales tax applied to real estate commissions in Canada.
+ * Statutory provincial sales tax (GST/HST/QST) applied to real estate commissions in Canada (2026).
+ * Note: Nova Scotia reduced HST from 15% to 14% effective April 1, 2025.
  */
 const COMMISSION_TAX_BY_PROVINCE = {
   ON: 0.13,
-  NS: 0.15,
+  NS: 0.14,
   NB: 0.15,
   NL: 0.15,
   PE: 0.15,
@@ -1784,31 +1752,32 @@ export function calculateSellerNetProceeds({
 export function calculateMortgageBreakPenalty({
   remainingBalance = 500_000,
   currentRate = 5.79,
-  newRate = 4.66,
+  newRate = 4.73,
   monthsRemaining = 24,
   mortgageType = 'fixed', // 'fixed' | 'variable'
+  dischargeAndSwitchFees = 1000,
 }) {
   const bal = Math.max(10_000, Number(remainingBalance) || 0);
   const oldR = Math.max(0.5, Number(currentRate) || 0);
   const newR = Math.max(0.5, Number(newRate) || 0);
   const months = Math.max(1, Math.min(60, Number(monthsRemaining) || 12));
+  const safeFees = Math.max(0, Number(dischargeAndSwitchFees) || 0);
 
   // Standard 3-month interest penalty
   const threeMonthPenalty = bal * (oldR / 100) * (3 / 12);
 
-  // Estimated Fixed IRD penalty (Interest Rate Differential)
-  // Note: Big 6 banks often widen spread using posted rates (~0.25% extra cushion modeled conservatively)
+  // Base contract-rate IRD (Interest Rate Differential) floor.
+  // Big 6 banks often charge MORE than this using posted-rate discount rules — always request a written payout quote.
   const rateDrop = Math.max(0, oldR - newR);
   const irdEstimate =
     mortgageType === 'fixed'
-      ? bal * ((rateDrop + (rateDrop > 0 ? 0.25 : 0)) / 100) * (months / 12)
+      ? bal * (rateDrop / 100) * (months / 12)
       : 0;
 
   const estimatedPenalty = Math.round(
     mortgageType === 'fixed' ? Math.max(threeMonthPenalty, irdEstimate) : threeMonthPenalty
   );
-  const dischargeAndSwitchFees = 1000;
-  const totalCostToSwitch = estimatedPenalty + dischargeAndSwitchFees;
+  const totalCostToSwitch = estimatedPenalty + safeFees;
 
   // Monthly & remaining-term payment comparison (using 20-year remaining amortization baseline)
   const oldMonthly = calculateCanadianMonthlyPayment(bal, oldR, 20);
@@ -1835,9 +1804,9 @@ export function calculateMortgageBreakPenalty({
     estimatedPenalty,
     penaltyMethod:
       mortgageType === 'fixed' && irdEstimate > threeMonthPenalty
-        ? 'Estimated IRD (Fixed)'
+        ? 'Contract-Rate IRD Floor (Big 6 posted IRD can be higher)'
         : '3-Month Interest',
-    dischargeAndSwitchFees,
+    dischargeAndSwitchFees: safeFees,
     totalCostToSwitch,
     oldMonthly: Math.round(oldMonthly),
     newMonthly: Math.round(newMonthly),

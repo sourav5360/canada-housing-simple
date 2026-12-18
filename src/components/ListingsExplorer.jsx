@@ -2,18 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Home,
   ExternalLink,
-  BedDouble,
-  Bath,
-  Maximize2,
   Calculator,
   Info,
   SlidersHorizontal,
-  MapPin,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   PROPERTY_TYPES,
   buildLiveListingUrls,
-  buildTypicalSampleListings,
+  calculateAffordability,
   formatCAD,
 } from '../utils/mortgage';
 
@@ -28,69 +25,67 @@ export default function ListingsExplorer({
   const propertyLabel =
     PROPERTY_TYPES.find((p) => p.id === propertyTypeId)?.label ?? 'All Homes';
 
-  const allListings = useMemo(
-    () => buildTypicalSampleListings(city, resolved, propertyTypeId, fixedRate),
-    [city, resolved, propertyTypeId, fixedRate]
-  );
+  const defaultBudget = Math.max(200000, Math.round(resolved.averagePrice / 5000) * 5000);
+  const minSlider = Math.max(100000, Math.floor((resolved.averagePrice * 0.45) / 5000) * 5000);
+  const maxSlider = Math.max(1200000, Math.ceil((resolved.averagePrice * 1.75) / 5000) * 5000);
 
-  const highestPrice = useMemo(
-    () => Math.max(...allListings.map((l) => l.price), resolved.averagePrice),
-    [allListings, resolved.averagePrice]
-  );
-  const lowestPrice = useMemo(
-    () => Math.min(...allListings.map((l) => l.price), resolved.averagePrice),
-    [allListings, resolved.averagePrice]
-  );
-
-  const [maxBudget, setMaxBudget] = useState(highestPrice);
+  const [maxBudget, setMaxBudget] = useState(defaultBudget);
   const [minBeds, setMinBeds] = useState(0);
 
-  // Reset budget ceiling smoothly whenever user switches city, neighbourhood, or property type
   useEffect(() => {
-    setMaxBudget(highestPrice);
+    setMaxBudget(defaultBudget);
     setMinBeds(0);
-  }, [highestPrice, city.id, resolved.areaId, propertyTypeId]);
+  }, [defaultBudget, city.id, resolved.areaId, propertyTypeId]);
 
-  const filteredListings = useMemo(
+  const budgetCalc = useMemo(
     () =>
-      allListings.filter(
-        (item) => item.price <= maxBudget && item.beds >= minBeds
-      ),
-    [allListings, maxBudget, minBeds]
+      calculateAffordability({
+        homePrice: maxBudget,
+        downPaymentPercent: 20,
+        annualRatePercent: fixedRate,
+        amortizationYears: 25,
+        city,
+      }),
+    [maxBudget, fixedRate, city]
   );
 
   const liveUrls = useMemo(
     () =>
       buildLiveListingUrls(city, resolved, propertyTypeId, {
-        maxBudget: maxBudget < highestPrice ? maxBudget : undefined,
+        maxBudget,
         minBeds: minBeds > 0 ? minBeds : undefined,
       }),
-    [city, resolved, propertyTypeId, maxBudget, highestPrice, minBeds]
+    [city, resolved, propertyTypeId, maxBudget, minBeds]
   );
 
   const portals = [
     {
-      name: 'Realtor.ca (Official MLS)',
+      name: 'Realtor.ca (Official MLS®)',
+      desc: 'Active homes for sale from CREA’s official national MLS® database.',
       href: liveUrls.realtorUrl,
       primary: true,
     },
     {
       name: 'HouseSigma (Sold & Active)',
+      desc: 'Check real sold prices, price drops, and past listing history.',
       href: liveUrls.houseSigmaUrl,
       primary: false,
     },
     {
-      name: 'Zolo Listings',
+      name: 'Zolo (Filtered by Budget & Beds)',
+      desc: `Opens directly with your ${formatCAD(maxBudget, true)} ceiling${minBeds > 0 ? ` and ${minBeds}+ beds` : ''}.`,
       href: liveUrls.zoloUrl,
       primary: false,
     },
     {
       name: 'RE/MAX Canada',
+      desc: 'Browse local brokerage listings and open-house schedules.',
       href: liveUrls.remaxUrl,
       primary: false,
     },
     {
-      name: 'Rentals.ca (Apartments)',
+      name: 'Rentals.ca (Live Rentals)',
+      desc: `Compare real asking rents in ${city.shortName} before deciding to buy.`,
       href: liveUrls.rentalsUrl,
       primary: false,
     },
@@ -108,57 +103,35 @@ export default function ListingsExplorer({
             <Home className="h-5 w-5" />
           </div>
           <div>
-            <h2
-              id="listings-explorer-heading"
-              className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-50 sm:text-xl"
-            >
-              Homes for Sale &amp; Live Listings — {resolved.locationLabel}
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2
+                id="listings-explorer-heading"
+                className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-50 sm:text-xl"
+              >
+                Live MLS® &amp; Rental Search Hub — {resolved.locationLabel}
+              </h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+                <ShieldCheck className="h-3 w-3" />
+                Zero Fake Listings
+              </span>
+            </div>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              See what typical homes cost at different budgets in {resolved.shortLocationLabel} ({propertyLabel}), or jump straight into live active MLS listings in one tap.
+              Set your max budget and bedrooms below, then jump straight into real live Canadian MLS® portals for {resolved.shortLocationLabel} ({propertyLabel}).
             </p>
           </div>
         </div>
       </div>
 
-      {/* 1-Tap Live MLS Portal Launcher Bar */}
-      <div className="mt-5 rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/25">
-        <p className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
-          Browse Real Live Listings for {liveUrls.searchLocation}:
-        </p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {portals.map((portal) => (
-            <a
-              key={portal.name}
-              href={portal.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                portal.primary
-                  ? 'bg-emerald-600 text-white shadow-xs hover:bg-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400'
-                  : 'border border-zinc-200 bg-white text-zinc-800 hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-emerald-500 dark:hover:text-emerald-300'
-              }`}
-            >
-              <span>{portal.name}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </a>
-          ))}
-        </div>
-        <p className="mt-2.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-          Each button opens real, up-to-the-minute active MLS listings or rentals already pointed at {resolved.shortLocationLabel}.
-        </p>
-      </div>
-
-      {/* Transparent Label for Typical Example Listings */}
-      <div className="mt-5 flex items-start gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-300">
+      {/* Transparent Why-No-Fake-Cards Note */}
+      <div className="mt-4 flex items-start gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-300">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
         <span>
-          <strong className="text-zinc-900 dark:text-white">Typical Example Homes below:</strong>{' '}
-          These cards show realistic examples of what your money buys in {resolved.shortLocationLabel} based on today&apos;s benchmark price and {fixedRate.toFixed(2)}% live mortgage rate — tap <strong>View Live MLS</strong> on any card to see real homes for sale right now.
+          <strong className="text-zinc-900 dark:text-white">Real listings only:</strong>{' '}
+          Canadian real estate boards do not allow free public websites to mirror MLS® photos or street addresses — so we never show made-up sample listings. Every link below opens real, live listings directly on official portals.
         </span>
       </div>
 
-      {/* Filters: Max Budget Slider + Bedrooms */}
+      {/* Filters: Max Budget Slider + Bedrooms + Instant Monthly Estimate */}
       <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-zinc-100 bg-zinc-50/70 p-4 md:grid-cols-12 dark:border-zinc-800 dark:bg-zinc-950/50">
         <div className="md:col-span-7">
           <div className="flex items-center justify-between gap-2">
@@ -167,7 +140,7 @@ export default function ListingsExplorer({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              Max Budget
+              Your Max Search Budget
             </label>
             <span className="font-display text-sm font-bold text-zinc-950 tabular-nums dark:text-white">
               Up to {formatCAD(maxBudget)}
@@ -176,16 +149,26 @@ export default function ListingsExplorer({
           <input
             id="listings-max-budget"
             type="range"
-            min={Math.max(75000, Math.floor((lowestPrice * 0.95) / 5000) * 5000)}
-            max={highestPrice}
+            min={minSlider}
+            max={maxSlider}
             step={5000}
             value={maxBudget}
             onChange={(e) => setMaxBudget(Number(e.target.value))}
             className="fintech-slider mt-2.5 bg-zinc-200 dark:bg-zinc-800"
           />
-          <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-            Slide left to hide example homes that cost more than your budget.
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+            <span>
+              At 20% down &amp; today&apos;s {fixedRate.toFixed(2)}% live BoC fixed rate: <strong className="text-zinc-900 dark:text-zinc-100">{formatCAD(budgetCalc.monthlyMortgage)}/mo</strong> mortgage.
+            </span>
+            <button
+              type="button"
+              onClick={() => onLoadIntoCalculator(maxBudget)}
+              className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+            >
+              <Calculator className="h-3 w-3" />
+              Test in Calculator
+            </button>
+          </div>
         </div>
 
         <div className="md:col-span-5">
@@ -212,142 +195,48 @@ export default function ListingsExplorer({
             })}
           </div>
           <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-            Filter example homes by how many bedrooms your household needs.
+            Applies directly to Zolo&apos;s live search link and helps you narrow your home hunt.
           </p>
         </div>
       </div>
 
-      {/* Typical Listing Cards Grid */}
-      {filteredListings.length === 0 ? (
-        <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-6 text-center dark:border-zinc-800 dark:bg-zinc-950">
-          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            No typical {propertyLabel.toLowerCase()} in {resolved.shortLocationLabel} fit that exact filter.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setMaxBudget(highestPrice);
-              setMinBeds(0);
-            }}
-            className="mt-3 min-h-[40px] rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white dark:bg-emerald-500 dark:text-zinc-950"
+      {/* 1-Tap Live Portal Cards */}
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {portals.map((portal) => (
+          <a
+            key={portal.name}
+            href={portal.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`group flex flex-col justify-between rounded-2xl border p-4 transition ${
+              portal.primary
+                ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs hover:bg-emerald-500 dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400'
+                : 'border-zinc-200/90 bg-zinc-50/70 text-zinc-900 hover:border-emerald-400 hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-100 dark:hover:border-emerald-500 dark:hover:bg-zinc-900'
+            }`}
           >
-            Reset listing filters
-          </button>
-        </div>
-      ) : (
-        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredListings.map((item) => {
-            const diffBadge =
-              item.diffPct <= -3
-                ? `${Math.abs(item.diffPct)}% below area avg`
-                : item.diffPct >= 3
-                ? `${item.diffPct}% above area avg`
-                : 'Right at area avg';
-            const diffTone =
-              item.diffPct <= -3
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
-                : item.diffPct >= 3
-                ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
-
-            return (
-              <article
-                key={item.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-50/50 transition hover:border-zinc-300 hover:bg-white hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+            <div>
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-display text-sm font-bold">{portal.name}</span>
+                <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 opacity-80 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+              <p
+                className={`mt-1.5 text-xs leading-relaxed ${
+                  portal.primary ? 'text-emerald-50 dark:text-zinc-900/80' : 'text-zinc-600 dark:text-zinc-400'
+                }`}
               >
-                <div>
-                  {/* Crisp 16:9 Listing Photo with floating badges */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">
-                    <img
-                      src={item.photo}
-                      alt={`${item.title} example home in ${item.location}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                    />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/55 to-transparent" />
-                    <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-zinc-950/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur-xs">
-                        Example • {item.typeLabel}
-                      </span>
-                    </div>
-                    <span
-                      className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold tabular-nums shadow-xs ${diffTone}`}
-                    >
-                      {diffBadge}
-                    </span>
-                    <span className="absolute right-2.5 bottom-2 text-[11px] font-semibold text-white drop-shadow-xs">
-                      ~{item.estDaysOnMarket} days typical
-                    </span>
-                  </div>
-
-                  <div className="p-4 pb-0">
-                    <p className="font-display text-2xl font-bold text-zinc-950 tabular-nums dark:text-white">
-                      {formatCAD(item.price)}
-                    </p>
-                    <p className="text-xs font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
-                      Est. {formatCAD(item.monthlyMortgage)}/mo (20% down @ {fixedRate.toFixed(2)}%)
-                    </p>
-
-                    <h3 className="font-display mt-2 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                      {item.title}
-                    </h3>
-
-                    {/* Sample Street Address */}
-                    <p className="mt-1 flex items-start gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300">
-                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                      <span>
-                        {item.address}{' '}
-                        <span className="text-[10px] font-normal text-zinc-400">(sample address)</span>
-                      </span>
-                    </p>
-
-                    {/* Beds / Baths / Sq Ft specs */}
-                    <div className="mt-3 flex flex-wrap items-center gap-3 border-y border-zinc-200/70 py-2 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
-                      <span className="inline-flex items-center gap-1">
-                        <BedDouble className="h-3.5 w-3.5 text-zinc-400" />
-                        {item.beds} bed
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Bath className="h-3.5 w-3.5 text-zinc-400" />
-                        {item.baths} bath
-                      </span>
-                      <span className="inline-flex items-center gap-1 tabular-nums">
-                        <Maximize2 className="h-3.5 w-3.5 text-zinc-400" />
-                        ~{item.sqft.toLocaleString()} sqft
-                      </span>
-                    </div>
-
-                    <p className="mt-3 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-                      {item.summary}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Actions: Load into Calculator + View Live MLS */}
-                <div className="mt-4 grid grid-cols-2 gap-2 p-4 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => onLoadIntoCalculator(item.price)}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-zinc-200 bg-white px-2.5 py-2 text-xs font-semibold text-zinc-800 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-emerald-500 dark:hover:text-emerald-300"
-                  >
-                    <Calculator className="h-3.5 w-3.5 shrink-0" />
-                    <span>Calculate</span>
-                  </button>
-                  <a
-                    href={liveUrls.realtorUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl bg-zinc-900 px-2.5 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
-                  >
-                    <span>Live MLS</span>
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+                {portal.desc}
+              </p>
+            </div>
+            <p
+              className={`mt-3 text-[11px] font-bold ${
+                portal.primary ? 'text-white dark:text-zinc-950' : 'text-emerald-700 dark:text-emerald-400'
+              }`}
+            >
+              Open live {liveUrls.searchLocation} listings →
+            </p>
+          </a>
+        ))}
+      </div>
     </section>
   );
 }

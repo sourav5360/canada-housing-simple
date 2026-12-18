@@ -184,7 +184,7 @@ export default function BuyNowVsWaitTool({
               +{formatCAD(sim.cashInterestEarnedWaiting)}
             </p>
             <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-              Safe ~4% savings interest your down payment earns while sitting in your account for 1 year.
+              Illustrative ~3.0% HISA/GIC yield your down payment could earn while sitting in your account for 1 year.
             </p>
           </div>
         </div>

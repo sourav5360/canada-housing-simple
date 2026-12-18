@@ -65,7 +65,7 @@ export default function NextBigDatesBar({ upcomingDates, lang = 'en' }) {
         </h2>
       </div>
       <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-        {t(lang, 'nextDatesSub')}
+        {t(lang, 'nextDatesSub')} Bank of Canada 2027 dates and the Jan 19, 2027 CREA release come from official published schedules; later monthly TRREB/CREA dates are typical release windows.
       </p>
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">

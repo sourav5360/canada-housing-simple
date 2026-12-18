@@ -79,23 +79,34 @@ export default function Footer({ lang = 'en', reportMonth, cityLastUpdated, neig
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 {t(lang, 'officialSources')}
               </p>
-              <ul className="mt-3 flex flex-wrap gap-2.5">
-                <li>
-                  <a
-                    href="https://www.bankofcanada.ca/valet/docs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
-                  >
-                    <span>Bank of Canada (Valet API)</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </li>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {[
+                  { label: 'Bank of Canada (Valet API)', href: 'https://www.bankofcanada.ca/valet/docs' },
+                  { label: 'CREA National Stats', href: 'https://stats.crea.ca/' },
+                  { label: 'TRREB (GTA)', href: 'https://trreb.ca/market-data/' },
+                  { label: 'GVR (Vancouver)', href: 'https://www.gvrealtors.ca/market-watch.html' },
+                  { label: 'CREB® (Calgary)', href: 'https://www.creb.com/Housing_Statistics/' },
+                  { label: 'OREB (Ottawa)', href: 'https://www.oreb.ca/' },
+                  { label: 'QPAREB (Montreal)', href: 'https://apciq.ca/en/' },
+                  { label: 'Rentals.ca', href: 'https://rentals.ca/national-rent-report' },
+                ].map((src) => (
+                  <li key={src.label}>
+                    <a
+                      href={src.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
+                    >
+                      <span>{src.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </li>
+                ))}
               </ul>
               <p className="mt-2.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
                 {lang === 'fr'
-                  ? `Les prix, loyers et statistiques immobilières ci-dessus sont des estimations tenues à la main pour ${reportMonth}, pas des chiffres officiels de l’ACI/CREA, du TRREB ou de Statistique Canada.`
-                  : `Housing prices, rents, and market stats on this site are hand-maintained estimates for ${reportMonth}, not official CREA, TRREB, or Statistics Canada figures.`}
+                  ? `Taux d’intérêt : API Valet officielle de la Banque du Canada (mise à jour chaque jour ouvrable). Les 18 grands marchés canadiens utilisent les rapports officiels publiés de ${reportMonth} (ACI/CREA, TRREB, GVR, FVREB, CREB, RAE, OREB, APCIQ/QPAREB, WRREB, NSAR) et Rentals.ca ; les petites villes et quartiers sans flux mensuel gratuit sont clairement identifiés comme des estimations régionales.`
+                  : `Interest rates: live official Bank of Canada Valet API (updated every weekday). Our 18 major Canadian markets use verified published ${reportMonth} board releases (CREA, TRREB, GVR, FVREB, CREB®, RAE, OREB, QPAREB, WRREB, NSAR) and Rentals.ca asking rents; smaller towns and neighbourhoods without a free monthly board feed are clearly tagged as regional estimates.`}
               </p>
             </div>
           </div>

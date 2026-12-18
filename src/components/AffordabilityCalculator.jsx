@@ -18,6 +18,7 @@ import {
   calculateSavingsTimeline,
   calculateTrueMonthlyCost,
   formatCAD,
+  getDefaultMonthlyBills,
   getMinimumDownPaymentPercent,
 } from '../utils/mortgage';
 import { t } from '../utils/i18n';
@@ -51,6 +52,12 @@ export default function AffordabilityCalculator({
   const [includeBasementSuite, setIncludeBasementSuite] = useState(false);
   const [basementRent, setBasementRent] = useState(defaultBasementRent);
 
+  const defaultBills = getDefaultMonthlyBills(propertyTypeId);
+  const [customCondoFee, setCustomCondoFee] = useState(defaultBills.condoFee);
+  const [customInsurance, setCustomInsurance] = useState(defaultBills.insurance);
+  const [customUtilities, setCustomUtilities] = useState(defaultBills.utilitiesAndUpkeep);
+  const [customLegalFees, setCustomLegalFees] = useState(3000);
+
   useEffect(() => {
     setHomePrice(averagePrice);
   }, [averagePrice]);
@@ -58,6 +65,13 @@ export default function AffordabilityCalculator({
   useEffect(() => {
     setBasementRent(defaultBasementRent);
   }, [defaultBasementRent]);
+
+  useEffect(() => {
+    const nextBills = getDefaultMonthlyBills(propertyTypeId);
+    setCustomCondoFee(nextBills.condoFee);
+    setCustomInsurance(nextBills.insurance);
+    setCustomUtilities(nextBills.utilitiesAndUpkeep);
+  }, [propertyTypeId]);
 
   useEffect(() => {
     if (externalPrice && Number.isFinite(externalPrice.value)) {
@@ -77,6 +91,7 @@ export default function AffordabilityCalculator({
     downPaymentPercent: effectiveDownPct,
     annualRatePercent: baseLiveRate,
     amortizationYears,
+    city,
   });
 
   const result = calculateAffordability({
@@ -84,6 +99,7 @@ export default function AffordabilityCalculator({
     downPaymentPercent: effectiveDownPct,
     annualRatePercent: simulatedRate,
     amortizationYears,
+    city,
   });
 
   const shockMonthlyDiff = Math.round(result.monthlyMortgage - baseResult.monthlyMortgage);
@@ -93,6 +109,8 @@ export default function AffordabilityCalculator({
     downPaymentPercent: effectiveDownPct,
     city,
     isFirstTimeBuyer,
+    amortizationYears,
+    customLegalFees,
   });
 
   const trueCost = calculateTrueMonthlyCost({
@@ -100,6 +118,9 @@ export default function AffordabilityCalculator({
     monthlyMortgage: result.monthlyMortgage,
     city,
     propertyTypeId,
+    customCondoFee,
+    customInsurance,
+    customUtilities,
   });
 
   const savingsPlan = calculateSavingsTimeline({
@@ -264,7 +285,7 @@ export default function AffordabilityCalculator({
 
               {result.cmhcPremium > 0 ? (
                 <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-                  Includes {formatCAD(result.cmhcPremium)} in required Canadian mortgage insurance (CMHC) because your down payment is under 20%.
+                  Includes {formatCAD(result.cmhcPremium)} in required Canadian mortgage insurance (CMHC at {(result.cmhcRate * 100).toFixed(2)}%{amortizationYears > 25 ? ', including the official +0.20% 30-year insured surcharge' : ''}) because your down payment is under 20%.
                 </p>
               ) : null}
             </div>
@@ -413,6 +434,10 @@ export default function AffordabilityCalculator({
               </div>
               <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                 {t(lang, 'trueCostSub', city.shortName, trueCost.taxRatePct.toFixed(2))}
+                {!trueCost.isExactTaxRate ? ' (provincial average tax rate)' : ' (verified 2026 municipal rate)'}.
+                {city.provinceCode === 'ON'
+                  ? ' Note: Ontario taxes are billed on 2016 MPAC assessed value (often below market price), so this is a safe upper estimate.'
+                  : ''}
               </p>
 
               <div className="mt-3.5 grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
@@ -420,35 +445,59 @@ export default function AffordabilityCalculator({
                   <span className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
                     {t(lang, 'propertyTax')}
                   </span>
-                  <span className="mt-0.5 block font-bold text-zinc-900 tabular-nums dark:text-white">
+                  <span className="mt-1 block font-bold text-zinc-900 tabular-nums dark:text-white">
                     {formatCAD(trueCost.monthlyPropertyTax)}/mo
                   </span>
                 </div>
                 <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-                  <span className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
-                    {t(lang, 'condoFee')}
-                  </span>
-                  <span className="mt-0.5 block font-bold text-zinc-900 tabular-nums dark:text-white">
-                    {formatCAD(trueCost.monthlyCondoFee)}/mo
-                  </span>
+                  <label htmlFor="edit-condo-fee" className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
+                    {t(lang, 'condoFee')} (edit)
+                  </label>
+                  <input
+                    id="edit-condo-fee"
+                    type="number"
+                    min={0}
+                    max={4000}
+                    step={25}
+                    value={customCondoFee}
+                    onChange={(e) => setCustomCondoFee(Math.max(0, Number(e.target.value)))}
+                    className="mt-0.5 w-full rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-xs font-bold text-zinc-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+                  />
                 </div>
                 <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-                  <span className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
-                    {t(lang, 'insurance')}
-                  </span>
-                  <span className="mt-0.5 block font-bold text-zinc-900 tabular-nums dark:text-white">
-                    {formatCAD(trueCost.monthlyInsurance)}/mo
-                  </span>
+                  <label htmlFor="edit-insurance" className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
+                    {t(lang, 'insurance')} (edit)
+                  </label>
+                  <input
+                    id="edit-insurance"
+                    type="number"
+                    min={0}
+                    max={1500}
+                    step={10}
+                    value={customInsurance}
+                    onChange={(e) => setCustomInsurance(Math.max(0, Number(e.target.value)))}
+                    className="mt-0.5 w-full rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-xs font-bold text-zinc-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+                  />
                 </div>
                 <div className="rounded-xl border border-zinc-200/70 bg-white p-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-                  <span className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
-                    {t(lang, 'utilitiesRepairs')}
-                  </span>
-                  <span className="mt-0.5 block font-bold text-zinc-900 tabular-nums dark:text-white">
-                    {formatCAD(trueCost.monthlyUtilitiesAndUpkeep)}/mo
-                  </span>
+                  <label htmlFor="edit-utilities" className="block text-[10px] font-semibold uppercase text-zinc-500 dark:text-zinc-400">
+                    {t(lang, 'utilitiesRepairs')} (edit)
+                  </label>
+                  <input
+                    id="edit-utilities"
+                    type="number"
+                    min={0}
+                    max={2500}
+                    step={20}
+                    value={customUtilities}
+                    onChange={(e) => setCustomUtilities(Math.max(0, Number(e.target.value)))}
+                    className="mt-0.5 w-full rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-xs font-bold text-zinc-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+                  />
                 </div>
               </div>
+              <p className="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                Condo fee, insurance, and utilities start with typical Canadian defaults — type your real quotes above to update every total instantly.
+              </p>
 
               {/* Basement Suite / Rental Income Offset */}
               <div className="mt-4 border-t border-zinc-200/80 pt-3.5 dark:border-zinc-800">
@@ -699,7 +748,7 @@ export default function AffordabilityCalculator({
             <div className="py-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  CMHC Mortgage Insurance
+                  CMHC Mortgage Insurance ({(closing.cmhcRate * 100).toFixed(2)}%)
                 </span>
                 <span className="font-display text-base font-bold text-zinc-950 tabular-nums dark:text-white">
                   {closing.cmhcPremium > 0 ? `${formatCAD(closing.cmhcPremium)} (in loan)` : '$0'}
@@ -707,23 +756,47 @@ export default function AffordabilityCalculator({
               </div>
               <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                 {closing.cmhcPremium > 0
-                  ? 'Required under 20% down — usually rolled into your monthly mortgage rather than paid upfront in cash.'
+                  ? `Required under 20% down${amortizationYears > 25 ? ' (includes official +0.20% 30-year surcharge)' : ''} — rolled into your mortgage loan.`
                   : 'Skipped! Putting 20% or more down means you pay zero CMHC mortgage insurance.'}
               </p>
             </div>
 
-            {/* Row 4: Legal & Closing Fees */}
+            {/* Row 3b: Provincial Sales Tax on CMHC Insurance (PAID IN CASH in ON / QC / MB / SK) */}
+            {closing.cmhcPst > 0 ? (
+              <div className="py-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                    Provincial Sales Tax on CMHC ({Math.round(closing.cmhcPstRate * 100)}% {closing.provCode === 'QC' ? 'QST' : 'PST'})
+                  </span>
+                  <span className="font-display text-base font-bold text-amber-800 tabular-nums dark:text-amber-300">
+                    {formatCAD(closing.cmhcPst)}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  Unlike the CMHC premium itself, {city.province} requires the sales tax on mortgage insurance to be paid in cash on closing day.
+                </p>
+              </div>
+            ) : null}
+
+            {/* Row 4: Editable Legal & Closing Fees */}
             <div className="py-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Estimated Legal &amp; Closing Fees
-                </span>
-                <span className="font-display text-base font-bold text-zinc-950 tabular-nums dark:text-white">
-                  ~{formatCAD(closing.legalAndClosingFees)}
-                </span>
+                <label htmlFor="edit-legal-fees" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  Estimated Legal &amp; Closing Fees (editable)
+                </label>
+                <input
+                  id="edit-legal-fees"
+                  type="number"
+                  min={0}
+                  max={25000}
+                  step={250}
+                  value={customLegalFees}
+                  onChange={(e) => setCustomLegalFees(Math.max(0, Number(e.target.value)))}
+                  className="w-28 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-right font-display text-base font-bold text-zinc-950 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+                />
               </div>
               <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                Covers your real estate lawyer, title insurance, and home inspection before move-in day.
+                Typical default ($3,000) covering real estate lawyer, title insurance, and home inspection — type your lawyer&apos;s exact quote.
               </p>
             </div>
           </div>
@@ -739,7 +812,9 @@ export default function AffordabilityCalculator({
               </p>
               <p className="mt-2 text-xs leading-relaxed text-zinc-300">
                 Your {effectiveDownPct}% down payment ({formatCAD(closing.chosenDownPaymentDollars)}) +{' '}
-                {formatCAD(closing.totalNetLtt)} land tax + ~{formatCAD(closing.legalAndClosingFees)} legal fees.
+                {formatCAD(closing.totalNetLtt)} land tax
+                {closing.cmhcPst > 0 ? ` + ${formatCAD(closing.cmhcPst)} CMHC tax` : ''} +{' '}
+                {formatCAD(closing.legalAndClosingFees)} legal fees.
               </p>
             </div>
 

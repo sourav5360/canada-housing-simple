@@ -28,8 +28,8 @@ import Footer from './components/Footer';
 import { PROPERTY_TYPES, resolveSelectionMetrics } from './utils/mortgage';
 import { t } from './utils/i18n';
 
-const CACHE_KEY_RATES = 'chp-cached-rates-v5';
-const CACHE_KEY_HOUSING = 'chp-cached-housing-v5';
+const CACHE_KEY_RATES = 'chp-cached-rates-v6';
+const CACHE_KEY_HOUSING = 'chp-cached-housing-v6';
 const WATCHLIST_KEY = 'chp-watchlist-v1';
 const LANG_KEY = 'chp-lang-v1';
 const VALID_PROPERTY_IDS = new Set(PROPERTY_TYPES.map((p) => p.id));

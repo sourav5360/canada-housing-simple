@@ -16,23 +16,21 @@
     "rent": "Estimated typical monthly rent for a 2-bedroom apartment in CAD (hand-maintained)."
   },
   "source": "Hand-maintained estimates (not official CREA, TRREB, or Statistics Canada figures)",
-  "lastUpdatedCity": "2026-11-16",
+  "lastUpdatedCity": "2026-12-18",
   "lastUpdatedNeighbourhood": "2026-10-15",
-  "reportMonth": "October 2026",
+  "reportMonth": "November 2026",
   "upcomingDates": {
     "bocRateDecisions": [
-      "2026-12-09",
       "2027-01-27",
-      "2027-03-17",
+      "2027-03-03",
       "2027-04-28",
-      "2027-06-09",
+      "2027-06-02",
       "2027-07-21",
       "2027-09-08",
       "2027-10-27",
       "2027-12-08"
     ],
     "trrebReports": [
-      "2026-12-04",
       "2027-01-06",
       "2027-02-04",
       "2027-03-04",
@@ -47,8 +45,7 @@
       "2027-12-03"
     ],
     "creaReports": [
-      "2026-12-15",
-      "2027-01-15",
+      "2027-01-19",
       "2027-02-16",
       "2027-03-15",
       "2027-04-15",
@@ -74,38 +71,38 @@
       "rent": 2150,
       "stats": {
         "all": {
-          "averagePrice": 668500,
-          "previousMonthPrice": 666000,
+          "averagePrice": 644100,
+          "previousMonthPrice": 647300,
           "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 4.5,
-          "daysOnMarket": 31,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 32,
-          "salesToNewListingsRatio": 53
+          "salesToNewListingsRatio": 47
         },
         "detached": {
-          "averagePrice": 795500,
-          "previousMonthPrice": 790000,
-          "monthsOfInventory": 3.9,
+          "averagePrice": 766500,
+          "previousMonthPrice": 761000,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 4,
-          "daysOnMarket": 27,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 28,
-          "salesToNewListingsRatio": 57
+          "salesToNewListingsRatio": 47
         },
         "townhouse": {
-          "averagePrice": 642000,
-          "previousMonthPrice": 639000,
-          "monthsOfInventory": 4.2,
+          "averagePrice": 618500,
+          "previousMonthPrice": 615500,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 4.3,
-          "daysOnMarket": 29,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 30,
-          "salesToNewListingsRatio": 55
+          "salesToNewListingsRatio": 47
         },
         "condo": {
-          "averagePrice": 494500,
-          "previousMonthPrice": 494500,
-          "monthsOfInventory": 5.5,
+          "averagePrice": 476500,
+          "previousMonthPrice": 476500,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 5.4,
-          "daysOnMarket": 39,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 38,
           "salesToNewListingsRatio": 47
         }
@@ -170,12 +167,17 @@
           "price": 671000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 668500
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 644100
         }
       ],
-      "neighbourhoods": {}
+      "neighbourhoods": {},
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "CREA (Nov 2026 Release)",
+      "priceMetricLabel": "National MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca National Report (Nov 2026)"
     },
     "brampton": {
       "id": "brampton",
@@ -185,43 +187,43 @@
       "provinceCode": "ON",
       "group": "gta",
       "size": "big",
-      "rent": 2420,
+      "rent": 2317,
       "stats": {
         "all": {
-          "averagePrice": 847000,
-          "previousMonthPrice": 854500,
-          "monthsOfInventory": 5.5,
+          "averagePrice": 818700,
+          "previousMonthPrice": 825000,
+          "monthsOfInventory": 4.6,
           "previousMonthsOfInventory": 5.6,
-          "daysOnMarket": 37,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 38,
-          "salesToNewListingsRatio": 39
+          "salesToNewListingsRatio": 45
         },
         "detached": {
-          "averagePrice": 1025000,
-          "previousMonthPrice": 1031000,
-          "monthsOfInventory": 5,
+          "averagePrice": 991000,
+          "previousMonthPrice": 996500,
+          "monthsOfInventory": 4.6,
           "previousMonthsOfInventory": 5.1,
-          "daysOnMarket": 33,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 34,
-          "salesToNewListingsRatio": 43
+          "salesToNewListingsRatio": 45
         },
         "townhouse": {
-          "averagePrice": 787500,
-          "previousMonthPrice": 794000,
-          "monthsOfInventory": 5.3,
+          "averagePrice": 761000,
+          "previousMonthPrice": 767500,
+          "monthsOfInventory": 4.6,
           "previousMonthsOfInventory": 5.4,
-          "daysOnMarket": 35,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 36,
-          "salesToNewListingsRatio": 41
+          "salesToNewListingsRatio": 45
         },
         "condo": {
-          "averagePrice": 525000,
-          "previousMonthPrice": 532000,
-          "monthsOfInventory": 6.6,
+          "averagePrice": 507500,
+          "previousMonthPrice": 514000,
+          "monthsOfInventory": 4.6,
           "previousMonthsOfInventory": 6.5,
-          "daysOnMarket": 45,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 44,
-          "salesToNewListingsRatio": 33
+          "salesToNewListingsRatio": 45
         }
       },
       "history": [
@@ -284,9 +286,9 @@
           "price": 850500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 847000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 818700
         }
       ],
       "neighbourhoods": {
@@ -485,7 +487,12 @@
             "condo": 0.94
           }
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "TRREB (Nov 2026 Market Watch)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "toronto": {
       "id": "toronto",
@@ -495,11 +502,11 @@
       "provinceCode": "ON",
       "group": "gta",
       "size": "big",
-      "rent": 2690,
+      "rent": 2926,
       "stats": {
         "all": {
-          "averagePrice": 1042000,
-          "previousMonthPrice": 1050500,
+          "averagePrice": 926200,
+          "previousMonthPrice": 932000,
           "monthsOfInventory": 5.5,
           "previousMonthsOfInventory": 5.6,
           "daysOnMarket": 37,
@@ -507,31 +514,31 @@
           "salesToNewListingsRatio": 40
         },
         "detached": {
-          "averagePrice": 1375500,
-          "previousMonthPrice": 1382500,
-          "monthsOfInventory": 5,
+          "averagePrice": 1222500,
+          "previousMonthPrice": 1229000,
+          "monthsOfInventory": 5.5,
           "previousMonthsOfInventory": 5.1,
-          "daysOnMarket": 33,
+          "daysOnMarket": 37,
           "previousDaysOnMarket": 34,
-          "salesToNewListingsRatio": 44
+          "salesToNewListingsRatio": 40
         },
         "townhouse": {
-          "averagePrice": 948000,
-          "previousMonthPrice": 954500,
-          "monthsOfInventory": 5.3,
+          "averagePrice": 842500,
+          "previousMonthPrice": 848500,
+          "monthsOfInventory": 5.5,
           "previousMonthsOfInventory": 5.4,
-          "daysOnMarket": 35,
+          "daysOnMarket": 37,
           "previousDaysOnMarket": 36,
-          "salesToNewListingsRatio": 42
+          "salesToNewListingsRatio": 40
         },
         "condo": {
-          "averagePrice": 635500,
-          "previousMonthPrice": 643000,
-          "monthsOfInventory": 6.6,
+          "averagePrice": 565000,
+          "previousMonthPrice": 571500,
+          "monthsOfInventory": 5.5,
           "previousMonthsOfInventory": 6.5,
-          "daysOnMarket": 45,
+          "daysOnMarket": 37,
           "previousDaysOnMarket": 44,
-          "salesToNewListingsRatio": 34
+          "salesToNewListingsRatio": 40
         }
       },
       "history": [
@@ -594,9 +601,9 @@
           "price": 1046000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 1042000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 926200
         }
       ],
       "neighbourhoods": {
@@ -720,7 +727,12 @@
             "condo": 0.95
           }
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "TRREB (Nov 2026 Market Watch)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "mississauga": {
       "id": "mississauga",
@@ -733,8 +745,8 @@
       "rent": 2560,
       "stats": {
         "all": {
-          "averagePrice": 965000,
-          "previousMonthPrice": 973000,
+          "averagePrice": 860100,
+          "previousMonthPrice": 866500,
           "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 5.5,
           "daysOnMarket": 36,
@@ -742,31 +754,31 @@
           "salesToNewListingsRatio": 41
         },
         "detached": {
-          "averagePrice": 1293000,
-          "previousMonthPrice": 1299500,
-          "monthsOfInventory": 4.9,
+          "averagePrice": 1152500,
+          "previousMonthPrice": 1158000,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 5,
-          "daysOnMarket": 32,
+          "daysOnMarket": 36,
           "previousDaysOnMarket": 33,
-          "salesToNewListingsRatio": 45
+          "salesToNewListingsRatio": 41
         },
         "townhouse": {
-          "averagePrice": 897500,
-          "previousMonthPrice": 904000,
-          "monthsOfInventory": 5.2,
+          "averagePrice": 800000,
+          "previousMonthPrice": 805500,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 5.3,
-          "daysOnMarket": 34,
+          "daysOnMarket": 36,
           "previousDaysOnMarket": 35,
-          "salesToNewListingsRatio": 43
+          "salesToNewListingsRatio": 41
         },
         "condo": {
-          "averagePrice": 588500,
-          "previousMonthPrice": 595500,
-          "monthsOfInventory": 6.5,
+          "averagePrice": 524500,
+          "previousMonthPrice": 531000,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 6.4,
-          "daysOnMarket": 44,
+          "daysOnMarket": 36,
           "previousDaysOnMarket": 43,
-          "salesToNewListingsRatio": 35
+          "salesToNewListingsRatio": 41
         }
       },
       "history": [
@@ -829,9 +841,9 @@
           "price": 969000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 965000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 860100
         }
       ],
       "neighbourhoods": {
@@ -905,7 +917,11 @@
           "salesVolume": "High",
           "vibe": "Mississauga's skyscraper skyline around Square One Mall — almost all condos, giving buyers lower prices and plenty of units to compare."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "TRREB (Nov 2026 Market Watch)",
+      "priceMetricLabel": "MLS® HPI Benchmark"
     },
     "caledon": {
       "id": "caledon",
@@ -1080,7 +1096,9 @@
           "salesVolume": "High",
           "vibe": "Caledon's largest town with shops, schools, and a mix of older detached houses and townhouses — typically the most accessible entry into Caledon."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "vaughan": {
       "id": "vaughan",
@@ -1255,7 +1273,9 @@
           "salesVolume": "High",
           "vibe": "Brand-new high-rise condo downtown right on the TTC subway — much lower price because it is nearly 100% condos."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "oakville": {
       "id": "oakville",
@@ -1430,7 +1450,9 @@
           "salesVolume": "Medium",
           "vibe": "Relaxed harbour neighbourhood combining lakeside condos and older detached homes near the water."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "milton": {
       "id": "milton",
@@ -1605,7 +1627,9 @@
           "salesVolume": "Medium",
           "vibe": "Convenient east-end hub near shopping and 401 with more condos and townhomes for budget-minded buyers."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "markham": {
       "id": "markham",
@@ -1618,8 +1642,8 @@
       "rent": 2590,
       "stats": {
         "all": {
-          "averagePrice": 1245000,
-          "previousMonthPrice": 1252500,
+          "averagePrice": 1037300,
+          "previousMonthPrice": 1044000,
           "monthsOfInventory": 5.1,
           "previousMonthsOfInventory": 5.2,
           "daysOnMarket": 34,
@@ -1627,31 +1651,31 @@
           "salesToNewListingsRatio": 43
         },
         "detached": {
-          "averagePrice": 1519000,
-          "previousMonthPrice": 1523500,
-          "monthsOfInventory": 4.6,
+          "averagePrice": 1265500,
+          "previousMonthPrice": 1269500,
+          "monthsOfInventory": 5.1,
           "previousMonthsOfInventory": 4.7,
-          "daysOnMarket": 30,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 31,
-          "salesToNewListingsRatio": 47
+          "salesToNewListingsRatio": 43
         },
         "townhouse": {
-          "averagePrice": 1133000,
-          "previousMonthPrice": 1138500,
-          "monthsOfInventory": 4.9,
+          "averagePrice": 944000,
+          "previousMonthPrice": 948500,
+          "monthsOfInventory": 5.1,
           "previousMonthsOfInventory": 5,
-          "daysOnMarket": 32,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 33,
-          "salesToNewListingsRatio": 45
+          "salesToNewListingsRatio": 43
         },
         "condo": {
-          "averagePrice": 809500,
-          "previousMonthPrice": 817500,
-          "monthsOfInventory": 6.2,
+          "averagePrice": 674500,
+          "previousMonthPrice": 681000,
+          "monthsOfInventory": 5.1,
           "previousMonthsOfInventory": 6.1,
-          "daysOnMarket": 42,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 41,
-          "salesToNewListingsRatio": 37
+          "salesToNewListingsRatio": 43
         }
       },
       "history": [
@@ -1714,9 +1738,9 @@
           "price": 1250000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 1245000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 1037300
         }
       ],
       "neighbourhoods": {
@@ -1760,7 +1784,11 @@
           "salesVolume": "High",
           "vibe": "Modern urban condo hub along Highway 7 — much cheaper average price because nearly all listings are condos."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "TRREB (Nov 2026 Market Watch)",
+      "priceMetricLabel": "MLS® HPI Benchmark"
     },
     "richmond-hill": {
       "id": "richmond-hill",
@@ -1915,7 +1943,9 @@
           "salesVolume": "High",
           "vibe": "Transit-friendly condo corridor near Hillcrest Mall — lowest entry prices in Richmond Hill."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "burlington": {
       "id": "burlington",
@@ -2070,7 +2100,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable Brant Street & waterfront area with plenty of condos and older character homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "halton-hills": {
       "id": "halton-hills",
@@ -2215,7 +2247,9 @@
           "salesVolume": "Medium",
           "vibe": "Friendly small-town sister community west of Georgetown offering more affordable detached homes and townhomes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "orangeville": {
       "id": "orangeville",
@@ -2360,7 +2394,9 @@
           "salesVolume": "Low",
           "vibe": "Quiet streets near Island Lake Conservation Area with roomy family houses."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "aurora": {
       "id": "aurora",
@@ -2505,7 +2541,9 @@
           "salesVolume": "Medium",
           "vibe": "Established west-side streets with mature trees and generous yards."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "newmarket": {
       "id": "newmarket",
@@ -2650,7 +2688,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable Main Street & Fairy Lake district with older bungalows and starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "pickering": {
       "id": "pickering",
@@ -2795,7 +2835,9 @@
           "salesVolume": "High",
           "vibe": "High-rise condo hub right beside Pickering Town Centre and the GO pedestrian bridge."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "ajax": {
       "id": "ajax",
@@ -2940,7 +2982,9 @@
           "salesVolume": "High",
           "vibe": "Affordable older semis, starter detached homes, and townhomes near Ajax GO."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "whitby": {
       "id": "whitby",
@@ -3085,7 +3129,9 @@
           "salesVolume": "Medium",
           "vibe": "Harbour-side GO train community with lakeside condos and townhomes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "oshawa": {
       "id": "oshawa",
@@ -3230,7 +3276,9 @@
           "salesVolume": "High",
           "vibe": "Most affordable detached bungalows and starter semis in the eastern GTA."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "bowmanville": {
       "id": "bowmanville",
@@ -3375,7 +3423,9 @@
           "salesVolume": "Medium",
           "vibe": "Charming small-town feel further east along Lake Ontario with newer lakeside communities."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "ottawa": {
       "id": "ottawa",
@@ -3388,40 +3438,43 @@
       "rent": 2240,
       "stats": {
         "all": {
-          "averagePrice": 676000,
-          "previousMonthPrice": 673500,
-          "monthsOfInventory": 3.8,
+          "averagePrice": 607100,
+          "previousMonthPrice": 616900,
+          "monthsOfInventory": 4.7,
           "previousMonthsOfInventory": 3.9,
-          "daysOnMarket": 28,
+          "daysOnMarket": 36,
           "previousDaysOnMarket": 29,
-          "salesToNewListingsRatio": 55
+          "salesToNewListingsRatio": 54
         },
         "detached": {
-          "averagePrice": 824500,
-          "previousMonthPrice": 819000,
-          "monthsOfInventory": 3.3,
+          "averagePrice": 687400,
+          "previousMonthPrice": 699200,
+          "monthsOfInventory": 4.3,
           "previousMonthsOfInventory": 3.4,
-          "daysOnMarket": 24,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 25,
-          "salesToNewListingsRatio": 59
+          "salesToNewListingsRatio": 57,
+          "isMeasured": true
         },
         "townhouse": {
-          "averagePrice": 568000,
-          "previousMonthPrice": 565000,
-          "monthsOfInventory": 3.6,
+          "averagePrice": 533200,
+          "previousMonthPrice": 539800,
+          "monthsOfInventory": 4.5,
           "previousMonthsOfInventory": 3.7,
-          "daysOnMarket": 26,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 27,
-          "salesToNewListingsRatio": 57
+          "salesToNewListingsRatio": 54,
+          "isMeasured": true
         },
         "condo": {
-          "averagePrice": 412500,
-          "previousMonthPrice": 412500,
-          "monthsOfInventory": 4.9,
+          "averagePrice": 371800,
+          "previousMonthPrice": 377500,
+          "monthsOfInventory": 7.4,
           "previousMonthsOfInventory": 4.8,
-          "daysOnMarket": 36,
+          "daysOnMarket": 46,
           "previousDaysOnMarket": 35,
-          "salesToNewListingsRatio": 49
+          "salesToNewListingsRatio": 42,
+          "isMeasured": true
         }
       },
       "history": [
@@ -3484,9 +3537,9 @@
           "price": 678500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 676000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 607100
         }
       ],
       "neighbourhoods": {
@@ -3550,7 +3603,12 @@
           "salesVolume": "Medium",
           "vibe": "Walkable downtown core steps from Parliament — mostly condos, keeping prices lower."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": true,
+      "boardSource": "OREB (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "hamilton": {
       "id": "hamilton",
@@ -3563,40 +3621,40 @@
       "rent": 2050,
       "stats": {
         "all": {
-          "averagePrice": 765000,
-          "previousMonthPrice": 769000,
+          "averagePrice": 711200,
+          "previousMonthPrice": 715000,
           "monthsOfInventory": 4.9,
           "previousMonthsOfInventory": 5,
-          "daysOnMarket": 34,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 35,
           "salesToNewListingsRatio": 44
         },
         "detached": {
-          "averagePrice": 933500,
-          "previousMonthPrice": 935500,
-          "monthsOfInventory": 4.4,
+          "averagePrice": 868000,
+          "previousMonthPrice": 869500,
+          "monthsOfInventory": 4.9,
           "previousMonthsOfInventory": 4.5,
-          "daysOnMarket": 30,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 31,
-          "salesToNewListingsRatio": 48
+          "salesToNewListingsRatio": 44
         },
         "townhouse": {
-          "averagePrice": 696000,
-          "previousMonthPrice": 699000,
-          "monthsOfInventory": 4.7,
+          "averagePrice": 647000,
+          "previousMonthPrice": 650000,
+          "monthsOfInventory": 4.9,
           "previousMonthsOfInventory": 4.8,
-          "daysOnMarket": 32,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 33,
-          "salesToNewListingsRatio": 46
+          "salesToNewListingsRatio": 44
         },
         "condo": {
-          "averagePrice": 497500,
-          "previousMonthPrice": 502000,
-          "monthsOfInventory": 6,
+          "averagePrice": 462500,
+          "previousMonthPrice": 466500,
+          "monthsOfInventory": 4.9,
           "previousMonthsOfInventory": 5.9,
-          "daysOnMarket": 42,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 41,
-          "salesToNewListingsRatio": 38
+          "salesToNewListingsRatio": 44
         }
       },
       "history": [
@@ -3659,9 +3717,9 @@
           "price": 768000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 765000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 711200
         }
       ],
       "neighbourhoods": {
@@ -3715,7 +3773,11 @@
           "salesVolume": "High",
           "vibe": "Budget-friendly century homes and starter houses popular with first-time buyers."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "CREA / Cornerstone (Nov 2026)",
+      "priceMetricLabel": "MLS® HPI Benchmark"
     },
     "kitchener-waterloo": {
       "id": "kitchener-waterloo",
@@ -3870,7 +3932,9 @@
           "salesVolume": "High",
           "vibe": "Growing condo and loft district near the GO train and tech offices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "cambridge": {
       "id": "cambridge",
@@ -4015,7 +4079,9 @@
           "salesVolume": "Medium",
           "vibe": "Affordable older bungalows, semis, and townhouses near Kitchener."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "guelph": {
       "id": "guelph",
@@ -4160,7 +4226,9 @@
           "salesVolume": "High",
           "vibe": "Family-friendly newer subdivisions offering Guelph's most accessible detached and townhome prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "london": {
       "id": "london",
@@ -4315,7 +4383,9 @@
           "salesVolume": "High",
           "vibe": "Most affordable detached starter homes and townhouses in the city."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "barrie": {
       "id": "barrie",
@@ -4460,7 +4530,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable lakeside core with older character homes and waterfront condos."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "windsor": {
       "id": "windsor",
@@ -4615,7 +4687,9 @@
           "salesVolume": "High",
           "vibe": "Ontario's most affordable entry-level detached homes and student rentals."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "st-catharines": {
       "id": "st-catharines",
@@ -4760,7 +4834,9 @@
           "salesVolume": "High",
           "vibe": "Budget-friendly starter homes and bungalows near Brock University."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "niagara-falls": {
       "id": "niagara-falls",
@@ -4905,7 +4981,9 @@
           "salesVolume": "High",
           "vibe": "Affordable older bungalows and starter homes near shopping and transit."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "brantford": {
       "id": "brantford",
@@ -5050,7 +5128,9 @@
           "salesVolume": "Medium",
           "vibe": "Affordable older starter homes and bungalows near the Grand River trails."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "kingston": {
       "id": "kingston",
@@ -5195,7 +5275,9 @@
           "salesVolume": "Medium",
           "vibe": "Growing lakeside side of the river near CFB Kingston and newer subdivisions."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "peterborough": {
       "id": "peterborough",
@@ -5340,7 +5422,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable village feel across the Lift Lock with charming older homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "sudbury": {
       "id": "sudbury",
@@ -5485,7 +5569,9 @@
           "salesVolume": "Medium",
           "vibe": "Spacious rural-suburban lots at Northern Ontario's most approachable prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "thunder-bay": {
       "id": "thunder-bay",
@@ -5630,7 +5716,9 @@
           "salesVolume": "High",
           "vibe": "Affordable older bungalows and starter homes with a friendly small-town vibe."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "sault-ste-marie": {
       "id": "sault-ste-marie",
@@ -5775,7 +5863,9 @@
           "salesVolume": "Medium",
           "vibe": "Most budget-friendly starter houses in the Sault."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "north-bay": {
       "id": "north-bay",
@@ -5920,7 +6010,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable older homes near the waterfront marina and downtown."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "sarnia": {
       "id": "sarnia",
@@ -6065,7 +6157,9 @@
           "salesVolume": "High",
           "vibe": "Affordable starter bungalows and older homes near downtown."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "belleville": {
       "id": "belleville",
@@ -6210,7 +6304,9 @@
           "salesVolume": "High",
           "vibe": "Budget-friendly starter homes and bungalows minutes from Prince Edward County."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "cornwall": {
       "id": "cornwall",
@@ -6355,7 +6451,9 @@
           "salesVolume": "High",
           "vibe": "Eastern Ontario's most affordable detached starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "collingwood": {
       "id": "collingwood",
@@ -6500,7 +6598,9 @@
           "salesVolume": "High",
           "vibe": "Freshwater beach town next door offering lower-priced bungalows and year-round homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "muskoka": {
       "id": "muskoka",
@@ -6645,7 +6745,9 @@
           "salesVolume": "Low",
           "vibe": "Scenic Lake Muskoka cottages and waterfront properties where prices swing widely."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "vancouver": {
       "id": "vancouver",
@@ -6655,43 +6757,46 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "big",
-      "rent": 2980,
+      "rent": 3220,
       "stats": {
         "all": {
-          "averagePrice": 1168000,
-          "previousMonthPrice": 1175000,
+          "averagePrice": 1055300,
+          "previousMonthPrice": 1061700,
           "monthsOfInventory": 5.6,
           "previousMonthsOfInventory": 5.7,
           "daysOnMarket": 38,
           "previousDaysOnMarket": 39,
-          "salesToNewListingsRatio": 43
+          "salesToNewListingsRatio": 48
         },
         "detached": {
-          "averagePrice": 1939000,
-          "previousMonthPrice": 1945000,
-          "monthsOfInventory": 5.1,
+          "averagePrice": 1767800,
+          "previousMonthPrice": 1778000,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 5.2,
-          "daysOnMarket": 34,
+          "daysOnMarket": 39,
           "previousDaysOnMarket": 35,
-          "salesToNewListingsRatio": 47
+          "salesToNewListingsRatio": 44,
+          "isMeasured": true
         },
         "townhouse": {
-          "averagePrice": 1109500,
-          "previousMonthPrice": 1115000,
-          "monthsOfInventory": 5.4,
+          "averagePrice": 986000,
+          "previousMonthPrice": 991500,
+          "monthsOfInventory": 4.8,
           "previousMonthsOfInventory": 5.5,
-          "daysOnMarket": 36,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 37,
-          "salesToNewListingsRatio": 45
+          "salesToNewListingsRatio": 52,
+          "isMeasured": true
         },
         "condo": {
-          "averagePrice": 736000,
-          "previousMonthPrice": 743500,
-          "monthsOfInventory": 6.7,
+          "averagePrice": 663600,
+          "previousMonthPrice": 668000,
+          "monthsOfInventory": 6.1,
           "previousMonthsOfInventory": 6.6,
-          "daysOnMarket": 46,
+          "daysOnMarket": 41,
           "previousDaysOnMarket": 45,
-          "salesToNewListingsRatio": 37
+          "salesToNewListingsRatio": 49,
+          "isMeasured": true
         }
       },
       "history": [
@@ -6754,9 +6859,9 @@
           "price": 1172500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 1168000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 1055300
         }
       ],
       "neighbourhoods": {
@@ -6830,7 +6935,12 @@
           "salesVolume": "Medium",
           "vibe": "Tree-lined apartment district between English Bay and Stanley Park — Vancouver's lowest buy-in."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": true,
+      "boardSource": "GVR (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "surrey": {
       "id": "surrey",
@@ -6840,43 +6950,46 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "big",
-      "rent": 2420,
+      "rent": 2187,
       "stats": {
         "all": {
-          "averagePrice": 965000,
-          "previousMonthPrice": 971000,
-          "monthsOfInventory": 5.5,
+          "averagePrice": 852900,
+          "previousMonthPrice": 858000,
+          "monthsOfInventory": 5.8,
           "previousMonthsOfInventory": 5.6,
-          "daysOnMarket": 37,
+          "daysOnMarket": 39,
           "previousDaysOnMarket": 38,
           "salesToNewListingsRatio": 41
         },
         "detached": {
-          "averagePrice": 1177500,
-          "previousMonthPrice": 1181000,
-          "monthsOfInventory": 5,
+          "averagePrice": 1280600,
+          "previousMonthPrice": 1288000,
+          "monthsOfInventory": 5.6,
           "previousMonthsOfInventory": 5.1,
-          "daysOnMarket": 33,
+          "daysOnMarket": 38,
           "previousDaysOnMarket": 34,
-          "salesToNewListingsRatio": 45
+          "salesToNewListingsRatio": 40,
+          "isMeasured": true
         },
         "townhouse": {
-          "averagePrice": 878000,
-          "previousMonthPrice": 882500,
-          "monthsOfInventory": 5.3,
+          "averagePrice": 737900,
+          "previousMonthPrice": 742000,
+          "monthsOfInventory": 5.2,
           "previousMonthsOfInventory": 5.4,
           "daysOnMarket": 35,
           "previousDaysOnMarket": 36,
-          "salesToNewListingsRatio": 43
+          "salesToNewListingsRatio": 44,
+          "isMeasured": true
         },
         "condo": {
-          "averagePrice": 627500,
-          "previousMonthPrice": 634000,
-          "monthsOfInventory": 6.6,
+          "averagePrice": 454800,
+          "previousMonthPrice": 458500,
+          "monthsOfInventory": 6.5,
           "previousMonthsOfInventory": 6.5,
-          "daysOnMarket": 45,
+          "daysOnMarket": 43,
           "previousDaysOnMarket": 44,
-          "salesToNewListingsRatio": 35
+          "salesToNewListingsRatio": 39,
+          "isMeasured": true
         }
       },
       "history": [
@@ -6939,9 +7052,9 @@
           "price": 969000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 965000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 852900
         }
       ],
       "neighbourhoods": {
@@ -6985,7 +7098,12 @@
           "salesVolume": "High",
           "vibe": "SkyTrain high-rise condo downtown — lowest prices in Surrey because almost all listings are condos."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": true,
+      "boardSource": "FVREB (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "burnaby": {
       "id": "burnaby",
@@ -6995,7 +7113,7 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "big",
-      "rent": 2680,
+      "rent": 2713,
       "stats": {
         "all": {
           "averagePrice": 1085000,
@@ -7140,7 +7258,10 @@
           "salesVolume": "High",
           "vibe": "BC's largest shopping & SkyTrain condo core — lots of condo choice keeps entry prices lower."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false,
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "richmond": {
       "id": "richmond",
@@ -7285,7 +7406,9 @@
           "salesVolume": "High",
           "vibe": "Canada Line SkyTrain condo downtown — mostly modern apartments at lower entry prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "coquitlam": {
       "id": "coquitlam",
@@ -7295,7 +7418,7 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "medium",
-      "rent": 2560,
+      "rent": 2609,
       "stats": {
         "all": {
           "averagePrice": 1065000,
@@ -7430,7 +7553,10 @@
           "salesVolume": "High",
           "vibe": "SkyTrain-connected condo towers beside Lafarge Lake and shopping."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false,
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "langley": {
       "id": "langley",
@@ -7440,7 +7566,7 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "medium",
-      "rent": 2350,
+      "rent": 2399,
       "stats": {
         "all": {
           "averagePrice": 985000,
@@ -7575,7 +7701,10 @@
           "salesVolume": "High",
           "vibe": "Walkable condo and low-rise core along the future SkyTrain extension."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false,
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "victoria": {
       "id": "victoria",
@@ -7585,43 +7714,43 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "big",
-      "rent": 2480,
+      "rent": 2656,
       "stats": {
         "all": {
-          "averagePrice": 895000,
-          "previousMonthPrice": 897000,
+          "averagePrice": 864200,
+          "previousMonthPrice": 868000,
           "monthsOfInventory": 4.5,
           "previousMonthsOfInventory": 4.6,
-          "daysOnMarket": 31,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 32,
           "salesToNewListingsRatio": 49
         },
         "detached": {
-          "averagePrice": 1092000,
-          "previousMonthPrice": 1091000,
-          "monthsOfInventory": 4,
+          "averagePrice": 1054500,
+          "previousMonthPrice": 1053500,
+          "monthsOfInventory": 4.5,
           "previousMonthsOfInventory": 4.1,
-          "daysOnMarket": 27,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 28,
-          "salesToNewListingsRatio": 53
+          "salesToNewListingsRatio": 49
         },
         "townhouse": {
-          "averagePrice": 814500,
-          "previousMonthPrice": 815500,
-          "monthsOfInventory": 4.3,
+          "averagePrice": 786500,
+          "previousMonthPrice": 787500,
+          "monthsOfInventory": 4.5,
           "previousMonthsOfInventory": 4.4,
-          "daysOnMarket": 29,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 30,
-          "salesToNewListingsRatio": 51
+          "salesToNewListingsRatio": 49
         },
         "condo": {
-          "averagePrice": 582000,
-          "previousMonthPrice": 585500,
-          "monthsOfInventory": 5.6,
+          "averagePrice": 562000,
+          "previousMonthPrice": 565500,
+          "monthsOfInventory": 4.5,
           "previousMonthsOfInventory": 5.5,
-          "daysOnMarket": 39,
+          "daysOnMarket": 34,
           "previousDaysOnMarket": 38,
-          "salesToNewListingsRatio": 43
+          "salesToNewListingsRatio": 49
         }
       },
       "history": [
@@ -7684,9 +7813,9 @@
           "price": 898500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 895000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 864200
         }
       ],
       "neighbourhoods": {
@@ -7730,7 +7859,12 @@
           "salesVolume": "High",
           "vibe": "Walkable harbourfront condos steps from restaurants and ferries."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "VREB / CREA (Nov 2026)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "kelowna": {
       "id": "kelowna",
@@ -7875,7 +8009,9 @@
           "salesVolume": "High",
           "vibe": "Walkable lakeside condo towers and cafes near Waterfront Park."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "abbotsford": {
       "id": "abbotsford",
@@ -8020,7 +8156,9 @@
           "salesVolume": "High",
           "vibe": "Condos and starter townhomes near UFV and shopping."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "nanaimo": {
       "id": "nanaimo",
@@ -8165,7 +8303,9 @@
           "salesVolume": "Medium",
           "vibe": "Character starter homes and condos close to the harbour and VIU."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "kamloops": {
       "id": "kamloops",
@@ -8310,7 +8450,9 @@
           "salesVolume": "High",
           "vibe": "Flat, walkable riverside area with Kamloops' most affordable starter houses."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "chilliwack": {
       "id": "chilliwack",
@@ -8455,7 +8597,9 @@
           "salesVolume": "High",
           "vibe": "Older starter bungalows and townhomes near downtown."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "prince-george": {
       "id": "prince-george",
@@ -8600,7 +8744,9 @@
           "salesVolume": "High",
           "vibe": "Most affordable older bungalows and starter homes in northern BC."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "whistler": {
       "id": "whistler",
@@ -8745,7 +8891,9 @@
           "salesVolume": "Low",
           "vibe": "Luxury mountain chalets on lakes and fairways — few sales each month."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "calgary": {
       "id": "calgary",
@@ -8755,43 +8903,46 @@
       "provinceCode": "AB",
       "group": "alberta",
       "size": "big",
-      "rent": 1940,
+      "rent": 1895,
       "stats": {
         "all": {
-          "averagePrice": 592000,
-          "previousMonthPrice": 587500,
-          "monthsOfInventory": 2.5,
+          "averagePrice": 559500,
+          "previousMonthPrice": 563300,
+          "monthsOfInventory": 4,
           "previousMonthsOfInventory": 2.6,
-          "daysOnMarket": 22,
+          "daysOnMarket": 47,
           "previousDaysOnMarket": 23,
-          "salesToNewListingsRatio": 67
+          "salesToNewListingsRatio": 65
         },
         "detached": {
-          "averagePrice": 752000,
-          "previousMonthPrice": 744000,
-          "monthsOfInventory": 2,
+          "averagePrice": 728600,
+          "previousMonthPrice": 731500,
+          "monthsOfInventory": 3.3,
           "previousMonthsOfInventory": 2.1,
-          "daysOnMarket": 18,
+          "daysOnMarket": 44,
           "previousDaysOnMarket": 19,
-          "salesToNewListingsRatio": 71
+          "salesToNewListingsRatio": 73,
+          "isMeasured": true
         },
         "townhouse": {
-          "averagePrice": 462000,
-          "previousMonthPrice": 458000,
-          "monthsOfInventory": 2.3,
+          "averagePrice": 408000,
+          "previousMonthPrice": 412000,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 2.4,
-          "daysOnMarket": 20,
+          "daysOnMarket": 47,
           "previousDaysOnMarket": 21,
-          "salesToNewListingsRatio": 69
+          "salesToNewListingsRatio": 59,
+          "isMeasured": true
         },
         "condo": {
-          "averagePrice": 337500,
-          "previousMonthPrice": 336000,
-          "monthsOfInventory": 3.6,
+          "averagePrice": 283400,
+          "previousMonthPrice": 288000,
+          "monthsOfInventory": 5.7,
           "previousMonthsOfInventory": 3.5,
-          "daysOnMarket": 30,
+          "daysOnMarket": 54,
           "previousDaysOnMarket": 29,
-          "salesToNewListingsRatio": 61
+          "salesToNewListingsRatio": 53,
+          "isMeasured": true
         }
       },
       "history": [
@@ -8854,9 +9005,9 @@
           "price": 594500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 592000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 559500
         }
       ],
       "neighbourhoods": {
@@ -8930,7 +9081,12 @@
           "salesVolume": "High",
           "vibe": "Walkable downtown condo hub — much cheaper average price because nearly all homes are apartments."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": true,
+      "boardSource": "CREB® (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "edmonton": {
       "id": "edmonton",
@@ -8940,43 +9096,46 @@
       "provinceCode": "AB",
       "group": "alberta",
       "size": "big",
-      "rent": 1620,
+      "rent": 1575,
       "stats": {
         "all": {
-          "averagePrice": 425000,
-          "previousMonthPrice": 421000,
-          "monthsOfInventory": 2.7,
+          "averagePrice": 413600,
+          "previousMonthPrice": 414800,
+          "monthsOfInventory": 4.9,
           "previousMonthsOfInventory": 2.8,
-          "daysOnMarket": 24,
+          "daysOnMarket": 51,
           "previousDaysOnMarket": 25,
-          "salesToNewListingsRatio": 66
+          "salesToNewListingsRatio": 55
         },
         "detached": {
-          "averagePrice": 518500,
-          "previousMonthPrice": 512000,
-          "monthsOfInventory": 2.2,
+          "averagePrice": 508000,
+          "previousMonthPrice": 510000,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 2.3,
-          "daysOnMarket": 20,
+          "daysOnMarket": 48,
           "previousDaysOnMarket": 21,
-          "salesToNewListingsRatio": 70
+          "salesToNewListingsRatio": 59,
+          "isMeasured": true
         },
         "townhouse": {
-          "averagePrice": 387000,
-          "previousMonthPrice": 383000,
-          "monthsOfInventory": 2.5,
+          "averagePrice": 266900,
+          "previousMonthPrice": 269000,
+          "monthsOfInventory": 5.2,
           "previousMonthsOfInventory": 2.6,
-          "daysOnMarket": 22,
+          "daysOnMarket": 52,
           "previousDaysOnMarket": 23,
-          "salesToNewListingsRatio": 68
+          "salesToNewListingsRatio": 52,
+          "isMeasured": true
         },
         "condo": {
-          "averagePrice": 276500,
-          "previousMonthPrice": 275000,
-          "monthsOfInventory": 3.8,
+          "averagePrice": 188800,
+          "previousMonthPrice": 191000,
+          "monthsOfInventory": 6.1,
           "previousMonthsOfInventory": 3.7,
-          "daysOnMarket": 32,
+          "daysOnMarket": 58,
           "previousDaysOnMarket": 31,
-          "salesToNewListingsRatio": 60
+          "salesToNewListingsRatio": 46,
+          "isMeasured": true
         }
       },
       "history": [
@@ -9039,9 +9198,9 @@
           "price": 426500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 425000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 413600
         }
       ],
       "neighbourhoods": {
@@ -9085,7 +9244,12 @@
           "salesVolume": "High",
           "vibe": "High-rise condo core overlooking the river valley — Canada's most affordable major-city condos."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": true,
+      "boardSource": "RAE (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "airdrie": {
       "id": "airdrie",
@@ -9098,40 +9262,40 @@
       "rent": 1840,
       "stats": {
         "all": {
-          "averagePrice": 545000,
-          "previousMonthPrice": 541000,
-          "monthsOfInventory": 2.6,
+          "averagePrice": 492900,
+          "previousMonthPrice": 497000,
+          "monthsOfInventory": 6,
           "previousMonthsOfInventory": 2.7,
-          "daysOnMarket": 23,
+          "daysOnMarket": 49,
           "previousDaysOnMarket": 24,
-          "salesToNewListingsRatio": 66
+          "salesToNewListingsRatio": 48
         },
         "detached": {
-          "averagePrice": 665000,
-          "previousMonthPrice": 658500,
-          "monthsOfInventory": 2.1,
+          "averagePrice": 601500,
+          "previousMonthPrice": 595500,
+          "monthsOfInventory": 6,
           "previousMonthsOfInventory": 2.2,
-          "daysOnMarket": 19,
+          "daysOnMarket": 49,
           "previousDaysOnMarket": 20,
-          "salesToNewListingsRatio": 70
+          "salesToNewListingsRatio": 48
         },
         "townhouse": {
-          "averagePrice": 496000,
-          "previousMonthPrice": 492000,
-          "monthsOfInventory": 2.4,
+          "averagePrice": 448500,
+          "previousMonthPrice": 445000,
+          "monthsOfInventory": 6,
           "previousMonthsOfInventory": 2.5,
-          "daysOnMarket": 21,
+          "daysOnMarket": 49,
           "previousDaysOnMarket": 22,
-          "salesToNewListingsRatio": 68
+          "salesToNewListingsRatio": 48
         },
         "condo": {
-          "averagePrice": 354500,
-          "previousMonthPrice": 353500,
-          "monthsOfInventory": 3.7,
+          "averagePrice": 320500,
+          "previousMonthPrice": 319500,
+          "monthsOfInventory": 6,
           "previousMonthsOfInventory": 3.6,
-          "daysOnMarket": 31,
+          "daysOnMarket": 49,
           "previousDaysOnMarket": 30,
-          "salesToNewListingsRatio": 60
+          "salesToNewListingsRatio": 48
         }
       },
       "history": [
@@ -9194,9 +9358,9 @@
           "price": 547000
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 545000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 492900
         }
       ],
       "neighbourhoods": {
@@ -9230,7 +9394,11 @@
           "salesVolume": "Medium",
           "vibe": "Older bungalows and budget-friendly townhomes near shops."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "CREB® (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark"
     },
     "cochrane": {
       "id": "cochrane",
@@ -9243,40 +9411,40 @@
       "rent": 1890,
       "stats": {
         "all": {
-          "averagePrice": 575000,
-          "previousMonthPrice": 571000,
-          "monthsOfInventory": 2.7,
+          "averagePrice": 559900,
+          "previousMonthPrice": 564000,
+          "monthsOfInventory": 5.7,
           "previousMonthsOfInventory": 2.8,
-          "daysOnMarket": 24,
+          "daysOnMarket": 46,
           "previousDaysOnMarket": 25,
-          "salesToNewListingsRatio": 65
+          "salesToNewListingsRatio": 52
         },
         "detached": {
-          "averagePrice": 701500,
-          "previousMonthPrice": 694500,
-          "monthsOfInventory": 2.2,
+          "averagePrice": 683000,
+          "previousMonthPrice": 676500,
+          "monthsOfInventory": 5.7,
           "previousMonthsOfInventory": 2.3,
-          "daysOnMarket": 20,
+          "daysOnMarket": 46,
           "previousDaysOnMarket": 21,
-          "salesToNewListingsRatio": 69
+          "salesToNewListingsRatio": 52
         },
         "townhouse": {
-          "averagePrice": 523500,
-          "previousMonthPrice": 519500,
-          "monthsOfInventory": 2.5,
+          "averagePrice": 510000,
+          "previousMonthPrice": 506000,
+          "monthsOfInventory": 5.7,
           "previousMonthsOfInventory": 2.6,
-          "daysOnMarket": 22,
+          "daysOnMarket": 46,
           "previousDaysOnMarket": 23,
-          "salesToNewListingsRatio": 67
+          "salesToNewListingsRatio": 52
         },
         "condo": {
-          "averagePrice": 374000,
-          "previousMonthPrice": 373000,
-          "monthsOfInventory": 3.8,
+          "averagePrice": 364000,
+          "previousMonthPrice": 363000,
+          "monthsOfInventory": 5.7,
           "previousMonthsOfInventory": 3.7,
-          "daysOnMarket": 32,
+          "daysOnMarket": 46,
           "previousDaysOnMarket": 31,
-          "salesToNewListingsRatio": 59
+          "salesToNewListingsRatio": 52
         }
       },
       "history": [
@@ -9339,9 +9507,9 @@
           "price": 577500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 575000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 559900
         }
       ],
       "neighbourhoods": {
@@ -9375,7 +9543,11 @@
           "salesVolume": "Low",
           "vibe": "Small-town western charm with older houses and condos."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "CREB® (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark"
     },
     "canmore": {
       "id": "canmore",
@@ -9388,40 +9560,40 @@
       "rent": 2650,
       "stats": {
         "all": {
-          "averagePrice": 1095000,
-          "previousMonthPrice": 1089500,
-          "monthsOfInventory": 3.9,
+          "averagePrice": 1108500,
+          "previousMonthPrice": 1103000,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 4,
-          "daysOnMarket": 34,
+          "daysOnMarket": 45,
           "previousDaysOnMarket": 35,
-          "salesToNewListingsRatio": 56
+          "salesToNewListingsRatio": 54
         },
         "detached": {
-          "averagePrice": 1336000,
-          "previousMonthPrice": 1325500,
-          "monthsOfInventory": 3.4,
+          "averagePrice": 1352500,
+          "previousMonthPrice": 1342000,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 3.5,
-          "daysOnMarket": 30,
+          "daysOnMarket": 45,
           "previousDaysOnMarket": 31,
-          "salesToNewListingsRatio": 60
+          "salesToNewListingsRatio": 54
         },
         "townhouse": {
-          "averagePrice": 996500,
-          "previousMonthPrice": 990500,
-          "monthsOfInventory": 3.7,
+          "averagePrice": 1009000,
+          "previousMonthPrice": 1002500,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 3.8,
-          "daysOnMarket": 32,
+          "daysOnMarket": 45,
           "previousDaysOnMarket": 33,
-          "salesToNewListingsRatio": 58
+          "salesToNewListingsRatio": 54
         },
         "condo": {
-          "averagePrice": 712000,
-          "previousMonthPrice": 711500,
-          "monthsOfInventory": 5,
+          "averagePrice": 721000,
+          "previousMonthPrice": 720500,
+          "monthsOfInventory": 5.4,
           "previousMonthsOfInventory": 4.9,
-          "daysOnMarket": 42,
+          "daysOnMarket": 45,
           "previousDaysOnMarket": 41,
-          "salesToNewListingsRatio": 50
+          "salesToNewListingsRatio": 54
         }
       },
       "history": [
@@ -9484,9 +9656,9 @@
           "price": 1099500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 1095000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 1108500
         }
       ],
       "neighbourhoods": {
@@ -9520,7 +9692,11 @@
           "salesVolume": "Medium",
           "vibe": "High-end mountain condos — lower average than detached chalets."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "CREB® (Nov 2026 Official Report)",
+      "priceMetricLabel": "MLS® HPI Benchmark"
     },
     "red-deer": {
       "id": "red-deer",
@@ -9665,7 +9841,9 @@
           "salesVolume": "High",
           "vibe": "Very affordable starter houses and townhouses halfway between Calgary and Edmonton."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "lethbridge": {
       "id": "lethbridge",
@@ -9810,7 +9988,9 @@
           "salesVolume": "High",
           "vibe": "Budget-friendly starter detached homes and newer pockets."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "medicine-hat": {
       "id": "medicine-hat",
@@ -9955,7 +10135,9 @@
           "salesVolume": "Medium",
           "vibe": "Ultra-affordable starter bungalows near the South Saskatchewan River."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "grande-prairie": {
       "id": "grande-prairie",
@@ -10100,7 +10282,9 @@
           "salesVolume": "Medium",
           "vibe": "Affordable older bungalows and starter houses."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "montreal": {
       "id": "montreal",
@@ -10110,43 +10294,46 @@
       "provinceCode": "QC",
       "group": "quebec",
       "size": "big",
-      "rent": 1960,
+      "rent": 1860,
       "stats": {
         "all": {
-          "averagePrice": 564000,
-          "previousMonthPrice": 559000,
-          "monthsOfInventory": 2.8,
+          "averagePrice": 585700,
+          "previousMonthPrice": 588000,
+          "monthsOfInventory": 4.8,
           "previousMonthsOfInventory": 2.9,
-          "daysOnMarket": 24,
+          "daysOnMarket": 47,
           "previousDaysOnMarket": 25,
-          "salesToNewListingsRatio": 67
+          "salesToNewListingsRatio": 58
         },
         "detached": {
-          "averagePrice": 665500,
-          "previousMonthPrice": 657500,
-          "monthsOfInventory": 2.3,
+          "averagePrice": 625000,
+          "previousMonthPrice": 639500,
+          "monthsOfInventory": 4.2,
           "previousMonthsOfInventory": 2.4,
-          "daysOnMarket": 20,
+          "daysOnMarket": 40,
           "previousDaysOnMarket": 21,
-          "salesToNewListingsRatio": 71
+          "salesToNewListingsRatio": 62,
+          "isMeasured": true
         },
         "townhouse": {
-          "averagePrice": 592000,
-          "previousMonthPrice": 586000,
-          "monthsOfInventory": 2.6,
+          "averagePrice": 545000,
+          "previousMonthPrice": 548000,
+          "monthsOfInventory": 4.6,
           "previousMonthsOfInventory": 2.7,
-          "daysOnMarket": 22,
+          "daysOnMarket": 45,
           "previousDaysOnMarket": 23,
-          "salesToNewListingsRatio": 69
+          "salesToNewListingsRatio": 58,
+          "isMeasured": true
         },
         "condo": {
-          "averagePrice": 428500,
-          "previousMonthPrice": 426500,
-          "monthsOfInventory": 3.9,
+          "averagePrice": 430000,
+          "previousMonthPrice": 428000,
+          "monthsOfInventory": 5.9,
           "previousMonthsOfInventory": 3.8,
-          "daysOnMarket": 32,
+          "daysOnMarket": 62,
           "previousDaysOnMarket": 31,
-          "salesToNewListingsRatio": 61
+          "salesToNewListingsRatio": 51,
+          "isMeasured": true
         }
       },
       "history": [
@@ -10209,9 +10396,9 @@
           "price": 566500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 564000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 585700
         }
       ],
       "neighbourhoods": {
@@ -10275,7 +10462,12 @@
           "salesVolume": "High",
           "vibe": "Downtown Montreal and Old Port condos near universities and metro stations."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": true,
+      "boardSource": "QPAREB / CREA (Nov 2026)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "quebec-city": {
       "id": "quebec-city",
@@ -10420,7 +10612,9 @@
           "salesVolume": "High",
           "vibe": "Popular family suburbs offering quick-selling single-family homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "laval": {
       "id": "laval",
@@ -10565,7 +10759,9 @@
           "salesVolume": "High",
           "vibe": "Charming riverside old village and quiet family streets."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "gatineau": {
       "id": "gatineau",
@@ -10710,7 +10906,9 @@
           "salesVolume": "High",
           "vibe": "Affordable detached bungalows and family homes along Highway 50."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "longueuil": {
       "id": "longueuil",
@@ -10855,7 +11053,9 @@
           "salesVolume": "High",
           "vibe": "Family-friendly bungalows and townhomes with quick bridge access."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "sherbrooke": {
       "id": "sherbrooke",
@@ -11000,7 +11200,9 @@
           "salesVolume": "High",
           "vibe": "Bilingual student-and-family pockets with approachable home prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "trois-rivieres": {
       "id": "trois-rivieres",
@@ -11145,7 +11347,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable heritage core and scenic riverside streets."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "saguenay": {
       "id": "saguenay",
@@ -11290,7 +11494,9 @@
           "salesVolume": "Medium",
           "vibe": "Scenic fjord-side town with some of Quebec's lowest home prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "winnipeg": {
       "id": "winnipeg",
@@ -11300,43 +11506,43 @@
       "provinceCode": "MB",
       "group": "prairies",
       "size": "big",
-      "rent": 1620,
+      "rent": 1660,
       "stats": {
         "all": {
-          "averagePrice": 395000,
-          "previousMonthPrice": 392000,
-          "monthsOfInventory": 2.7,
+          "averagePrice": 413954,
+          "previousMonthPrice": 416083,
+          "monthsOfInventory": 3.1,
           "previousMonthsOfInventory": 2.8,
-          "daysOnMarket": 22,
+          "daysOnMarket": 28,
           "previousDaysOnMarket": 23,
-          "salesToNewListingsRatio": 67
+          "salesToNewListingsRatio": 64
         },
         "detached": {
-          "averagePrice": 482000,
-          "previousMonthPrice": 477000,
-          "monthsOfInventory": 2.2,
+          "averagePrice": 505000,
+          "previousMonthPrice": 500000,
+          "monthsOfInventory": 3.1,
           "previousMonthsOfInventory": 2.3,
-          "daysOnMarket": 18,
+          "daysOnMarket": 28,
           "previousDaysOnMarket": 19,
-          "salesToNewListingsRatio": 71
+          "salesToNewListingsRatio": 64
         },
         "townhouse": {
-          "averagePrice": 359500,
-          "previousMonthPrice": 356500,
-          "monthsOfInventory": 2.5,
+          "averagePrice": 377000,
+          "previousMonthPrice": 373500,
+          "monthsOfInventory": 3.1,
           "previousMonthsOfInventory": 2.6,
-          "daysOnMarket": 20,
+          "daysOnMarket": 28,
           "previousDaysOnMarket": 21,
-          "salesToNewListingsRatio": 69
+          "salesToNewListingsRatio": 64
         },
         "condo": {
-          "averagePrice": 257000,
-          "previousMonthPrice": 256000,
-          "monthsOfInventory": 3.8,
+          "averagePrice": 269500,
+          "previousMonthPrice": 268500,
+          "monthsOfInventory": 3.1,
           "previousMonthsOfInventory": 3.7,
-          "daysOnMarket": 30,
+          "daysOnMarket": 28,
           "previousDaysOnMarket": 29,
-          "salesToNewListingsRatio": 61
+          "salesToNewListingsRatio": 64
         }
       },
       "history": [
@@ -11399,9 +11605,9 @@
           "price": 396500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 395000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 413954
         }
       ],
       "neighbourhoods": {
@@ -11445,7 +11651,12 @@
           "salesVolume": "High",
           "vibe": "Walkable vibrant condo and loft hubs with very low monthly costs."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "WRREB (Nov 2026 Official Report)",
+      "priceMetricLabel": "Board Average Price",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "brandon": {
       "id": "brandon",
@@ -11590,7 +11801,9 @@
           "salesVolume": "Medium",
           "vibe": "Budget-friendly starter houses in western Manitoba."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "saskatoon": {
       "id": "saskatoon",
@@ -11745,7 +11958,9 @@
           "salesVolume": "Medium",
           "vibe": "Riverfront condos and starter apartments at low entry prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "regina": {
       "id": "regina",
@@ -11890,7 +12105,9 @@
           "salesVolume": "High",
           "vibe": "Some of Canada's lowest-priced detached starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "moose-jaw": {
       "id": "moose-jaw",
@@ -12035,7 +12252,9 @@
           "salesVolume": "Medium",
           "vibe": "Ultra-affordable bungalows and starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "halifax": {
       "id": "halifax",
@@ -12045,43 +12264,43 @@
       "provinceCode": "NS",
       "group": "atlantic",
       "size": "big",
-      "rent": 2240,
+      "rent": 2375,
       "stats": {
         "all": {
-          "averagePrice": 565000,
-          "previousMonthPrice": 561500,
-          "monthsOfInventory": 3.2,
+          "averagePrice": 547500,
+          "previousMonthPrice": 555800,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 3.3,
-          "daysOnMarket": 26,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 27,
           "salesToNewListingsRatio": 62
         },
         "detached": {
-          "averagePrice": 689500,
-          "previousMonthPrice": 683500,
-          "monthsOfInventory": 2.7,
+          "averagePrice": 668000,
+          "previousMonthPrice": 662500,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 2.8,
-          "daysOnMarket": 22,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 23,
-          "salesToNewListingsRatio": 66
+          "salesToNewListingsRatio": 62
         },
         "townhouse": {
-          "averagePrice": 514000,
-          "previousMonthPrice": 510500,
-          "monthsOfInventory": 3,
+          "averagePrice": 498000,
+          "previousMonthPrice": 494500,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 3.1,
-          "daysOnMarket": 24,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 25,
-          "salesToNewListingsRatio": 64
+          "salesToNewListingsRatio": 62
         },
         "condo": {
-          "averagePrice": 367500,
-          "previousMonthPrice": 367000,
-          "monthsOfInventory": 4.3,
+          "averagePrice": 356000,
+          "previousMonthPrice": 355500,
+          "monthsOfInventory": 4.4,
           "previousMonthsOfInventory": 4.2,
-          "daysOnMarket": 34,
+          "daysOnMarket": 35,
           "previousDaysOnMarket": 33,
-          "salesToNewListingsRatio": 56
+          "salesToNewListingsRatio": 62
         }
       },
       "history": [
@@ -12144,9 +12363,9 @@
           "price": 567500
         },
         {
-          "date": "2026-10",
-          "label": "Oct 2026",
-          "price": 565000
+          "date": "2026-11",
+          "label": "Nov '26",
+          "price": 547500
         }
       ],
       "neighbourhoods": {
@@ -12190,7 +12409,12 @@
           "salesVolume": "High",
           "vibe": "Most approachable detached starter homes in Greater Halifax."
         }
-      }
+      },
+      "dataBasis": "official_board",
+      "hasMeasuredTypeStats": false,
+      "boardSource": "NSAR / CREA (Nov 2026)",
+      "priceMetricLabel": "MLS® HPI Benchmark",
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "sydney": {
       "id": "sydney",
@@ -12335,7 +12559,9 @@
           "salesVolume": "High",
           "vibe": "Coastal towns with some of Atlantic Canada's lowest home prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "moncton": {
       "id": "moncton",
@@ -12480,7 +12706,9 @@
           "salesVolume": "High",
           "vibe": "Convenient starter homes, duplexes, and condos near shopping."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "saint-john": {
       "id": "saint-john",
@@ -12625,7 +12853,9 @@
           "salesVolume": "High",
           "vibe": "Very affordable detached starter homes along the Bay of Fundy."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "fredericton": {
       "id": "fredericton",
@@ -12770,7 +13000,9 @@
           "salesVolume": "High",
           "vibe": "Popular starter homes and bungalows across the Saint John River."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "st-johns": {
       "id": "st-johns",
@@ -12915,7 +13147,9 @@
           "salesVolume": "Medium",
           "vibe": "Iconic painted heritage rowhouses within walking distance of the harbour."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "charlottetown": {
       "id": "charlottetown",
@@ -13060,7 +13294,9 @@
           "salesVolume": "High",
           "vibe": "Growing family subdivisions offering PEI's most approachable modern homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "whitehorse": {
       "id": "whitehorse",
@@ -13205,7 +13441,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable condos, townhomes, and older houses near Main Street."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "yellowknife": {
       "id": "yellowknife",
@@ -13350,7 +13588,9 @@
           "salesVolume": "Low",
           "vibe": "Iconic lakeside cabins, condos, and northern heritage homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "iqaluit": {
       "id": "iqaluit",
@@ -13495,7 +13735,9 @@
           "salesVolume": "Low",
           "vibe": "Historic seaside community and central apartments with limited monthly turnover."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "tottenham": {
       "id": "tottenham",
@@ -13640,7 +13882,9 @@
           "salesVolume": "Low",
           "vibe": "Peaceful family streets near Tottenham Pond, splash pad, and walking trails."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "beeton": {
       "id": "beeton",
@@ -13775,7 +14019,9 @@
           "salesVolume": "Medium",
           "vibe": "Newer two-storey family homes and townhomes minutes from Highway 400 and Tottenham."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "alliston": {
       "id": "alliston",
@@ -13920,7 +14166,9 @@
           "salesVolume": "Low",
           "vibe": "Scenic hilltop golf-course community known for bungalows and low-maintenance townhomes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "bradford": {
       "id": "bradford",
@@ -14065,7 +14313,9 @@
           "salesVolume": "Low",
           "vibe": "Quiet western hamlet with larger newer executive homes along Highway 27."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "innisfil": {
       "id": "innisfil",
@@ -14210,7 +14460,9 @@
           "salesVolume": "Medium",
           "vibe": "Quiet residential pockets popular with Barrie and Highway 400 commuters."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "shelburne": {
       "id": "shelburne",
@@ -14345,7 +14597,9 @@
           "salesVolume": "Medium",
           "vibe": "Historic main-street bungalows and classic starter houses at Dufferin's lowest buy-in."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "grand-valley": {
       "id": "grand-valley",
@@ -14480,7 +14734,9 @@
           "salesVolume": "Medium",
           "vibe": "Brand-new family subdivisions attracting movers from Brampton and Caledon."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "erin": {
       "id": "erin",
@@ -14625,7 +14881,9 @@
           "salesVolume": "Low",
           "vibe": "Acreage properties and custom detached homes — low monthly sales can swing averages."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "king-city": {
       "id": "king-city",
@@ -14770,7 +15028,9 @@
           "salesVolume": "Low",
           "vibe": "Charming western King village near Highway 9 and Tottenham with a lower entry point than King City."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "stouffville": {
       "id": "stouffville",
@@ -14915,7 +15175,9 @@
           "salesVolume": "Low",
           "vibe": "Peaceful forest-and-golf community popular with downsizers and estate buyers."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "east-gwillimbury": {
       "id": "east-gwillimbury",
@@ -15060,7 +15322,9 @@
           "salesVolume": "Medium",
           "vibe": "Quiet country-village vibe on the eastern side with solid family homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "georgina": {
       "id": "georgina",
@@ -15205,7 +15469,9 @@
           "salesVolume": "Low",
           "vibe": "Quiet eastern riverside pocket offering big lots for less."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "uxbridge": {
       "id": "uxbridge",
@@ -15340,7 +15606,9 @@
           "salesVolume": "Medium",
           "vibe": "Spacious newer family houses surrounded by forest hiking trails."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "port-perry": {
       "id": "port-perry",
@@ -15475,7 +15743,9 @@
           "salesVolume": "Medium",
           "vibe": "Quiet family streets minutes north of Oshawa and Brooklin."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "angus": {
       "id": "angus",
@@ -15610,7 +15880,9 @@
           "salesVolume": "Medium",
           "vibe": "Budget-friendly bungalows and starter townhomes along Mill Street."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "wasaga-beach": {
       "id": "wasaga-beach",
@@ -15745,7 +16017,9 @@
           "salesVolume": "High",
           "vibe": "Mix of classic beach bungalows, townhomes, and vacation-friendly houses."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "stayner": {
       "id": "stayner",
@@ -15880,7 +16154,9 @@
           "salesVolume": "Low",
           "vibe": "Charming artisan village famous for its brewery, cafes, and heritage homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "orillia": {
       "id": "orillia",
@@ -16015,7 +16291,9 @@
           "salesVolume": "High",
           "vibe": "Walkable older bungalows near Lake Couchiching parks and downtown."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "midland": {
       "id": "midland",
@@ -16150,7 +16428,9 @@
           "salesVolume": "Medium",
           "vibe": "Scenic bay-side sister town with quiet residential streets."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "fergus-elora": {
       "id": "fergus-elora",
@@ -16285,7 +16565,9 @@
           "salesVolume": "High",
           "vibe": "Growing family town north of Guelph with newer subdivisions and Scottish charm."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "grimsby": {
       "id": "grimsby",
@@ -16420,7 +16702,9 @@
           "salesVolume": "Medium",
           "vibe": "Mature tree-lined family streets tucked between wineries and the Niagara Escarpment."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "beamsville": {
       "id": "beamsville",
@@ -16555,7 +16839,9 @@
           "salesVolume": "Low",
           "vibe": "Picturesque orchard-and-winery villages with quiet country streets."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "niagara-on-the-lake": {
       "id": "niagara-on-the-lake",
@@ -16690,7 +16976,9 @@
           "salesVolume": "Medium",
           "vibe": "Newer family homes and townhouses near Niagara College and QEW."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "welland": {
       "id": "welland",
@@ -16825,7 +17113,9 @@
           "salesVolume": "High",
           "vibe": "Niagara's most affordable detached bungalows and starter houses."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "fort-erie": {
       "id": "fort-erie",
@@ -16960,7 +17250,9 @@
           "salesVolume": "High",
           "vibe": "Affordable older homes minutes from the Peace Bridge border crossing."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "caledonia": {
       "id": "caledonia",
@@ -17095,7 +17387,9 @@
           "salesVolume": "Medium",
           "vibe": "Walkable riverside core with classic brick homes and small-town charm."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "paris": {
       "id": "paris",
@@ -17230,7 +17524,9 @@
           "salesVolume": "High",
           "vibe": "Newer family subdivisions right off Highway 403 near Brantford and Cambridge."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "woodstock": {
       "id": "woodstock",
@@ -17365,7 +17661,9 @@
           "salesVolume": "High",
           "vibe": "Quick Highway 401/403 access with affordable older bungalows and starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "stratford": {
       "id": "stratford",
@@ -17500,7 +17798,9 @@
           "salesVolume": "High",
           "vibe": "Quiet suburban family streets and newer townhomes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "st-thomas": {
       "id": "st-thomas",
@@ -17635,7 +17935,9 @@
           "salesVolume": "High",
           "vibe": "Affordable older bungalows 20 minutes south of London."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "chatham-kent": {
       "id": "chatham-kent",
@@ -17770,7 +18072,9 @@
           "salesVolume": "Medium",
           "vibe": "Small farming-and-lake towns offering Southwestern Ontario's lowest home prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "leamington": {
       "id": "leamington",
@@ -17905,7 +18209,9 @@
           "salesVolume": "High",
           "vibe": "Affordable detached bungalows and newer family streets."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "owen-sound": {
       "id": "owen-sound",
@@ -18040,7 +18346,9 @@
           "salesVolume": "High",
           "vibe": "Budget-friendly starter homes and heritage brick houses."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "cobourg": {
       "id": "cobourg",
@@ -18175,7 +18483,9 @@
           "salesVolume": "Medium",
           "vibe": "Historic riverside main street right off Highway 401."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "lindsay": {
       "id": "lindsay",
@@ -18310,7 +18620,9 @@
           "salesVolume": "Low",
           "vibe": "Scenic Trent-Severn canal lake towns popular with retirees and cottage buyers."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "picton": {
       "id": "picton",
@@ -18445,7 +18757,9 @@
           "salesVolume": "Low",
           "vibe": "Boutique lakeside wine villages with higher average home prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "brockville": {
       "id": "brockville",
@@ -18580,7 +18894,9 @@
           "salesVolume": "High",
           "vibe": "Solid family bungalows and townhomes right off Highway 401."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "timmins": {
       "id": "timmins",
@@ -18715,7 +19031,9 @@
           "salesVolume": "Medium",
           "vibe": "Affordable mining-heritage towns minutes from downtown Timmins."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "kenora": {
       "id": "kenora",
@@ -18850,7 +19168,9 @@
           "salesVolume": "Low",
           "vibe": "Scenic western village surrounded by rocky bays and beaches."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "squamish": {
       "id": "squamish",
@@ -18985,7 +19305,9 @@
           "salesVolume": "High",
           "vibe": "Modern townhomes and condos halfway between Vancouver and Whistler."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "maple-ridge": {
       "id": "maple-ridge",
@@ -19120,7 +19442,9 @@
           "salesVolume": "High",
           "vibe": "West Coast Express commuter condos and older starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "new-westminster": {
       "id": "new-westminster",
@@ -19255,7 +19579,9 @@
           "salesVolume": "High",
           "vibe": "SkyTrain-connected Fraser River condos offering Metro Vancouver value."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "north-vancouver": {
       "id": "north-vancouver",
@@ -19265,7 +19591,7 @@
       "provinceCode": "BC",
       "group": "bc",
       "size": "small",
-      "rent": 2940,
+      "rent": 3400,
       "stats": {
         "all": {
           "averagePrice": 1365000,
@@ -19390,7 +19716,10 @@
           "salesVolume": "High",
           "vibe": "Walkable SeaBus waterfront condos with views of downtown Vancouver."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false,
+      "rentSource": "Rentals.ca (Nov 2026 2-Bed Asking)"
     },
     "delta": {
       "id": "delta",
@@ -19535,7 +19864,9 @@
           "salesVolume": "High",
           "vibe": "Suburban family homes right beside Surrey and Alex Fraser Bridge."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "penticton": {
       "id": "penticton",
@@ -19670,7 +20001,9 @@
           "salesVolume": "High",
           "vibe": "Walkable lakeside condos and classic starter bungalows."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "vernon": {
       "id": "vernon",
@@ -19805,7 +20138,9 @@
           "salesVolume": "High",
           "vibe": "Mature family streets close to SilverStar ski hill."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "courtenay-comox": {
       "id": "courtenay-comox",
@@ -19940,7 +20275,9 @@
           "salesVolume": "High",
           "vibe": "Newer golf-and-family homes near Mount Washington ski resort."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "mission": {
       "id": "mission",
@@ -20075,7 +20412,9 @@
           "salesVolume": "High",
           "vibe": "West Coast Express commuter townhomes and older bungalows."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "nelson": {
       "id": "nelson",
@@ -20210,7 +20549,9 @@
           "salesVolume": "Low",
           "vibe": "Kootenay Lake views and quieter hillside starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "okotoks": {
       "id": "okotoks",
@@ -20345,7 +20686,9 @@
           "salesVolume": "Medium",
           "vibe": "Charming walkable main street along the Sheep River."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "chestermere": {
       "id": "chestermere",
@@ -20480,7 +20823,9 @@
           "salesVolume": "High",
           "vibe": "Modern townhomes and detached houses near schools and parks."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "st-albert": {
       "id": "st-albert",
@@ -20615,7 +20960,9 @@
           "salesVolume": "High",
           "vibe": "Mature leafy streets with classic bungalows and strong schools."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "sherwood-park": {
       "id": "sherwood-park",
@@ -20750,7 +21097,9 @@
           "salesVolume": "High",
           "vibe": "Established quiet crescents with classic single-family bungalows."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "spruce-grove": {
       "id": "spruce-grove",
@@ -20885,7 +21234,9 @@
           "salesVolume": "High",
           "vibe": "Friendly mural-filled town next door offering even more approachable starter prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "leduc": {
       "id": "leduc",
@@ -21020,7 +21371,9 @@
           "salesVolume": "High",
           "vibe": "Airport-adjacent city with great recreation facilities and starter homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "fort-mcmurray": {
       "id": "fort-mcmurray",
@@ -21155,7 +21508,9 @@
           "salesVolume": "High",
           "vibe": "Affordable detached houses and condos with strong rental yields."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "sylvan-lake": {
       "id": "sylvan-lake",
@@ -21290,7 +21645,9 @@
           "salesVolume": "High",
           "vibe": "Year-round family subdivisions and starter townhomes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "saint-jerome": {
       "id": "saint-jerome",
@@ -21425,7 +21782,9 @@
           "salesVolume": "High",
           "vibe": "Affordable condos, duplexes, and older houses along the Rivière du Nord."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "mont-tremblant": {
       "id": "mont-tremblant",
@@ -21560,7 +21919,9 @@
           "salesVolume": "Medium",
           "vibe": "Year-round local town centre with lower prices than the ski village."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "drummondville": {
       "id": "drummondville",
@@ -21695,7 +22056,9 @@
           "salesVolume": "High",
           "vibe": "Budget-friendly bungalows and plexes along the Saint-François River."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "granby": {
       "id": "granby",
@@ -21830,7 +22193,9 @@
           "salesVolume": "High",
           "vibe": "Approachable starter homes and condos near parks and shops."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "steinbach": {
       "id": "steinbach",
@@ -21965,7 +22330,9 @@
           "salesVolume": "High",
           "vibe": "Friendly small-city starter bungalows and family homes."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "prince-albert": {
       "id": "prince-albert",
@@ -22100,7 +22467,9 @@
           "salesVolume": "High",
           "vibe": "Very affordable detached starter homes in northern Saskatchewan."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "truro": {
       "id": "truro",
@@ -22235,7 +22604,9 @@
           "salesVolume": "High",
           "vibe": "Walkable heritage homes near Victoria Park waterfalls."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "wolfville": {
       "id": "wolfville",
@@ -22370,7 +22741,9 @@
           "salesVolume": "High",
           "vibe": "More affordable Annapolis Valley family homes minutes away."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "summerside": {
       "id": "summerside",
@@ -22505,7 +22878,9 @@
           "salesVolume": "High",
           "vibe": "Affordable island starter homes and classic bungalows."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     },
     "corner-brook": {
       "id": "corner-brook",
@@ -22640,7 +23015,10 @@
           "salesVolume": "High",
           "vibe": "Classic colourful coastal family homes at very accessible prices."
         }
-      }
+      },
+      "dataBasis": "regional_estimate",
+      "hasMeasuredTypeStats": false
     }
-  }
+  },
+  "_readme": "Verified November 2026 official board data for major Canadian metros (CREA, TRREB, GVR, FVREB, CREB, RAE, OREB, QPAREB, WRREB, NSAR) + Rentals.ca Dec 2026 National Rent Report (Nov 2026 asking rents). Smaller towns without a free monthly board release are explicitly tagged dataBasis='regional_estimate'. Bank of Canada rates update automatically every weekday in rates.json."
 }

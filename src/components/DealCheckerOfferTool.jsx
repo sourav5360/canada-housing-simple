@@ -137,7 +137,7 @@ export default function DealCheckerOfferTool({
               })}
             </div>
             <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-              Brand-new renovations cost about 8% more than average; fixer-uppers usually sell for about 10% less.
+              Simple rule-of-thumb adjustment (+8% upgraded, -10% fixer-upper) — not an official appraisal; always check recent sold comparables.
             </p>
           </div>
 

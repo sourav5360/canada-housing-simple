@@ -49,11 +49,13 @@ export default function CityComparison({ cities, selectedPropertyType, rates }) 
     homePrice: resolvedA.averagePrice,
     downPaymentPercent: 20,
     annualRatePercent: fixedRate,
+    city: cityA,
   });
   const calcB = calculateAffordability({
     homePrice: resolvedB.averagePrice,
     downPaymentPercent: 20,
     annualRatePercent: fixedRate,
+    city: cityB,
   });
 
   const statusA = getMarketStatus(resolvedA.salesToNewListingsRatio);
