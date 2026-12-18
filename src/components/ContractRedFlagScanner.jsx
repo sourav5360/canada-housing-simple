@@ -346,7 +346,7 @@ export default function ContractRedFlagScanner({ lang = 'en' }) {
       {/* LIVE SCAN RESULTS */}
       {report && verdictTheme ? (
         <div className="mt-6 space-y-5 border-t border-zinc-200/80 pt-6 dark:border-zinc-800">
-          {/* 5-Second Safety Score & Summary Banner */}
+          {/* Counts-Based Verdict & Summary Banner (no numeric score) */}
           <div className={`rounded-2xl border p-5 ${verdictTheme.panel}`}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1.5">
@@ -365,15 +365,18 @@ export default function ContractRedFlagScanner({ lang = 'en' }) {
                 </p>
               </div>
 
-              {/* Numeric Safety Score */}
+              {/* Keyword Checks Run (coverage, not a score) */}
               <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-2xs dark:bg-zinc-900/90">
                 <div className="text-right">
                   <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    Safety Score
+                    Keyword Checks Run
                   </span>
                   <span className={`font-display text-3xl font-extrabold tabular-nums ${verdictTheme.score}`}>
-                    {report.safetyScore}
-                    <span className="text-sm font-semibold text-zinc-400">/100</span>
+                    {report.coverage.checksRun}
+                  </span>
+                  <span className="block text-[10px] font-semibold text-zinc-500 tabular-nums dark:text-zinc-400">
+                    {report.coverage.clauseRulesChecked} clause patterns +{' '}
+                    {report.coverage.protectionChecksChecked} protection checks
                   </span>
                 </div>
               </div>
@@ -394,6 +397,17 @@ export default function ContractRedFlagScanner({ lang = 'en' }) {
                 • {report.facts.wordCount.toLocaleString()} words scanned
               </span>
             </div>
+
+            <p className="mt-3 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <strong>How this verdict is made:</strong> counts only — 2+ red flags = high risk,
+              1 red flag or 2+ watch-outs = caution, and a no-flags verdict needs at least{' '}
+              {report.coverage.minWordsForNoFlagVerdict} words of text. There is no numeric safety
+              score, because this is a keyword heuristic: it matches exact phrases from a fixed
+              checklist against the text you provided, so it can miss reworded clauses, misread
+              negations (e.g. a condition being waived), and cannot see pages or schedules you
+              didn&apos;t include. Some explanations use Ontario examples — rules vary by province.
+              This is not legal advice.
+            </p>
 
             {/* Key Numbers & Dates Spotted */}
             {report.facts.uniqueDollars.length > 0 || report.facts.uniqueDates.length > 0 ? (
@@ -547,7 +561,7 @@ export default function ContractRedFlagScanner({ lang = 'en' }) {
       <div className="mt-5 flex items-start gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-400">
         <Scale className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-400" />
         <span>
-          <strong>Not legal advice:</strong> This automated helper spots common Canadian real estate red flags and missing clauses for educational review. Always have a licensed Canadian real estate lawyer review any binding contract before signing.
+          <strong>Not legal advice:</strong> This keyword-based helper spots common Canadian real estate red-flag phrases and missing clauses for educational review — it does not read or interpret your contract the way a lawyer would, and finding no flags does not mean a contract is safe. Always have a licensed Canadian real estate lawyer review any binding contract before signing.
         </span>
       </div>
     </section>

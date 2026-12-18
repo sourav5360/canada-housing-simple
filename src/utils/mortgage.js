@@ -1571,74 +1571,60 @@ export function calculateRentalInvestment({
 }
 
 /**
- * PRO FEATURE 5: Neighbourhood & City Lifestyle Scorecard (1–10 ELI5 ratings).
+ * PRO FEATURE 5: Neighbourhood & City Lifestyle Notes.
+ *
+ * Deliberately NOT scores: this app holds no sourced transit, walkability,
+ * school, or lot-size data, so rating those out of 10 from an area name or
+ * a price would be invented precision. Each row either states the basis it
+ * does have (the modelled typical-price estimate, as a plain price band)
+ * or says "Not rated" and what to verify instead.
  */
-export function getLifestyleScores(city, resolved) {
-  const id = city?.id || 'canada';
-  const areaName = (resolved?.shortLocationLabel || '').toLowerCase();
-  const price = resolved?.averagePrice || 680_000;
-
-  const majorTransitHubs = new Set(['toronto', 'montreal', 'vancouver', 'ottawa', 'calgary', 'edmonton', 'mississauga', 'brampton', 'vaughan', 'markham', 'richmond-hill', 'burnaby', 'surrey', 'laval', 'halifax', 'winnipeg', 'hamilton', 'kitchener', 'waterloo']);
-  const downtownKeywords = ['downtown', 'bay', 'king', 'queen', 'city centre', 'square one', 'beltline', 'yaletown', 'plateau', 'ville-marie', 'byward', 'corridor'];
-  const isDowntownArea = downtownKeywords.some((k) => areaName.includes(k));
-  const isMajorHub = majorTransitHubs.has(id);
-
-  const transitScore = isDowntownArea ? 9.4 : isMajorHub ? 7.8 : 5.6;
-  const walkScore = isDowntownArea ? 9.2 : id === 'toronto' || id === 'montreal' || id === 'vancouver' ? 8.4 : isMajorHub ? 7.1 : 6.2;
-  const familyScore = isDowntownArea ? 6.8 : price > 950_000 ? 8.8 : 8.5;
-  const spaceScore = isDowntownArea ? 5.2 : !isMajorHub ? 9.1 : 7.6;
-  const valueScore = Math.max(4.0, Math.min(9.6, Number((10.5 - price / 230_000).toFixed(1))));
+export function getLifestyleNotes(resolved) {
+  const price = Number(resolved?.averagePrice) || null;
+  const priceBand =
+    price == null
+      ? 'Price band unavailable'
+      : price < 500_000
+      ? 'Under $500k typical-price band'
+      : price < 800_000
+      ? '$500k–$800k typical-price band'
+      : price < 1_100_000
+      ? '$800k–$1.1M typical-price band'
+      : 'Over $1.1M typical-price band';
 
   return [
     {
       key: 'value',
-      label: 'Value for Money',
-      score: valueScore,
+      label: 'Price Level (Not a Value Rating)',
+      value: priceBand,
       note:
-        valueScore >= 7.5
-          ? 'Your dollar stretches much further here than in big-city cores.'
-          : valueScore >= 6.0
-          ? 'Middle-of-the-road Canadian pricing for the jobs and shops nearby.'
-          : 'Pricier area — you pay extra for top location and high demand.',
-    },
-    {
-      key: 'family',
-      label: 'Family & Schools',
-      score: familyScore,
-      note: isDowntownArea
-        ? 'Great parks and culture, though most homes are smaller condos.'
-        : 'Quiet streets, parks, and family-sized layouts make it popular with parents.',
+        price == null
+          ? 'No typical-price estimate is loaded for this selection, so no price band is shown.'
+          : `Basis: only this app's modelled typical-price estimate (${formatCAD(price)}) for the selected area and home type. A lower band means a lower estimated price — it says nothing about value for money, which depends on the specific home, street, and what you need nearby.`,
     },
     {
       key: 'transit',
       label: 'Commute & Transit',
-      score: transitScore,
-      note:
-        transitScore >= 8.5
-          ? 'Easy buses, trains, or subway right outside your door.'
-          : transitScore >= 7.0
-          ? 'Good highways and commuter rail/bus links into major job centres.'
-          : 'Mostly a driving town — plan on owning a car for daily errands.',
-    },
-    {
-      key: 'space',
-      label: 'Space & Yards',
-      score: spaceScore,
-      note:
-        spaceScore >= 8.5
-          ? 'Bigger driveways, backyards, and breathing room compared to downtown.'
-          : spaceScore >= 7.0
-          ? 'Healthy mix of family backyards, townhomes, and newer condos.'
-          : 'High-rise living — trade a backyard for short walks to restaurants.',
+      value: 'Not rated — no sourced data',
+      note: 'This app has no transit schedules, station distances, or commute-time data, so we do not guess a rating from the city or area name. Check the actual route to work/school at rush hour before offering.',
     },
     {
       key: 'walk',
       label: 'Walkability & Shops',
-      score: walkScore,
-      note:
-        walkScore >= 8.0
-          ? 'Coffee, groceries, and dining are an easy stroll away.'
-          : 'Main plazas and parks are a short drive or quick bike ride away.',
+      value: 'Not rated — no sourced data',
+      note: 'No walkability or amenity dataset is loaded here. Walk the street yourself and check groceries, pharmacy, and daily errands from the exact address.',
+    },
+    {
+      key: 'family',
+      label: 'Family & Schools',
+      value: 'Not rated — no sourced data',
+      note: 'School quality and catchments cannot be inferred from price or from whether an area name sounds suburban. Confirm the assigned schools and catchment boundaries with the local school board for the exact address.',
+    },
+    {
+      key: 'space',
+      label: 'Space & Yards',
+      value: 'Not rated — depends on the property',
+      note: 'Lot size, yard, and interior space vary home by home, not by neighbourhood label. Compare the listing\u2019s lot dimensions and finished square footage for each property you tour.',
     },
   ];
 }

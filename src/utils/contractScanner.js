@@ -435,6 +435,8 @@ export function analyzeRealEstateContract(rawText, overrideType = 'auto') {
   const facts = extractKeyFacts(text);
 
   const findings = [];
+  let clauseRulesChecked = 0;
+  let protectionChecksChecked = 0;
 
   // 1. Scan for sneaky clauses & loopholes present in the text
   for (const rule of CLAUSE_RULES) {
@@ -443,6 +445,7 @@ export function analyzeRealEstateContract(rawText, overrideType = 'auto') {
       continue;
     }
     if (detectedType === 'purchase' && !rule.appliesTo.includes('purchase')) continue;
+    clauseRulesChecked += 1;
 
     const match = text.match(rule.pattern);
     if (!match) continue;
@@ -463,6 +466,7 @@ export function analyzeRealEstateContract(rawText, overrideType = 'auto') {
   for (const check of PROTECTION_CHECKS) {
     if (!check.appliesTo.includes(detectedType)) continue;
     if (check.onlyIfTextMatches && !check.onlyIfTextMatches.test(text)) continue;
+    protectionChecksChecked += 1;
 
     const match = text.match(check.pattern);
     if (match) {
@@ -507,23 +511,41 @@ export function analyzeRealEstateContract(rawText, overrideType = 'auto') {
   ).length;
   const goodCount = findings.filter((f) => f.category === 'good').length;
 
-  // Compute 0–100 Safety Score (starts at 92, deducts for real risks, rewards protections)
-  const rawScore = 92 - redCount * 18 - amberCount * 8 + Math.min(8, goodCount * 3);
-  const safetyScore = Math.max(10, Math.min(98, rawScore));
+  // Counts-based verdict only. There is deliberately no numeric "safety
+  // score": this is a keyword heuristic over the text provided, with no
+  // calibration against real contracts, so a 0–100 number would imply a
+  // precision and coverage it does not have. A short excerpt (or a text
+  // with no keyword hits) must never read as "clean" — absence of a hit
+  // only means none of the checked phrases appeared in what was pasted.
+  const MIN_WORDS_FOR_NO_FLAG_VERDICT = 300;
+  const thinInput = facts.wordCount < MIN_WORDS_FOR_NO_FLAG_VERDICT;
 
-  let tone = 'emerald';
-  let verdict = 'Looks Clean & Well-Protected';
-  let summary =
-    'We didn’t spot major red flags — still have a licensed Canadian real estate lawyer double-check the final copy before signing.';
+  let tone;
+  let verdict;
+  let summary;
 
-  if (redCount >= 2 || safetyScore < 55) {
+  if (redCount >= 2) {
     tone = 'rose';
     verdict = 'High Risk — Pause & Review With a Lawyer!';
-    summary = `We spotted ${redCount} serious red flag${redCount === 1 ? '' : 's'} and ${amberCount} watch-out${amberCount === 1 ? '' : 's'} that could cost you thousands if you sign as-is.`;
-  } else if (redCount === 1 || amberCount >= 2 || safetyScore < 78) {
+    summary = `We spotted ${redCount} serious red flags and ${amberCount} watch-out${amberCount === 1 ? '' : 's'} that could cost you thousands if you sign as-is.`;
+  } else if (redCount === 1 || amberCount >= 2) {
     tone = 'amber';
     verdict = 'Caution — Clarify a Few Clauses First';
     summary = `This contract has ${redCount + amberCount} item${redCount + amberCount === 1 ? '' : 's'} to tighten up or ask your realtor/lawyer about before signing.`;
+  } else if (amberCount === 1) {
+    tone = 'amber';
+    verdict = 'Caution — One Watch-Out to Clarify';
+    summary =
+      'One watch-out below is worth clarifying before signing. No red-flag phrases from our checklist appeared in the text provided — that is not the same as the contract being safe.';
+  } else if (thinInput) {
+    tone = 'amber';
+    verdict = 'Too Little Text to Assess — Not a Clean Bill';
+    summary = `No checked red-flag phrases appeared, but only ${facts.wordCount} word${facts.wordCount === 1 ? '' : 's'} were provided (under the ${MIN_WORDS_FOR_NO_FLAG_VERDICT}-word minimum for even a no-flags verdict). Paste the full contract including schedules and addenda — a short excerpt with no keyword hits says nothing about the rest of the document.`;
+  } else {
+    tone = 'emerald';
+    verdict = 'No Keyword Flags Found in the Text Provided';
+    summary =
+      'None of the checked red-flag or watch-out phrases appeared in the text provided. That is not a finding that the contract is clean or well-protected — still have a licensed Canadian real estate lawyer double-check the final copy before signing.';
   }
 
   // De-duplicate: the waiver red flag and the missing-lawyer-review check
@@ -540,7 +562,14 @@ export function analyzeRealEstateContract(rawText, overrideType = 'auto') {
 
   return {
     detectedType,
-    safetyScore,
+    coverage: {
+      wordCount: facts.wordCount,
+      clauseRulesChecked,
+      protectionChecksChecked,
+      checksRun: clauseRulesChecked + protectionChecksChecked,
+      thinInput,
+      minWordsForNoFlagVerdict: MIN_WORDS_FOR_NO_FLAG_VERDICT,
+    },
     tone,
     verdict,
     summary,

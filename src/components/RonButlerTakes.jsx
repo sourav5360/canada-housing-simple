@@ -13,6 +13,7 @@ import {
   Radio,
 } from 'lucide-react';
 import { t } from '../utils/i18n';
+import { getCommentatorToneCounts } from '../utils/commentatorMood';
 
 const COMMENTATOR_META = [
   {
@@ -232,6 +233,7 @@ function formatShortDate(iso) {
 
 export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
   const [liveFeed, setLiveFeed] = useState(null);
+  const [feedStatus, setFeedStatus] = useState('loading'); // 'loading' | 'loaded' | 'unavailable'
   const [selectedVoice, setSelectedVoice] = useState('all');
   const [showAllVideos, setShowAllVideos] = useState(false);
 
@@ -246,6 +248,7 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
           const liveJson = await liveRes.json();
           if (!cancelled && liveJson?.videos?.length) {
             setLiveFeed(liveJson);
+            setFeedStatus('loaded');
             return;
           }
         }
@@ -258,11 +261,15 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
           const staticJson = await staticRes.json();
           if (!cancelled && staticJson?.videos?.length) {
             setLiveFeed(staticJson);
+            setFeedStatus('loaded');
+            return;
           }
         }
       } catch {
-        // Ignore if offline before first cache
+        // Fall through to unavailable below
       }
+      // No feed loaded: show unavailable rather than invented counts.
+      if (!cancelled) setFeedStatus('unavailable');
     }
     loadLiveCommentators();
 
@@ -286,11 +293,13 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
     (c) => selectedVoice === 'all' || c.commentatorId === selectedVoice
   );
 
-  const toneCounts = liveFeed?.toneCounts || { cautious: 4, balanced: 7, opportunity: 9 };
-  const totalScanned = Math.max(1, toneCounts.cautious + toneCounts.balanced + toneCounts.opportunity);
-  const cautiousPct = Math.round((toneCounts.cautious / totalScanned) * 100);
-  const balancedPct = Math.round((toneCounts.balanced / totalScanned) * 100);
-  const opportunityPct = Math.max(0, 100 - cautiousPct - balancedPct);
+  // Real counts only, derived from the loaded feed's videos. Null while
+  // loading, if the feed is unavailable/empty, or if no loaded video
+  // carries a tone classification — never a hard-coded fallback.
+  const toneCounts = getCommentatorToneCounts(allVideos);
+  const cautiousPct = toneCounts ? Math.round((toneCounts.cautious / toneCounts.total) * 100) : 0;
+  const balancedPct = toneCounts ? Math.round((toneCounts.balanced / toneCounts.total) * 100) : 0;
+  const opportunityPct = toneCounts ? Math.max(0, 100 - cautiousPct - balancedPct) : 0;
 
   const toneAccent = {
     rose: {
@@ -355,20 +364,26 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
         </div>
       </div>
 
-      {/* 5-Second Commentator Consensus Mood Bar */}
-      {allVideos.length > 0 ? (
+      {/* Commentator Mood Bar — real feed counts only, no fallback numbers */}
+      {toneCounts ? (
         <div className="mt-5 rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100">
               <Flame className="h-4 w-4 text-amber-500" />
-              Commentator Mood Pulse (Across {allVideos.length} Latest Canadian Videos)
+              Commentator Mood Pulse (Across {toneCounts.total} Classified Videos From the Feed)
             </span>
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold tabular-nums">
-              <span className="text-rose-600 dark:text-rose-400">{cautiousPct}% Cautious</span>
+              <span className="text-rose-600 dark:text-rose-400">
+                {cautiousPct}% Cautious ({toneCounts.cautious}/{toneCounts.total})
+              </span>
               <span className="text-zinc-400">•</span>
-              <span className="text-amber-600 dark:text-amber-400">{balancedPct}% Data / Neutral</span>
+              <span className="text-amber-600 dark:text-amber-400">
+                {balancedPct}% Data / Neutral ({toneCounts.balanced}/{toneCounts.total})
+              </span>
               <span className="text-zinc-400">•</span>
-              <span className="text-emerald-700 dark:text-emerald-400">{opportunityPct}% Buyer Tips</span>
+              <span className="text-emerald-700 dark:text-emerald-400">
+                {opportunityPct}% Buyer Tips ({toneCounts.opportunity}/{toneCounts.total})
+              </span>
             </div>
           </div>
 
@@ -379,10 +394,26 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
           </div>
 
           <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-            <strong>In simple words:</strong> Canada&apos;s biggest housing commentators are split between warning about Ontario/GTA condo &amp; rate pain (red) and spotting selective deals in buyer-friendly markets (green) — viewing {city.shortName} ({city.province}).
+            <strong>How this % is made:</strong> a simple keyword match on each loaded
+            video&apos;s title and description — caution words (e.g. crash, warning, trap) are
+            checked first, then buyer/opportunity words (e.g. deal, opportunity, best); anything
+            else counts as neutral. It does not watch the videos or measure each
+            commentator&apos;s actual view, and a single title word can misclassify a video — treat
+            it as a rough headline-word tally for {city.shortName} ({city.province}) viewing, not
+            a sentiment measurement.
           </p>
         </div>
-      ) : null}
+      ) : (
+        <div className="mt-5 rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-4 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+          <span className="inline-flex items-center gap-1.5 font-bold text-zinc-900 dark:text-zinc-100">
+            <Flame className="h-4 w-4 text-amber-500" />
+            Commentator Mood Pulse
+          </span>{' '}
+          {feedStatus === 'loading'
+            ? '— loading the latest videos; mood counts appear only once the real feed loads.'
+            : '— unavailable right now because the video feed did not load. No mood percentages are shown without real feed counts.'}
+        </div>
+      )}
 
       {/* Commentator Filter Pills */}
       <div className="mt-5 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by Canadian real estate commentator">
@@ -400,7 +431,13 @@ export default function RonButlerTakes({ city, onJumpToTool, lang = 'en' }) {
               : 'border border-zinc-200 bg-zinc-50 text-zinc-600 hover:text-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300'
           }`}
         >
-          All 5 Voices ({allVideos.length || 20})
+          All 5 Voices (
+          {feedStatus === 'loaded'
+            ? allVideos.length
+            : feedStatus === 'loading'
+            ? 'loading…'
+            : 'unavailable'}
+          )
         </button>
         {COMMENTATOR_META.map((ch) => {
           const active = selectedVoice === ch.id;
