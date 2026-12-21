@@ -34,7 +34,9 @@ export default function KpiCards({ resolved, rates }) {
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                {priceMetric?.label?.includes('HPI') ? 'MLS® HPI Benchmark' : 'Average Home Price'}
+                {priceMetric?.label?.includes('HPI') || (resolved.trrebArea && resolved.propertyTypeId !== 'all')
+                  ? 'MLS® HPI Benchmark'
+                  : 'Average Home Price'}
               </span>
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                 <DollarSign className="h-4 w-4" />
