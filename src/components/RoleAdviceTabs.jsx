@@ -1,34 +1,61 @@
 import { useState } from 'react';
-import { KeyRound, Home, Building, CheckCircle2, RefreshCw } from 'lucide-react';
-import {
-  calculateCanadianMonthlyPayment,
-  formatCAD,
-  getRoleAdvice,
-  PROPERTY_TYPES,
-} from '../utils/mortgage';
+import { KeyRound, Home, Building2, RefreshCw } from 'lucide-react';
+import { calculateCanadianMonthlyPayment, formatCAD, getMarketStatus } from '../utils/mortgage';
+import { DATA_UNAVAILABLE_TEXT } from '../data/verifiedCatalog';
 
-const ROLES = [
+const TABS = [
   { id: 'buyer', label: 'I want to buy', icon: KeyRound },
   { id: 'owner', label: 'I already own', icon: Home },
-  { id: 'renter', label: 'I am renting', icon: Building },
+  { id: 'renter', label: 'I am renting', icon: Building2 },
 ];
 
-export default function RoleAdviceTabs({ city, resolved, propertyTypeId, rates }) {
-  const [activeRole, setActiveRole] = useState('buyer');
-  const [remainingBalance, setRemainingBalance] = useState(450000);
-  const [oldRate, setOldRate] = useState(2.19);
+export default function RoleAdviceTabs({ resolved, rates }) {
+  const [activeTab, setActiveTab] = useState('buyer');
+  const [remainingBalance, setRemainingBalance] = useState(400000);
+  const [oldRate, setOldRate] = useState(2.5);
+  const [yearsRemaining, setYearsRemaining] = useState(20);
 
-  const advice = getRoleAdvice({ city, resolved, propertyTypeId, rates });
-  const bullets = advice[activeRole] || [];
-  const propertyLabel = PROPERTY_TYPES.find((p) => p.id === propertyTypeId)?.label ?? 'All Homes';
+  const snlr = resolved.snlrMetric?.value ?? null;
+  const status = snlr !== null ? getMarketStatus(snlr) : null;
+  const fixedRate = rates.fixedFiveYear.value;
+  const variableRate = rates.variableFiveYear.value;
+  const place = resolved.shortLocationLabel;
 
-  // Renewal Shock calculation (20-year remaining amortization standard for 5-year renewal)
-  const todayRate = rates.fixedFiveYear.value;
-  const safeBalance = Math.max(0, Number.isFinite(remainingBalance) ? remainingBalance : 0);
-  const safeOldRate = Math.max(0.1, Math.min(20, Number.isFinite(oldRate) ? oldRate : 2.19));
-  const oldMonthly = calculateCanadianMonthlyPayment(safeBalance, safeOldRate, 20);
-  const newMonthly = calculateCanadianMonthlyPayment(safeBalance, todayRate, 20);
+  const oldMonthly = calculateCanadianMonthlyPayment(remainingBalance, oldRate, yearsRemaining);
+  const newMonthly = calculateCanadianMonthlyPayment(remainingBalance, fixedRate, yearsRemaining);
   const renewalDiff = Math.round(newMonthly - oldMonthly);
+
+  const bullets = {
+    buyer: status
+      ? [
+          status.key === 'buyer'
+            ? `Verified board data shows a Buyer's Market in ${place} (${snlr}% SNLR${resolved.ldomMetric ? `, avg ${resolved.ldomMetric.value} listing days` : ''}) — take time to compare listings and keep inspection/financing conditions.`
+            : status.key === 'balanced'
+            ? `Verified board data shows a Balanced Market in ${place} (${snlr}% SNLR) — offer close to recent sold comparables and keep protective conditions.`
+            : `Verified board data shows a Seller's Market in ${place} (${snlr}% SNLR) — have your mortgage pre-approval and max walk-away price ready before touring.`,
+          `Live Bank of Canada uninsured 5-year mortgage rates sit at ${fixedRate.toFixed(2)}% fixed (${rates.fixedFiveYear.seriesCodeOrTable}) and ${variableRate.toFixed(2)}% variable (${rates.variableFiveYear.seriesCodeOrTable}).`,
+          `Always stress-test your budget at ${Math.max(5.25, fixedRate + 2).toFixed(2)}% (OSFI B-20 statutory rule) and confirm closing Land Transfer Tax before signing an offer.`,
+        ]
+      : [
+          `Local resale SNLR data for ${place} is currently ${DATA_UNAVAILABLE_TEXT.toLowerCase()}. Check recent sold comparables on HouseSigma or with a local realtor before bidding.`,
+          `Live Bank of Canada 5-year uninsured rates sit at ${fixedRate.toFixed(2)}% fixed and ${variableRate.toFixed(2)}% variable (5-year GoC bond yield: ${rates.gocFiveYearBondYield?.value.toFixed(2) ?? '—'}%).`,
+          `Use the Affordability Calculator below with your exact listing price, local property tax rate, and lawyer's quote.`,
+        ],
+    owner: [
+      `Live Bank of Canada Policy Rate is ${rates.policyRate.value.toFixed(2)}% (${rates.policyRate.seriesCodeOrTable}) and Chartered Bank Prime is ${rates.primeRate.value.toFixed(2)}% (${rates.primeRate.seriesCodeOrTable}).`,
+      `Use the Renewal Payment Calculator below to test your exact remaining balance and old rate against today's ${fixedRate.toFixed(2)}% fixed rate.`,
+      `Shop competing renewal offers 120 days before maturity rather than signing your lender's first auto-renewal letter.`,
+    ],
+    renter: [
+      resolved.cmhcRent2Bed
+        ? `Official CMHC survey average 2-bedroom apartment rent in ${resolved.cmhcRent2Bed.geography} is ${formatCAD(resolved.cmhcRent2Bed.value)}/month (Table 34-10-0133-01, ${resolved.cmhcRent2Bed.asOfDate}). Note that newly listed vacant apartments often ask more than the all-unit CMHC average.`
+        : `Official CMHC 2-bedroom rent for ${place} is ${DATA_UNAVAILABLE_TEXT.toLowerCase()}.`,
+      resolved.cmhcHousingStarts
+        ? `CMHC reports ${resolved.cmhcHousingStarts.value.toLocaleString('en-CA')} annualized housing starts in ${resolved.cmhcHousingStarts.geography} (${resolved.cmhcHousingStarts.asOfDate}), tracking new future housing supply.`
+        : `Track CMHC housing starts and official rental vacancy releases before locking into a long-term move.`,
+      `Eligible first-time buyers can shelter up to $8,000/yr ($40,000 lifetime) tax-free in an FHSA while renting and building a down payment.`,
+    ],
+  };
 
   return (
     <section
@@ -36,164 +63,103 @@ export default function RoleAdviceTabs({ city, resolved, propertyTypeId, rates }
       className="flex h-full flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
     >
       <div>
-        <h2
-          id="role-advice-heading"
-          className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-50"
-        >
+        <h2 id="role-advice-heading" className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-50">
           What Does This Mean For Me?
         </h2>
         <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-          Tap the button that matches your life right now to get simple, plain-English tips for {resolved.shortLocationLabel} ({propertyLabel}).
+          Plain-English takeaways strictly anchored to verified primary numbers for {place}.
         </p>
 
-        {/* 3 Role Tabs */}
-        <div
-          role="tablist"
-          aria-label="Choose your housing role"
-          className="mt-4 grid grid-cols-1 gap-1.5 rounded-xl border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-950/70 sm:grid-cols-3"
-        >
-          {ROLES.map((role) => {
-            const Icon = role.icon;
-            const isActive = activeRole === role.id;
-            return (
-              <button
-                key={role.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveRole(role.id)}
-                className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition sm:text-sm ${
-                  isActive
-                    ? 'bg-zinc-900 text-white shadow-xs dark:bg-emerald-500 dark:text-zinc-950'
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{role.label}</span>
-              </button>
-            );
-          })}
+        <div role="tablist" className="mt-4 grid grid-cols-3 gap-1 rounded-xl border border-zinc-200 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-950">
+          {TABS.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === id}
+              onClick={() => setActiveTab(id)}
+              className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                activeTab === id
+                  ? 'bg-white text-zinc-950 shadow-xs dark:bg-zinc-800 dark:text-white'
+                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{label}</span>
+            </button>
+          ))}
         </div>
 
-        {/* 3 Tailored Plain-English Bullet Points */}
-        <ul className="mt-5 space-y-3" role="tabpanel">
-          {bullets.map((point, index) => (
-            <li
-              key={index}
-              className="flex items-start gap-3 rounded-xl border border-zinc-100 bg-zinc-50/80 p-3.5 dark:border-zinc-800/80 dark:bg-zinc-950/50"
-            >
-              <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-              <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">{point}</p>
+        <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
+          {bullets[activeTab].map((b, i) => (
+            <li key={i} className="flex items-start gap-2.5">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+              <span>{b}</span>
             </li>
           ))}
         </ul>
 
-        {/* Mortgage Renewal Shock Mini-Tool (inside "I already own" tab) */}
-        {activeRole === 'owner' ? (
-          <div className="mt-5 rounded-2xl border border-amber-200/90 bg-amber-50/50 p-4 dark:border-amber-900/60 dark:bg-amber-950/25">
-            <div className="flex items-center gap-2">
-              <RefreshCw className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-              <h3 className="font-display text-sm font-bold text-zinc-950 dark:text-white">
-                Mortgage Renewal Shock Mini-Tool
-              </h3>
+        {/* Statutory Mortgage Renewal Payment Mini-Tool inside "I already own" */}
+        {activeTab === 'owner' ? (
+          <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-zinc-100">
+              <RefreshCw className="h-3.5 w-3.5 text-emerald-600" />
+              Mortgage Renewal Payment Check (vs. Live {fixedRate.toFixed(2)}% BoC Fixed)
             </div>
-            <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-300">
-              Type what you still owe and your old rate to see how much your payment changes when you renew at today&apos;s {todayRate.toFixed(2)}% fixed rate.
-            </p>
-
-            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               <div>
-                <label
-                  htmlFor="renewal-balance"
-                  className="block text-xs font-semibold text-zinc-800 dark:text-zinc-200"
-                >
-                  Remaining Mortgage ($)
+                <label htmlFor="ren-bal" className="block text-[10px] font-semibold uppercase text-zinc-500">
+                  Balance ($)
                 </label>
                 <input
-                  id="renewal-balance"
+                  id="ren-bal"
                   type="number"
                   min={10000}
                   max={3000000}
-                  step={5000}
+                  step={10000}
                   value={remainingBalance}
-                  onChange={(e) => setRemainingBalance(Number(e.target.value))}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm font-bold text-zinc-950 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+                  onChange={(e) => setRemainingBalance(Math.max(0, Number(e.target.value)))}
+                  className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums dark:border-zinc-700 dark:bg-zinc-900"
                 />
-                <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-                  How much loan money you still owe the bank right now.
-                </p>
               </div>
-
               <div>
-                <label
-                  htmlFor="renewal-old-rate"
-                  className="block text-xs font-semibold text-zinc-800 dark:text-zinc-200"
-                >
-                  Your Old Interest Rate (%)
+                <label htmlFor="ren-rate" className="block text-[10px] font-semibold uppercase text-zinc-500">
+                  Old Rate (%)
                 </label>
                 <input
-                  id="renewal-old-rate"
+                  id="ren-rate"
                   type="number"
                   min={0.5}
                   max={12}
-                  step={0.05}
+                  step={0.1}
                   value={oldRate}
-                  onChange={(e) => setOldRate(Number(e.target.value))}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm font-bold text-zinc-950 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+                  onChange={(e) => setOldRate(Math.max(0.1, Number(e.target.value)))}
+                  className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums dark:border-zinc-700 dark:bg-zinc-900"
                 />
-                <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
-                  The rate you signed 3–5 years ago (many 2021 owners had ~2%).
-                </p>
+              </div>
+              <div>
+                <label htmlFor="ren-yrs" className="block text-[10px] font-semibold uppercase text-zinc-500">
+                  Years Left
+                </label>
+                <input
+                  id="ren-yrs"
+                  type="number"
+                  min={1}
+                  max={30}
+                  step={1}
+                  value={yearsRemaining}
+                  onChange={(e) => setYearsRemaining(Math.max(1, Math.min(30, Number(e.target.value))))}
+                  className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold tabular-nums dark:border-zinc-700 dark:bg-zinc-900"
+                />
               </div>
             </div>
-
-            <div className="mt-3.5 grid grid-cols-1 gap-2.5 rounded-xl border border-zinc-200/80 bg-white p-3.5 sm:grid-cols-3 dark:border-zinc-800 dark:bg-zinc-900">
-              <div>
-                <span className="block text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                  Old Payment
-                </span>
-                <span className="font-display text-lg font-bold text-zinc-900 tabular-nums dark:text-zinc-100">
-                  {formatCAD(oldMonthly)}/mo
-                </span>
-              </div>
-              <div>
-                <span className="block text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                  At Today&apos;s {todayRate.toFixed(2)}%
-                </span>
-                <span className="font-display text-lg font-bold text-zinc-950 tabular-nums dark:text-white">
-                  {formatCAD(newMonthly)}/mo
-                </span>
-              </div>
-              <div>
-                <span className="block text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                  Monthly Change
-                </span>
-                <span
-                  className={`font-display text-lg font-bold tabular-nums ${
-                    renewalDiff > 0
-                      ? 'text-rose-600 dark:text-rose-400'
-                      : 'text-emerald-600 dark:text-emerald-400'
-                  }`}
-                >
-                  {renewalDiff > 0
-                    ? `+${formatCAD(renewalDiff)}/mo`
-                    : `${formatCAD(renewalDiff)}/mo`}
-                </span>
-              </div>
-            </div>
-
-            <p className="mt-2 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-              {renewalDiff > 0
-                ? `Based on 20 years left on your loan, renewing at today's rate would add about ${formatCAD(renewalDiff)} to your monthly budget.`
-                : `Good news — based on 20 years left on your loan, renewing at today's rate could actually save you about ${formatCAD(Math.abs(renewalDiff))} each month!`}
+            <p className="mt-3 text-xs text-zinc-700 tabular-nums dark:text-zinc-300">
+              Old payment: <strong>{formatCAD(oldMonthly)}/mo</strong> → At {fixedRate.toFixed(2)}%: <strong>{formatCAD(newMonthly)}/mo</strong>{' '}
+              ({renewalDiff >= 0 ? `+${formatCAD(renewalDiff)}/mo` : `${formatCAD(renewalDiff)}/mo`}).
             </p>
           </div>
         ) : null}
       </div>
-
-      <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
-        These 3 tips update automatically whenever you switch cities, neighbourhoods, or home types above.
-      </p>
     </section>
   );
 }

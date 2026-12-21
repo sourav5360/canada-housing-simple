@@ -11,11 +11,14 @@
  *  - Everything else             -> env.ASSETS.fetch(request)
  */
 
+const VALET_BASE = 'https://www.bankofcanada.ca/valet/observations';
+
 const ENDPOINTS = {
-  policyRate: 'https://www.bankofcanada.ca/valet/observations/V39079/json?recent=2',
-  primeRate: 'https://www.bankofcanada.ca/valet/observations/V80691311/json?recent=2',
-  postedFiveYear: 'https://www.bankofcanada.ca/valet/observations/V80691335/json?recent=2',
-  uninsuredMortgages: 'https://www.bankofcanada.ca/valet/observations/V122667786,V122667782/json?recent=2',
+  policyRate: `${VALET_BASE}/V39079/json?recent=2`,
+  primeRate: `${VALET_BASE}/V80691311/json?recent=2`,
+  gocFiveYearBondYield: `${VALET_BASE}/BD.CDN.5YR.DQ.YLD/json?recent=2`,
+  postedFiveYear: `${VALET_BASE}/V80691335/json?recent=2`,
+  uninsuredMortgages: `${VALET_BASE}/V122667786,V122667782/json?recent=2`,
 };
 
 const COMMENTATOR_CHANNELS = [
@@ -121,6 +124,37 @@ function extractPair(payload, code) {
   return { date: latest.d, value, previousValue };
 }
 
+function buildMonthlyPoints(payload, code) {
+  const byMonth = new Map();
+  for (const obs of payload?.observations || []) {
+    if (!ISO_DATE_RE.test(obs?.d || '')) continue;
+    const raw = obs?.[code]?.v;
+    if (raw === undefined || raw === null || raw === '') continue;
+    const num = Number.parseFloat(String(raw));
+    if (!Number.isFinite(num)) continue;
+    byMonth.set(obs.d.slice(0, 7), Number(num.toFixed(2)));
+  }
+  return [...byMonth.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, value]) => ({ date, value }));
+}
+
+function toVerifiedRateMetric(id, code, label, pair) {
+  return {
+    id,
+    label,
+    value: pair.value,
+    previousValue: pair.previousValue,
+    unit: 'percent',
+    geography: 'Canada',
+    asOfDate: pair.date,
+    sourceName: 'Bank of Canada Valet API',
+    sourceUrl: `${VALET_BASE}/${code}/json`,
+    seriesCodeOrTable: code,
+    retrievalMethod: 'live_api',
+  };
+}
+
 async function handleRates(request, ctx) {
   const cache = caches.default;
   const cacheKey = new Request(new URL('/api/rates', request.url).toString(), { method: 'GET' });
@@ -128,15 +162,24 @@ async function handleRates(request, ctx) {
   if (cached) return cached;
 
   try {
-    const [policyJson, primeJson, postedJson, uninsuredJson] = await Promise.all([
-      fetchJson(ENDPOINTS.policyRate),
-      fetchJson(ENDPOINTS.primeRate),
-      fetchJson(ENDPOINTS.postedFiveYear),
-      fetchJson(ENDPOINTS.uninsuredMortgages),
-    ]);
+    const fiveYearsAgo = new Date();
+    fiveYearsAgo.setFullYear(fiveYearsAgo.getFullYear() - 5);
+    const startDate = `${fiveYearsAgo.getFullYear()}-${String(fiveYearsAgo.getMonth() + 1).padStart(2, '0')}-01`;
+
+    const [policyJson, primeJson, bondJson, postedJson, uninsuredJson, histPolicyJson, histBondJson] =
+      await Promise.all([
+        fetchJson(ENDPOINTS.policyRate),
+        fetchJson(ENDPOINTS.primeRate),
+        fetchJson(ENDPOINTS.gocFiveYearBondYield),
+        fetchJson(ENDPOINTS.postedFiveYear),
+        fetchJson(ENDPOINTS.uninsuredMortgages),
+        fetchJson(`${VALET_BASE}/V39079/json?start_date=${startDate}`),
+        fetchJson(`${VALET_BASE}/BD.CDN.5YR.DQ.YLD/json?start_date=${startDate}`),
+      ]);
 
     const policy = extractPair(policyJson, 'V39079');
     const prime = extractPair(primeJson, 'V80691311');
+    const bond5Yr = extractPair(bondJson, 'BD.CDN.5YR.DQ.YLD');
     const posted = extractPair(postedJson, 'V80691335');
     const fixed = extractPair(uninsuredJson, 'V122667786');
     const variable = extractPair(uninsuredJson, 'V122667782');
@@ -145,18 +188,52 @@ async function handleRates(request, ctx) {
       throw new Error('Prime rate unexpectedly below policy rate');
     }
 
-    const lastUpdated = [policy.date, prime.date, posted.date, fixed.date].sort().at(-1);
+    const policyMonthly = buildMonthlyPoints(histPolicyJson, 'V39079');
+    const bondMonthly = buildMonthlyPoints(histBondJson, 'BD.CDN.5YR.DQ.YLD');
+    const lastUpdated = [policy.date, prime.date, bond5Yr.date, posted.date, fixed.date].sort().at(-1);
 
     const payload = {
-      source: 'Bank of Canada (Valet API — Live)',
+      sourceName: 'Bank of Canada Valet API',
       sourceUrl: 'https://www.bankofcanada.ca/valet/docs',
       lastUpdated,
       rates: {
-        policyRate: { series: 'V39079', label: 'Bank of Canada Policy Rate', value: policy.value, previousValue: policy.previousValue, date: policy.date },
-        primeRate: { series: 'V80691311', label: 'Bank Prime Rate', value: prime.value, previousValue: prime.previousValue, date: prime.date },
-        postedFiveYear: { series: 'V80691335', label: '5-Year Posted Mortgage Rate', value: posted.value, previousValue: posted.previousValue, date: posted.date },
-        fixedFiveYear: { series: 'V122667786', label: 'Typical 5-Year Fixed Mortgage', value: fixed.value, previousValue: fixed.previousValue, date: fixed.date },
-        variableFiveYear: { series: 'V122667782', label: 'Typical 5-Year Variable Mortgage', value: variable.value, previousValue: variable.previousValue, date: variable.date },
+        policyRate: toVerifiedRateMetric('boc-policy-rate', 'V39079', 'Bank of Canada Policy Interest Rate', policy),
+        primeRate: toVerifiedRateMetric('boc-prime-rate', 'V80691311', 'Chartered Bank Prime Business Rate', prime),
+        gocFiveYearBondYield: toVerifiedRateMetric(
+          'boc-goc-5yr-bond-yield',
+          'BD.CDN.5YR.DQ.YLD',
+          'Government of Canada 5-Year Benchmark Bond Yield',
+          bond5Yr
+        ),
+        postedFiveYear: toVerifiedRateMetric('boc-5yr-posted-mortgage', 'V80691335', 'Conventional 5-Year Posted Mortgage Rate', posted),
+        fixedFiveYear: toVerifiedRateMetric('boc-5yr-uninsured-fixed', 'V122667786', '5-Year Uninsured Fixed Mortgage Rate (New Funds)', fixed),
+        variableFiveYear: toVerifiedRateMetric('boc-5yr-uninsured-variable', 'V122667782', '5-Year Uninsured Variable Mortgage Rate (New Funds)', variable),
+      },
+      history: {
+        policyRateMonthly: {
+          id: 'boc-policy-rate-5yr-monthly',
+          label: 'Bank of Canada Policy Interest Rate (5-Year Monthly History)',
+          unit: 'percent',
+          geography: 'Canada',
+          asOfDate: policyMonthly[policyMonthly.length - 1]?.date || policy.date,
+          sourceName: 'Bank of Canada Valet API',
+          sourceUrl: `${VALET_BASE}/V39079/json`,
+          seriesCodeOrTable: 'V39079',
+          retrievalMethod: 'live_api',
+          points: policyMonthly,
+        },
+        gocFiveYearBondMonthly: {
+          id: 'boc-goc-5yr-bond-5yr-monthly',
+          label: 'GoC 5-Year Benchmark Bond Yield (5-Year Monthly History)',
+          unit: 'percent',
+          geography: 'Canada',
+          asOfDate: bondMonthly[bondMonthly.length - 1]?.date || bond5Yr.date,
+          sourceName: 'Bank of Canada Valet API',
+          sourceUrl: `${VALET_BASE}/BD.CDN.5YR.DQ.YLD/json`,
+          seriesCodeOrTable: 'BD.CDN.5YR.DQ.YLD',
+          retrievalMethod: 'live_api',
+          points: bondMonthly,
+        },
       },
     };
 

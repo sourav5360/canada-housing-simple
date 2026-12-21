@@ -1,0 +1,95 @@
+{
+  "reportTitle": "CREA National Residential Statistics — November 2026 (Released Dec 15, 2026)",
+  "asOfDate": "2026-11",
+  "releaseDate": "2026-12-15",
+  "nextOfficialReleaseDate": "2027-01-19",
+  "sourceName": "CREA National Statistics",
+  "sourceUrl": "https://creastats.crea.ca/en-CA/",
+  "retrievalMethod": "verified_manual_import",
+  "metrics": {
+    "nationalAveragePrice": {
+      "id": "crea-canada-avg-price",
+      "label": "Canada Actual National Average Home Price (NSA)",
+      "value": 662124,
+      "unit": "CAD",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "National Residential Statistics (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "nationalAveragePriceYoY": {
+      "id": "crea-canada-avg-price-yoy",
+      "label": "Canada National Average Price YoY Change",
+      "value": -2.8,
+      "unit": "percent",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "National Residential Statistics (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "nationalHpiMoM": {
+      "id": "crea-canada-hpi-mom",
+      "label": "National Composite MLS® HPI Month-over-Month Change",
+      "value": -0.5,
+      "unit": "percent",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "MLS® Home Price Index (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "nationalHpiYoY": {
+      "id": "crea-canada-hpi-yoy",
+      "label": "National Composite MLS® HPI Year-over-Year Change",
+      "value": -2.9,
+      "unit": "percent",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "MLS® Home Price Index (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "nationalSnlr": {
+      "id": "crea-canada-snlr",
+      "label": "Canada Sales-to-New-Listings Ratio",
+      "value": 47.1,
+      "unit": "percent",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "National Residential Statistics (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "nationalMonthsOfInventory": {
+      "id": "crea-canada-moi",
+      "label": "Canada Months of Inventory",
+      "value": 5.3,
+      "unit": "months",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "National Residential Statistics (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "nationalActiveListings": {
+      "id": "crea-canada-active-listings",
+      "label": "Canada MLS® Active Listings (approx.)",
+      "value": 180000,
+      "unit": "count",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CREA National Statistics",
+      "sourceUrl": "https://creastats.crea.ca/en-CA/",
+      "seriesCodeOrTable": "National Residential Statistics (Dec 15, 2026 Release)",
+      "retrievalMethod": "verified_manual_import"
+    }
+  }
+}

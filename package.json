@@ -6,7 +6,8 @@
   "description": "Canada Real Estate Explained Simply — Live Bank of Canada interest rates & plain-English housing market tracker.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "validate-data": "node scripts/validate-verified-data.mjs",
+    "build": "node scripts/validate-verified-data.mjs && vite build",
     "preview": "vite preview",
     "update-rates": "node scripts/update-rates.mjs"
   },

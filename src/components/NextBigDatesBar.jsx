@@ -1,52 +1,27 @@
-import { CalendarDays, Landmark, FileBarChart2, Building2 } from 'lucide-react';
+import { CalendarDays, Landmark, FileBarChart2, ExternalLink } from 'lucide-react';
 import { getNextUpcomingDate } from '../utils/mortgage';
-import { t } from '../utils/i18n';
+import { DATA_UNAVAILABLE_TEXT, VERIFIED_UPCOMING_DATES } from '../data/verifiedCatalog';
 
-function CountdownBadge({ daysAway, lang }) {
-  if (daysAway === 0) {
-    return (
-      <span className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">
-        {t(lang, 'today')}
-      </span>
-    );
-  }
-  if (daysAway === 1) {
-    return (
-      <span className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-zinc-950">
-        {t(lang, 'tomorrow')}
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-zinc-900 px-3 py-1 text-xs font-bold text-white tabular-nums dark:bg-zinc-100 dark:text-zinc-950">
-      {t(lang, 'inDays', daysAway)}
-    </span>
-  );
-}
-
-export default function NextBigDatesBar({ upcomingDates, lang = 'en' }) {
-  const nextBoc = getNextUpcomingDate(upcomingDates?.bocRateDecisions);
-  const nextTrreb = getNextUpcomingDate(upcomingDates?.trrebReports);
-  const nextCrea = getNextUpcomingDate(upcomingDates?.creaReports);
+export default function NextBigDatesBar() {
+  const nextBoc = getNextUpcomingDate(VERIFIED_UPCOMING_DATES.bocRateDecisions);
+  const nextCrea = getNextUpcomingDate([VERIFIED_UPCOMING_DATES.creaNextRelease]);
 
   const cards = [
     {
-      title: t(lang, 'bocDecisionTitle'),
+      title: 'Next Bank of Canada Policy Rate Decision',
       date: nextBoc,
       icon: Landmark,
-      note: t(lang, 'bocDecisionNote'),
+      sourceUrl: VERIFIED_UPCOMING_DATES.bocSourceUrl,
+      sourceLabel: 'Official Bank of Canada 2027 Schedule',
+      note: 'Official announcement date when the Bank of Canada decides whether to raise, hold, or cut its policy interest rate (V39079).',
     },
     {
-      title: t(lang, 'trrebReportTitle'),
-      date: nextTrreb,
-      icon: Building2,
-      note: t(lang, 'trrebReportNote'),
-    },
-    {
-      title: t(lang, 'creaReportTitle'),
+      title: 'Next CREA National Housing Statistics Release',
       date: nextCrea,
       icon: FileBarChart2,
-      note: t(lang, 'creaReportNote'),
+      sourceUrl: VERIFIED_UPCOMING_DATES.creaSourceUrl,
+      sourceLabel: 'Official CREA Dec 15, 2026 News Release',
+      note: 'Exact next official national MLS® statistics release date published directly in CREA’s latest news release.',
     },
   ];
 
@@ -57,19 +32,16 @@ export default function NextBigDatesBar({ upcomingDates, lang = 'en' }) {
     >
       <div className="flex items-center gap-2">
         <CalendarDays className="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400" />
-        <h2
-          id="next-big-dates-heading"
-          className="font-display text-base font-bold text-zinc-900 dark:text-zinc-50 sm:text-lg"
-        >
-          {t(lang, 'nextDatesTitle')}
+        <h2 id="next-big-dates-heading" className="font-display text-base font-bold text-zinc-900 dark:text-zinc-50 sm:text-lg">
+          Next Official Release Dates
         </h2>
       </div>
       <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-        {t(lang, 'nextDatesSub')} Bank of Canada 2027 dates and the Jan 19, 2027 CREA release come from official published schedules; later monthly TRREB/CREA dates are typical release windows.
+        Only official published dates are shown — unannounced future monthly release dates are never guessed.
       </p>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {cards.map(({ title, date, icon: Icon, note }) => (
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {cards.map(({ title, date, icon: Icon, sourceUrl, sourceLabel, note }) => (
           <div
             key={title}
             className="flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/60"
@@ -84,15 +56,26 @@ export default function NextBigDatesBar({ upcomingDates, lang = 'en' }) {
                     {title}
                   </p>
                   <p className="font-display mt-0.5 text-base font-bold text-zinc-950 sm:text-lg dark:text-white">
-                    {date.formatted}
+                    {date ? date.formatted : DATA_UNAVAILABLE_TEXT}
                   </p>
                 </div>
               </div>
-              <CountdownBadge daysAway={date.daysAway} lang={lang} />
+              {date ? (
+                <span className="inline-flex shrink-0 items-center rounded-full bg-zinc-900 px-3 py-1 text-xs font-bold text-white tabular-nums dark:bg-zinc-100 dark:text-zinc-950">
+                  {date.daysAway === 0 ? 'Today' : date.daysAway === 1 ? 'Tomorrow' : `In ${date.daysAway} days`}
+                </span>
+              ) : null}
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {note}
-            </p>
+            <p className="mt-3 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">{note}</p>
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+            >
+              <span>{sourceLabel}</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
           </div>
         ))}
       </div>

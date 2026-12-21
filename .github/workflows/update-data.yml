@@ -1,9 +1,9 @@
-name: Daily Rates & Angry Mortgage Feed Update
+name: Weekday Bank of Canada Valet API Rate Update
 
 on:
   schedule:
-    # Runs daily at 18:00 UTC to refresh BoC rates and Ron Butler's latest YouTube episodes
-    - cron: '0 18 * * *'
+    # Runs every weekday at 18:00 UTC to refresh live Bank of Canada Valet API rates & 5-yr history
+    - cron: '0 18 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -21,22 +21,20 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Fetch and validate live Bank of Canada rates
+      - name: Fetch live Bank of Canada rates (Valet API)
         run: node scripts/update-rates.mjs
 
-      - name: Fetch latest Canadian real estate commentators YouTube feeds & optional top comments
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: node scripts/update-commentators.mjs
+      - name: Validate mandatory VerifiedMetric provenance schema
+        run: node scripts/validate-verified-data.mjs
 
-      - name: Commit and push only if data files changed
+      - name: Commit and push only if rates.json changed
         run: |
-          if git diff --quiet public/data/rates.json public/data/commentators-feed.json; then
-            echo "No changes to data files — skipping commit."
+          if git diff --quiet public/data/rates.json; then
+            echo "No changes to rates.json — skipping commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/data/rates.json public/data/commentators-feed.json
-            git commit -m "chore(data): daily update of BoC rates & Canadian commentators feed"
+            git add public/data/rates.json
+            git commit -m "chore(data): update verified Bank of Canada Valet API rates"
             git push
           fi

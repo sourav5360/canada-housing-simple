@@ -1,38 +1,39 @@
+import { Gauge } from 'lucide-react';
 import { getMarketStatus } from '../utils/mortgage';
-import { t } from '../utils/i18n';
+import { DATA_UNAVAILABLE_TEXT } from '../data/verifiedCatalog';
+import ProvenanceBadge from './ProvenanceBadge';
 
-/**
- * Converts a 0–100 percentage into an SVG point on a semi-circle centered at (cx, cy).
- * 0%   => 180 deg (left)
- * 50%  => 90 deg (top)
- * 100% => 0 deg (right)
- */
-function polarToCartesian(cx, cy, radius, pct) {
-  const angleRad = Math.PI * (1 - pct / 100);
-  return {
-    x: cx + radius * Math.cos(angleRad),
-    y: cy - radius * Math.sin(angleRad),
-  };
-}
+export default function CompetitionMeter({ locationName, snlrMetric }) {
+  if (!snlrMetric) {
+    return (
+      <section
+        aria-labelledby="competition-meter-heading"
+        className="flex h-full flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        <div>
+          <div className="flex items-center gap-2">
+            <Gauge className="h-5 w-5 text-zinc-400" />
+            <h2 id="competition-meter-heading" className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-50">
+              Competition Meter — {locationName}
+            </h2>
+          </div>
+          <p className="mt-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+            {DATA_UNAVAILABLE_TEXT}
+          </p>
+          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+            Sales-to-New-Listings Ratio is shown only when published directly by an approved primary board (TRREB Market Watch or CREA National Statistics).
+          </p>
+        </div>
+      </section>
+    );
+  }
 
-function describeArc(cx, cy, radius, startPct, endPct) {
-  const start = polarToCartesian(cx, cy, radius, startPct);
-  const end = polarToCartesian(cx, cy, radius, endPct);
-  const largeArcFlag = endPct - startPct > 50 ? 1 : 0;
-  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-}
+  const snlr = snlrMetric.value;
+  const clamped = Math.max(0, Math.min(100, snlr));
+  const status = getMarketStatus(clamped);
+  const angleDeg = -90 + (clamped / 100) * 180;
 
-export default function CompetitionMeter({ locationName, snlr, isTypeBreakdown = false, isNeighbourhoodTypeEstimate = false, lang = 'en' }) {
-  const clamped = Math.max(5, Math.min(95, snlr));
-  const status = getMarketStatus(snlr);
-  const cx = 160;
-  const cy = 152;
-  const radius = 114;
-
-  // Needle tip & base
-  const needleTip = polarToCartesian(cx, cy, radius - 16, clamped);
-
-  const badgeColors = {
+  const toneBadge = {
     emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
     amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
     rose: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300',
@@ -44,137 +45,56 @@ export default function CompetitionMeter({ locationName, snlr, isTypeBreakdown =
       className="flex h-full flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
     >
       <div>
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2">
           <div>
             <h2
               id="competition-meter-heading"
               className="font-display text-lg font-bold text-zinc-900 dark:text-zinc-50"
             >
-              {t(lang, 'competitionTitle')}
+              Competition Meter
             </h2>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              {t(lang, 'competitionSub', locationName)}
+              Sales-to-New-Listings Ratio in {locationName} — no math required.
             </p>
           </div>
-          <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${badgeColors[status.tone]}`}>
+          <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${toneBadge[status.tone]}`}>
             {status.shortWinner}
           </span>
         </div>
 
-        {/* Semi-circular speedometer gauge */}
-        <div className="mt-4 flex flex-col items-center">
-          <svg
-            viewBox="0 0 320 185"
-            className="w-full max-w-[320px] overflow-visible"
-            role="img"
-            aria-label={`Competition Meter at ${snlr} percent: ${status.needleSummary}`}
-          >
-            {/* Track background */}
-            <path
-              d={describeArc(cx, cy, radius, 0, 100)}
-              fill="none"
-              stroke="currentColor"
-              className="text-zinc-100 dark:text-zinc-800"
-              strokeWidth="22"
-              strokeLinecap="butt"
-            />
+        {/* Visual Semi-Circular Speedometer Gauge */}
+        <div className="mx-auto mt-5 max-w-[310px]">
+          <svg viewBox="0 0 260 155" className="w-full overflow-visible" role="img" aria-label={`Competition gauge at ${clamped}%`}>
+            <path d="M 30 135 A 100 100 0 0 1 114.36 36.23" fill="none" stroke="#10b981" strokeWidth="18" strokeLinecap="butt" />
+            <path d="M 114.36 36.23 A 100 100 0 0 1 175.40 45.90" fill="none" stroke="#f59e0b" strokeWidth="18" strokeLinecap="butt" />
+            <path d="M 175.40 45.90 A 100 100 0 0 1 230 135" fill="none" stroke="#f43f5e" strokeWidth="18" strokeLinecap="butt" />
 
-            {/* Green Zone: 0% to 45% (Buyers win) */}
-            <path
-              d={describeArc(cx, cy, radius, 0, 44.5)}
-              fill="none"
-              stroke="#10b981"
-              strokeWidth="22"
-              strokeLinecap="butt"
-            />
+            <text x="16" y="150" fontSize="10" className="fill-zinc-400 font-medium">0%</text>
+            <text x="100" y="22" fontSize="10" className="fill-zinc-400 font-medium">45%</text>
+            <text x="174" y="34" fontSize="10" className="fill-zinc-400 font-medium">65%</text>
+            <text x="220" y="150" fontSize="10" className="fill-zinc-400 font-medium">100%</text>
 
-            {/* Amber Zone: 45% to 65% (Balanced) */}
-            <path
-              d={describeArc(cx, cy, radius, 45.5, 64.5)}
-              fill="none"
-              stroke="#f59e0b"
-              strokeWidth="22"
-              strokeLinecap="butt"
-            />
-
-            {/* Red Zone: 65% to 100% (Sellers win) */}
-            <path
-              d={describeArc(cx, cy, radius, 65.5, 100)}
-              fill="none"
-              stroke="#f43f5e"
-              strokeWidth="22"
-              strokeLinecap="butt"
-            />
-
-            {/* Threshold tick labels */}
-            <text
-              x="24"
-              y="174"
-              className="fill-emerald-700 text-[11px] font-semibold dark:fill-emerald-400"
-            >
-              {t(lang, 'buyersWin')}
-            </text>
-            <text
-              x="160"
-              y="22"
-              textAnchor="middle"
-              className="fill-amber-700 text-[11px] font-semibold dark:fill-amber-400"
-            >
-              {t(lang, 'balancedRange')}
-            </text>
-            <text
-              x="296"
-              y="174"
-              textAnchor="end"
-              className="fill-rose-700 text-[11px] font-semibold dark:fill-rose-400"
-            >
-              {t(lang, 'sellersWin')}
-            </text>
-
-            {/* Animated Needle */}
-            <line
-              x1={cx}
-              y1={cy}
-              x2={needleTip.x}
-              y2={needleTip.y}
-              stroke="currentColor"
-              className="text-zinc-900 transition-all duration-500 ease-out dark:text-white"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-            <circle
-              cx={cx}
-              cy={cy}
-              r="8"
-              className="fill-zinc-900 dark:fill-white"
-            />
-            <circle
-              cx={cx}
-              cy={cy}
-              r="3.5"
-              className="fill-white dark:fill-zinc-900"
-            />
+            <g transform={`rotate(${angleDeg} 130 135)`}>
+              <line x1="130" y1="135" x2="130" y2="54" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" className="text-zinc-900 dark:text-zinc-100" />
+              <circle cx="130" cy="135" r="7" fill="currentColor" className="text-zinc-900 dark:text-zinc-100" />
+              <circle cx="130" cy="135" r="3" fill="#ffffff" className="dark:fill-zinc-900" />
+            </g>
           </svg>
 
-          <div className="-mt-1 text-center">
+          <div className="-mt-2 text-center">
             <p className="font-display text-3xl font-bold text-zinc-950 tabular-nums dark:text-white">
-              {snlr}%
+              {clamped.toFixed(1)}%
             </p>
-            <p className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">
-              {status.needleSummary}
-            </p>
+            <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-300">{status.needleSummary}</p>
           </div>
         </div>
       </div>
 
-      {/* Plain-English ELI5 explanation right below gauge */}
-      <div className="mt-5 rounded-xl bg-zinc-50 p-3.5 text-xs leading-relaxed text-zinc-600 dark:bg-zinc-950/70 dark:text-zinc-300">
-        {t(lang, 'competitionNote', snlr)}{' '}
-        {isNeighbourhoodTypeEstimate
-          ? t(lang, 'modelledNeighbourhoodTypeNote')
-          : isTypeBreakdown
-          ? t(lang, 'modelledTypeNote')
-          : ''}
+      <div className="mt-5 space-y-2 border-t border-zinc-100 pt-3.5 dark:border-zinc-800">
+        <ProvenanceBadge metric={snlrMetric} />
+        <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+          Out of every 100 new homes put up for sale, about <strong>{Math.round(clamped)}</strong> are selling. Under 45% = buyers win; 45%–65% = balanced; over 65% = sellers win.
+        </p>
       </div>
     </section>
   );

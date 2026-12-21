@@ -19,12 +19,13 @@ export default function MortgagePayoffAccelerator({
   lang = 'en',
 }) {
   const [acceleratedBiWeekly, setAcceleratedBiWeekly] = useState(true);
-  const [extraMonthly, setExtraMonthly] = useState(250);
-  const [annualLumpSum, setAnnualLumpSum] = useState(2500);
+  const [extraMonthly, setExtraMonthly] = useState(0);
+  const [annualLumpSum, setAnnualLumpSum] = useState(0);
   const [amortizationYears, setAmortizationYears] = useState(25);
+  const basePrice = resolved.primaryPriceMetric?.value ?? 500000;
 
   const sim = calculatePayoffAcceleration({
-    homePrice: resolved.averagePrice,
+    homePrice: basePrice,
     downPaymentPercent: 20,
     annualRatePercent: rates.fixedFiveYear.value,
     amortizationYears,

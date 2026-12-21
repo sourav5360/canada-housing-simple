@@ -1,0 +1,6253 @@
+{
+  "sources": {
+    "nhpi": {
+      "name": "Statistics Canada — New Housing Price Index (Table 18-10-0205-01)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "asOfDate": "2026-10"
+    },
+    "cmhcRents": {
+      "name": "CMHC Rental Market Survey via Statistics Canada (Table 34-10-0133-01)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "asOfDate": "2026-01"
+    },
+    "cmhcHousingStarts": {
+      "name": "CMHC Housing Starts SAAR via Statistics Canada (Table 34-10-0158-01)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "asOfDate": "2026-11"
+    }
+  },
+  "nhpiLatest": {
+    "canada": {
+      "id": "statcan-nhpi-canada",
+      "label": "New Housing Price Index — Canada (Dec 2016 = 100)",
+      "value": 119.9,
+      "unit": "index",
+      "geography": "Canada",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955442)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "st-johns": {
+      "id": "statcan-nhpi-st-johns",
+      "label": "New Housing Price Index — St. John's, Newfoundland and Labrador (Dec 2016 = 100)",
+      "value": 108.2,
+      "unit": "index",
+      "geography": "St. John's, Newfoundland and Labrador",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955451)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "charlottetown": {
+      "id": "statcan-nhpi-charlottetown",
+      "label": "New Housing Price Index — Charlottetown, Prince Edward Island (Dec 2016 = 100)",
+      "value": 123.7,
+      "unit": "index",
+      "geography": "Charlottetown, Prince Edward Island",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955457)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "halifax": {
+      "id": "statcan-nhpi-halifax",
+      "label": "New Housing Price Index — Halifax, Nova Scotia (Dec 2016 = 100)",
+      "value": 127.5,
+      "unit": "index",
+      "geography": "Halifax, Nova Scotia",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955463)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "quebec-city": {
+      "id": "statcan-nhpi-quebec-city",
+      "label": "New Housing Price Index — Québec, Quebec (Dec 2016 = 100)",
+      "value": 144.2,
+      "unit": "index",
+      "geography": "Québec, Quebec",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955475)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "montreal": {
+      "id": "statcan-nhpi-montreal",
+      "label": "New Housing Price Index — Montréal, Quebec (Dec 2016 = 100)",
+      "value": 159.5,
+      "unit": "index",
+      "geography": "Montréal, Quebec",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955484)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "ottawa": {
+      "id": "statcan-nhpi-ottawa",
+      "label": "New Housing Price Index — Ottawa-Gatineau, Ontario part, Ontario/Quebec (Dec 2016 = 100)",
+      "value": 161.9,
+      "unit": "index",
+      "geography": "Ottawa-Gatineau, Ontario part, Ontario/Quebec",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955493)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "oshawa": {
+      "id": "statcan-nhpi-oshawa",
+      "label": "New Housing Price Index — Oshawa, Ontario (Dec 2016 = 100)",
+      "value": 113.7,
+      "unit": "index",
+      "geography": "Oshawa, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955496)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "toronto": {
+      "id": "statcan-nhpi-toronto",
+      "label": "New Housing Price Index — Toronto, Ontario (Dec 2016 = 100)",
+      "value": 104.7,
+      "unit": "index",
+      "geography": "Toronto, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955499)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "hamilton": {
+      "id": "statcan-nhpi-hamilton",
+      "label": "New Housing Price Index — Hamilton, Ontario (Dec 2016 = 100)",
+      "value": 106.1,
+      "unit": "index",
+      "geography": "Hamilton, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955502)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "st-catharines-niagara": {
+      "id": "statcan-nhpi-st-catharines-niagara",
+      "label": "New Housing Price Index — St. Catharines-Niagara, Ontario (Dec 2016 = 100)",
+      "value": 120.7,
+      "unit": "index",
+      "geography": "St. Catharines-Niagara, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955505)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "kitchener-waterloo": {
+      "id": "statcan-nhpi-kitchener-waterloo",
+      "label": "New Housing Price Index — Kitchener-Cambridge-Waterloo, Ontario (Dec 2016 = 100)",
+      "value": 150.2,
+      "unit": "index",
+      "geography": "Kitchener-Cambridge-Waterloo, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955508)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "guelph": {
+      "id": "statcan-nhpi-guelph",
+      "label": "New Housing Price Index — Guelph, Ontario (Dec 2016 = 100)",
+      "value": 118.1,
+      "unit": "index",
+      "geography": "Guelph, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955511)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "london": {
+      "id": "statcan-nhpi-london",
+      "label": "New Housing Price Index — London, Ontario (Dec 2016 = 100)",
+      "value": 136.3,
+      "unit": "index",
+      "geography": "London, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955514)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "windsor": {
+      "id": "statcan-nhpi-windsor",
+      "label": "New Housing Price Index — Windsor, Ontario (Dec 2016 = 100)",
+      "value": 144.2,
+      "unit": "index",
+      "geography": "Windsor, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955517)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "winnipeg": {
+      "id": "statcan-nhpi-winnipeg",
+      "label": "New Housing Price Index — Winnipeg, Manitoba (Dec 2016 = 100)",
+      "value": 148.9,
+      "unit": "index",
+      "geography": "Winnipeg, Manitoba",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955529)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "regina": {
+      "id": "statcan-nhpi-regina",
+      "label": "New Housing Price Index — Regina, Saskatchewan (Dec 2016 = 100)",
+      "value": 107.2,
+      "unit": "index",
+      "geography": "Regina, Saskatchewan",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955535)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "saskatoon": {
+      "id": "statcan-nhpi-saskatoon",
+      "label": "New Housing Price Index — Saskatoon, Saskatchewan (Dec 2016 = 100)",
+      "value": 112.9,
+      "unit": "index",
+      "geography": "Saskatoon, Saskatchewan",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955538)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "calgary": {
+      "id": "statcan-nhpi-calgary",
+      "label": "New Housing Price Index — Calgary, Alberta (Dec 2016 = 100)",
+      "value": 129.4,
+      "unit": "index",
+      "geography": "Calgary, Alberta",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955544)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "edmonton": {
+      "id": "statcan-nhpi-edmonton",
+      "label": "New Housing Price Index — Edmonton, Alberta (Dec 2016 = 100)",
+      "value": 105,
+      "unit": "index",
+      "geography": "Edmonton, Alberta",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955547)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "vancouver": {
+      "id": "statcan-nhpi-vancouver",
+      "label": "New Housing Price Index — Vancouver, British Columbia (Dec 2016 = 100)",
+      "value": 122.8,
+      "unit": "index",
+      "geography": "Vancouver, British Columbia",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955556)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "victoria": {
+      "id": "statcan-nhpi-victoria",
+      "label": "New Housing Price Index — Victoria, British Columbia (Dec 2016 = 100)",
+      "value": 118.6,
+      "unit": "index",
+      "geography": "Victoria, British Columbia",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955559)",
+      "retrievalMethod": "verified_manual_import"
+    }
+  },
+  "nhpiHistory": {
+    "canada": {
+      "id": "statcan-nhpi-5yr-canada",
+      "label": "5-Year New Housing Price Index — Canada (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Canada",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955442)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 120.5
+        },
+        {
+          "date": "2021-12",
+          "value": 120.8
+        },
+        {
+          "date": "2022-01",
+          "value": 121.9
+        },
+        {
+          "date": "2022-02",
+          "value": 123.2
+        },
+        {
+          "date": "2022-03",
+          "value": 124.7
+        },
+        {
+          "date": "2022-04",
+          "value": 125.1
+        },
+        {
+          "date": "2022-05",
+          "value": 125.7
+        },
+        {
+          "date": "2022-06",
+          "value": 125.9
+        },
+        {
+          "date": "2022-07",
+          "value": 126
+        },
+        {
+          "date": "2022-08",
+          "value": 126.1
+        },
+        {
+          "date": "2022-09",
+          "value": 126
+        },
+        {
+          "date": "2022-10",
+          "value": 125.7
+        },
+        {
+          "date": "2022-11",
+          "value": 125.5
+        },
+        {
+          "date": "2022-12",
+          "value": 125.5
+        },
+        {
+          "date": "2023-01",
+          "value": 125.2
+        },
+        {
+          "date": "2023-02",
+          "value": 124.9
+        },
+        {
+          "date": "2023-03",
+          "value": 124.9
+        },
+        {
+          "date": "2023-04",
+          "value": 124.8
+        },
+        {
+          "date": "2023-05",
+          "value": 124.9
+        },
+        {
+          "date": "2023-06",
+          "value": 125
+        },
+        {
+          "date": "2023-07",
+          "value": 124.9
+        },
+        {
+          "date": "2023-08",
+          "value": 125
+        },
+        {
+          "date": "2023-09",
+          "value": 124.7
+        },
+        {
+          "date": "2023-10",
+          "value": 124.7
+        },
+        {
+          "date": "2023-11",
+          "value": 124.4
+        },
+        {
+          "date": "2023-12",
+          "value": 124.4
+        },
+        {
+          "date": "2024-01",
+          "value": 124.3
+        },
+        {
+          "date": "2024-02",
+          "value": 124.4
+        },
+        {
+          "date": "2024-03",
+          "value": 124.4
+        },
+        {
+          "date": "2024-04",
+          "value": 124.7
+        },
+        {
+          "date": "2024-05",
+          "value": 124.9
+        },
+        {
+          "date": "2024-06",
+          "value": 124.7
+        },
+        {
+          "date": "2024-07",
+          "value": 125
+        },
+        {
+          "date": "2024-08",
+          "value": 125
+        },
+        {
+          "date": "2024-09",
+          "value": 125
+        },
+        {
+          "date": "2024-10",
+          "value": 124.5
+        },
+        {
+          "date": "2024-11",
+          "value": 124.6
+        },
+        {
+          "date": "2024-12",
+          "value": 124.5
+        },
+        {
+          "date": "2025-01",
+          "value": 124.4
+        },
+        {
+          "date": "2025-02",
+          "value": 124.5
+        },
+        {
+          "date": "2025-03",
+          "value": 124.5
+        },
+        {
+          "date": "2025-04",
+          "value": 124
+        },
+        {
+          "date": "2025-05",
+          "value": 123.7
+        },
+        {
+          "date": "2025-06",
+          "value": 123.4
+        },
+        {
+          "date": "2025-07",
+          "value": 123.3
+        },
+        {
+          "date": "2025-08",
+          "value": 122.9
+        },
+        {
+          "date": "2025-09",
+          "value": 122.7
+        },
+        {
+          "date": "2025-10",
+          "value": 122.2
+        },
+        {
+          "date": "2025-11",
+          "value": 122.2
+        },
+        {
+          "date": "2025-12",
+          "value": 122
+        },
+        {
+          "date": "2026-01",
+          "value": 121.5
+        },
+        {
+          "date": "2026-02",
+          "value": 121.9
+        },
+        {
+          "date": "2026-03",
+          "value": 121.6
+        },
+        {
+          "date": "2026-04",
+          "value": 121.1
+        },
+        {
+          "date": "2026-05",
+          "value": 120.7
+        },
+        {
+          "date": "2026-06",
+          "value": 120.6
+        },
+        {
+          "date": "2026-07",
+          "value": 120.5
+        },
+        {
+          "date": "2026-08",
+          "value": 120.4
+        },
+        {
+          "date": "2026-09",
+          "value": 120.2
+        },
+        {
+          "date": "2026-10",
+          "value": 119.9
+        }
+      ]
+    },
+    "st-johns": {
+      "id": "statcan-nhpi-5yr-st-johns",
+      "label": "5-Year New Housing Price Index — St. John's, Newfoundland and Labrador (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "St. John's, Newfoundland and Labrador",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955451)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 103.5
+        },
+        {
+          "date": "2021-12",
+          "value": 103.5
+        },
+        {
+          "date": "2022-01",
+          "value": 104.7
+        },
+        {
+          "date": "2022-02",
+          "value": 104.7
+        },
+        {
+          "date": "2022-03",
+          "value": 104.7
+        },
+        {
+          "date": "2022-04",
+          "value": 104.7
+        },
+        {
+          "date": "2022-05",
+          "value": 104.7
+        },
+        {
+          "date": "2022-06",
+          "value": 105.2
+        },
+        {
+          "date": "2022-07",
+          "value": 105.2
+        },
+        {
+          "date": "2022-08",
+          "value": 105.2
+        },
+        {
+          "date": "2022-09",
+          "value": 105.6
+        },
+        {
+          "date": "2022-10",
+          "value": 105.6
+        },
+        {
+          "date": "2022-11",
+          "value": 105.6
+        },
+        {
+          "date": "2022-12",
+          "value": 105.6
+        },
+        {
+          "date": "2023-01",
+          "value": 106.2
+        },
+        {
+          "date": "2023-02",
+          "value": 106.2
+        },
+        {
+          "date": "2023-03",
+          "value": 106.2
+        },
+        {
+          "date": "2023-04",
+          "value": 105.8
+        },
+        {
+          "date": "2023-05",
+          "value": 105.8
+        },
+        {
+          "date": "2023-06",
+          "value": 105.8
+        },
+        {
+          "date": "2023-07",
+          "value": 106.9
+        },
+        {
+          "date": "2023-08",
+          "value": 106.9
+        },
+        {
+          "date": "2023-09",
+          "value": 106.9
+        },
+        {
+          "date": "2023-10",
+          "value": 106.9
+        },
+        {
+          "date": "2023-11",
+          "value": 105.8
+        },
+        {
+          "date": "2023-12",
+          "value": 105.8
+        },
+        {
+          "date": "2024-01",
+          "value": 105.8
+        },
+        {
+          "date": "2024-02",
+          "value": 105.8
+        },
+        {
+          "date": "2024-03",
+          "value": 105.7
+        },
+        {
+          "date": "2024-04",
+          "value": 105.7
+        },
+        {
+          "date": "2024-05",
+          "value": 106.1
+        },
+        {
+          "date": "2024-06",
+          "value": 107.1
+        },
+        {
+          "date": "2024-07",
+          "value": 107.1
+        },
+        {
+          "date": "2024-08",
+          "value": 107.1
+        },
+        {
+          "date": "2024-09",
+          "value": 107.1
+        },
+        {
+          "date": "2024-10",
+          "value": 107.1
+        },
+        {
+          "date": "2024-11",
+          "value": 107.1
+        },
+        {
+          "date": "2024-12",
+          "value": 107.1
+        },
+        {
+          "date": "2025-01",
+          "value": 107.1
+        },
+        {
+          "date": "2025-02",
+          "value": 109.1
+        },
+        {
+          "date": "2025-03",
+          "value": 109.1
+        },
+        {
+          "date": "2025-04",
+          "value": 109.8
+        },
+        {
+          "date": "2025-05",
+          "value": 109.8
+        },
+        {
+          "date": "2025-06",
+          "value": 109.8
+        },
+        {
+          "date": "2025-07",
+          "value": 109.8
+        },
+        {
+          "date": "2025-08",
+          "value": 109.8
+        },
+        {
+          "date": "2025-09",
+          "value": 109.8
+        },
+        {
+          "date": "2025-10",
+          "value": 109.8
+        },
+        {
+          "date": "2025-11",
+          "value": 109.8
+        },
+        {
+          "date": "2025-12",
+          "value": 109.8
+        },
+        {
+          "date": "2026-01",
+          "value": 109.8
+        },
+        {
+          "date": "2026-02",
+          "value": 109.8
+        },
+        {
+          "date": "2026-03",
+          "value": 109.8
+        },
+        {
+          "date": "2026-04",
+          "value": 109.8
+        },
+        {
+          "date": "2026-05",
+          "value": 109.8
+        },
+        {
+          "date": "2026-06",
+          "value": 109.8
+        },
+        {
+          "date": "2026-07",
+          "value": 109.8
+        },
+        {
+          "date": "2026-08",
+          "value": 109.8
+        },
+        {
+          "date": "2026-09",
+          "value": 108.5
+        },
+        {
+          "date": "2026-10",
+          "value": 108.2
+        }
+      ]
+    },
+    "charlottetown": {
+      "id": "statcan-nhpi-5yr-charlottetown",
+      "label": "5-Year New Housing Price Index — Charlottetown, Prince Edward Island (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Charlottetown, Prince Edward Island",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955457)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 119.7
+        },
+        {
+          "date": "2021-12",
+          "value": 119.5
+        },
+        {
+          "date": "2022-01",
+          "value": 119.5
+        },
+        {
+          "date": "2022-02",
+          "value": 119.5
+        },
+        {
+          "date": "2022-03",
+          "value": 121.3
+        },
+        {
+          "date": "2022-04",
+          "value": 121.3
+        },
+        {
+          "date": "2022-05",
+          "value": 121.3
+        },
+        {
+          "date": "2022-06",
+          "value": 122.5
+        },
+        {
+          "date": "2022-07",
+          "value": 122.8
+        },
+        {
+          "date": "2022-08",
+          "value": 122.8
+        },
+        {
+          "date": "2022-09",
+          "value": 122.6
+        },
+        {
+          "date": "2022-10",
+          "value": 122.6
+        },
+        {
+          "date": "2022-11",
+          "value": 122.6
+        },
+        {
+          "date": "2022-12",
+          "value": 122.6
+        },
+        {
+          "date": "2023-01",
+          "value": 122.6
+        },
+        {
+          "date": "2023-02",
+          "value": 122.6
+        },
+        {
+          "date": "2023-03",
+          "value": 122.6
+        },
+        {
+          "date": "2023-04",
+          "value": 122.6
+        },
+        {
+          "date": "2023-05",
+          "value": 122.6
+        },
+        {
+          "date": "2023-06",
+          "value": 122.6
+        },
+        {
+          "date": "2023-07",
+          "value": 122.6
+        },
+        {
+          "date": "2023-08",
+          "value": 122.6
+        },
+        {
+          "date": "2023-09",
+          "value": 122.6
+        },
+        {
+          "date": "2023-10",
+          "value": 122.6
+        },
+        {
+          "date": "2023-11",
+          "value": 122.6
+        },
+        {
+          "date": "2023-12",
+          "value": 122.6
+        },
+        {
+          "date": "2024-01",
+          "value": 122.6
+        },
+        {
+          "date": "2024-02",
+          "value": 122.6
+        },
+        {
+          "date": "2024-03",
+          "value": 122.6
+        },
+        {
+          "date": "2024-04",
+          "value": 122.6
+        },
+        {
+          "date": "2024-05",
+          "value": 122.6
+        },
+        {
+          "date": "2024-06",
+          "value": 122.6
+        },
+        {
+          "date": "2024-07",
+          "value": 122.6
+        },
+        {
+          "date": "2024-08",
+          "value": 122.6
+        },
+        {
+          "date": "2024-09",
+          "value": 122.6
+        },
+        {
+          "date": "2024-10",
+          "value": 122.6
+        },
+        {
+          "date": "2024-11",
+          "value": 122.6
+        },
+        {
+          "date": "2024-12",
+          "value": 122.6
+        },
+        {
+          "date": "2025-01",
+          "value": 122.6
+        },
+        {
+          "date": "2025-02",
+          "value": 122.6
+        },
+        {
+          "date": "2025-03",
+          "value": 122
+        },
+        {
+          "date": "2025-04",
+          "value": 122
+        },
+        {
+          "date": "2025-05",
+          "value": 122
+        },
+        {
+          "date": "2025-06",
+          "value": 123.7
+        },
+        {
+          "date": "2025-07",
+          "value": 123.7
+        },
+        {
+          "date": "2025-08",
+          "value": 123.7
+        },
+        {
+          "date": "2025-09",
+          "value": 123.7
+        },
+        {
+          "date": "2025-10",
+          "value": 123.7
+        },
+        {
+          "date": "2025-11",
+          "value": 123.7
+        },
+        {
+          "date": "2025-12",
+          "value": 123.7
+        },
+        {
+          "date": "2026-01",
+          "value": 123.7
+        },
+        {
+          "date": "2026-02",
+          "value": 123.7
+        },
+        {
+          "date": "2026-03",
+          "value": 123.7
+        },
+        {
+          "date": "2026-04",
+          "value": 123.7
+        },
+        {
+          "date": "2026-05",
+          "value": 123.7
+        },
+        {
+          "date": "2026-06",
+          "value": 123.7
+        },
+        {
+          "date": "2026-07",
+          "value": 123.7
+        },
+        {
+          "date": "2026-08",
+          "value": 123.7
+        },
+        {
+          "date": "2026-09",
+          "value": 123.7
+        },
+        {
+          "date": "2026-10",
+          "value": 123.7
+        }
+      ]
+    },
+    "halifax": {
+      "id": "statcan-nhpi-5yr-halifax",
+      "label": "5-Year New Housing Price Index — Halifax, Nova Scotia (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Halifax, Nova Scotia",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955463)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 117.8
+        },
+        {
+          "date": "2021-12",
+          "value": 117.8
+        },
+        {
+          "date": "2022-01",
+          "value": 117.8
+        },
+        {
+          "date": "2022-02",
+          "value": 117.8
+        },
+        {
+          "date": "2022-03",
+          "value": 119.1
+        },
+        {
+          "date": "2022-04",
+          "value": 119.1
+        },
+        {
+          "date": "2022-05",
+          "value": 122
+        },
+        {
+          "date": "2022-06",
+          "value": 122
+        },
+        {
+          "date": "2022-07",
+          "value": 122
+        },
+        {
+          "date": "2022-08",
+          "value": 122
+        },
+        {
+          "date": "2022-09",
+          "value": 122
+        },
+        {
+          "date": "2022-10",
+          "value": 122
+        },
+        {
+          "date": "2022-11",
+          "value": 122
+        },
+        {
+          "date": "2022-12",
+          "value": 122
+        },
+        {
+          "date": "2023-01",
+          "value": 121.6
+        },
+        {
+          "date": "2023-02",
+          "value": 121.6
+        },
+        {
+          "date": "2023-03",
+          "value": 122
+        },
+        {
+          "date": "2023-04",
+          "value": 121.3
+        },
+        {
+          "date": "2023-05",
+          "value": 121.3
+        },
+        {
+          "date": "2023-06",
+          "value": 121.3
+        },
+        {
+          "date": "2023-07",
+          "value": 121.3
+        },
+        {
+          "date": "2023-08",
+          "value": 121.3
+        },
+        {
+          "date": "2023-09",
+          "value": 121.3
+        },
+        {
+          "date": "2023-10",
+          "value": 121.3
+        },
+        {
+          "date": "2023-11",
+          "value": 121.3
+        },
+        {
+          "date": "2023-12",
+          "value": 119.9
+        },
+        {
+          "date": "2024-01",
+          "value": 119.9
+        },
+        {
+          "date": "2024-02",
+          "value": 120.1
+        },
+        {
+          "date": "2024-03",
+          "value": 120.1
+        },
+        {
+          "date": "2024-04",
+          "value": 120.2
+        },
+        {
+          "date": "2024-05",
+          "value": 121.5
+        },
+        {
+          "date": "2024-06",
+          "value": 121.5
+        },
+        {
+          "date": "2024-07",
+          "value": 121.5
+        },
+        {
+          "date": "2024-08",
+          "value": 121.5
+        },
+        {
+          "date": "2024-09",
+          "value": 121.7
+        },
+        {
+          "date": "2024-10",
+          "value": 121.7
+        },
+        {
+          "date": "2024-11",
+          "value": 121.7
+        },
+        {
+          "date": "2024-12",
+          "value": 121.7
+        },
+        {
+          "date": "2025-01",
+          "value": 121.7
+        },
+        {
+          "date": "2025-02",
+          "value": 126.3
+        },
+        {
+          "date": "2025-03",
+          "value": 126.3
+        },
+        {
+          "date": "2025-04",
+          "value": 126.3
+        },
+        {
+          "date": "2025-05",
+          "value": 127.3
+        },
+        {
+          "date": "2025-06",
+          "value": 127.3
+        },
+        {
+          "date": "2025-07",
+          "value": 127.3
+        },
+        {
+          "date": "2025-08",
+          "value": 127.3
+        },
+        {
+          "date": "2025-09",
+          "value": 127.2
+        },
+        {
+          "date": "2025-10",
+          "value": 127.7
+        },
+        {
+          "date": "2025-11",
+          "value": 127.7
+        },
+        {
+          "date": "2025-12",
+          "value": 127.5
+        },
+        {
+          "date": "2026-01",
+          "value": 127.5
+        },
+        {
+          "date": "2026-02",
+          "value": 128.6
+        },
+        {
+          "date": "2026-03",
+          "value": 128.6
+        },
+        {
+          "date": "2026-04",
+          "value": 128.6
+        },
+        {
+          "date": "2026-05",
+          "value": 128.6
+        },
+        {
+          "date": "2026-06",
+          "value": 128.6
+        },
+        {
+          "date": "2026-07",
+          "value": 128.6
+        },
+        {
+          "date": "2026-08",
+          "value": 128.3
+        },
+        {
+          "date": "2026-09",
+          "value": 128
+        },
+        {
+          "date": "2026-10",
+          "value": 127.5
+        }
+      ]
+    },
+    "quebec-city": {
+      "id": "statcan-nhpi-5yr-quebec-city",
+      "label": "5-Year New Housing Price Index — Québec, Quebec (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Québec, Quebec",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955475)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 117.5
+        },
+        {
+          "date": "2021-12",
+          "value": 118.1
+        },
+        {
+          "date": "2022-01",
+          "value": 119.8
+        },
+        {
+          "date": "2022-02",
+          "value": 123.3
+        },
+        {
+          "date": "2022-03",
+          "value": 124
+        },
+        {
+          "date": "2022-04",
+          "value": 124
+        },
+        {
+          "date": "2022-05",
+          "value": 124.8
+        },
+        {
+          "date": "2022-06",
+          "value": 125.3
+        },
+        {
+          "date": "2022-07",
+          "value": 125.3
+        },
+        {
+          "date": "2022-08",
+          "value": 125.3
+        },
+        {
+          "date": "2022-09",
+          "value": 125.3
+        },
+        {
+          "date": "2022-10",
+          "value": 125.8
+        },
+        {
+          "date": "2022-11",
+          "value": 126.1
+        },
+        {
+          "date": "2022-12",
+          "value": 126.1
+        },
+        {
+          "date": "2023-01",
+          "value": 126.1
+        },
+        {
+          "date": "2023-02",
+          "value": 126.1
+        },
+        {
+          "date": "2023-03",
+          "value": 126.3
+        },
+        {
+          "date": "2023-04",
+          "value": 128.8
+        },
+        {
+          "date": "2023-05",
+          "value": 129.9
+        },
+        {
+          "date": "2023-06",
+          "value": 129.9
+        },
+        {
+          "date": "2023-07",
+          "value": 129.7
+        },
+        {
+          "date": "2023-08",
+          "value": 129.7
+        },
+        {
+          "date": "2023-09",
+          "value": 129.7
+        },
+        {
+          "date": "2023-10",
+          "value": 130.1
+        },
+        {
+          "date": "2023-11",
+          "value": 130.1
+        },
+        {
+          "date": "2023-12",
+          "value": 130.2
+        },
+        {
+          "date": "2024-01",
+          "value": 130.3
+        },
+        {
+          "date": "2024-02",
+          "value": 130.3
+        },
+        {
+          "date": "2024-03",
+          "value": 130.3
+        },
+        {
+          "date": "2024-04",
+          "value": 130.3
+        },
+        {
+          "date": "2024-05",
+          "value": 131.2
+        },
+        {
+          "date": "2024-06",
+          "value": 131.2
+        },
+        {
+          "date": "2024-07",
+          "value": 131.2
+        },
+        {
+          "date": "2024-08",
+          "value": 131.2
+        },
+        {
+          "date": "2024-09",
+          "value": 132.7
+        },
+        {
+          "date": "2024-10",
+          "value": 132.7
+        },
+        {
+          "date": "2024-11",
+          "value": 135.1
+        },
+        {
+          "date": "2024-12",
+          "value": 135.1
+        },
+        {
+          "date": "2025-01",
+          "value": 135.8
+        },
+        {
+          "date": "2025-02",
+          "value": 137.6
+        },
+        {
+          "date": "2025-03",
+          "value": 141
+        },
+        {
+          "date": "2025-04",
+          "value": 141
+        },
+        {
+          "date": "2025-05",
+          "value": 141
+        },
+        {
+          "date": "2025-06",
+          "value": 141.1
+        },
+        {
+          "date": "2025-07",
+          "value": 141.7
+        },
+        {
+          "date": "2025-08",
+          "value": 141.7
+        },
+        {
+          "date": "2025-09",
+          "value": 141.5
+        },
+        {
+          "date": "2025-10",
+          "value": 142.1
+        },
+        {
+          "date": "2025-11",
+          "value": 142.1
+        },
+        {
+          "date": "2025-12",
+          "value": 143.1
+        },
+        {
+          "date": "2026-01",
+          "value": 143.1
+        },
+        {
+          "date": "2026-02",
+          "value": 143.6
+        },
+        {
+          "date": "2026-03",
+          "value": 143.1
+        },
+        {
+          "date": "2026-04",
+          "value": 144.2
+        },
+        {
+          "date": "2026-05",
+          "value": 144.2
+        },
+        {
+          "date": "2026-06",
+          "value": 144.2
+        },
+        {
+          "date": "2026-07",
+          "value": 144.2
+        },
+        {
+          "date": "2026-08",
+          "value": 144.2
+        },
+        {
+          "date": "2026-09",
+          "value": 144.2
+        },
+        {
+          "date": "2026-10",
+          "value": 144.2
+        }
+      ]
+    },
+    "montreal": {
+      "id": "statcan-nhpi-5yr-montreal",
+      "label": "5-Year New Housing Price Index — Montréal, Quebec (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Montréal, Quebec",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955484)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 143.8
+        },
+        {
+          "date": "2021-12",
+          "value": 144.4
+        },
+        {
+          "date": "2022-01",
+          "value": 144.4
+        },
+        {
+          "date": "2022-02",
+          "value": 146.3
+        },
+        {
+          "date": "2022-03",
+          "value": 151
+        },
+        {
+          "date": "2022-04",
+          "value": 150.4
+        },
+        {
+          "date": "2022-05",
+          "value": 151.9
+        },
+        {
+          "date": "2022-06",
+          "value": 151.7
+        },
+        {
+          "date": "2022-07",
+          "value": 151.5
+        },
+        {
+          "date": "2022-08",
+          "value": 151.5
+        },
+        {
+          "date": "2022-09",
+          "value": 151.4
+        },
+        {
+          "date": "2022-10",
+          "value": 152
+        },
+        {
+          "date": "2022-11",
+          "value": 151.3
+        },
+        {
+          "date": "2022-12",
+          "value": 151.7
+        },
+        {
+          "date": "2023-01",
+          "value": 151.7
+        },
+        {
+          "date": "2023-02",
+          "value": 151.7
+        },
+        {
+          "date": "2023-03",
+          "value": 151.7
+        },
+        {
+          "date": "2023-04",
+          "value": 152.5
+        },
+        {
+          "date": "2023-05",
+          "value": 152.5
+        },
+        {
+          "date": "2023-06",
+          "value": 151.9
+        },
+        {
+          "date": "2023-07",
+          "value": 151.9
+        },
+        {
+          "date": "2023-08",
+          "value": 151.9
+        },
+        {
+          "date": "2023-09",
+          "value": 150.9
+        },
+        {
+          "date": "2023-10",
+          "value": 151
+        },
+        {
+          "date": "2023-11",
+          "value": 151
+        },
+        {
+          "date": "2023-12",
+          "value": 151
+        },
+        {
+          "date": "2024-01",
+          "value": 150.6
+        },
+        {
+          "date": "2024-02",
+          "value": 151.2
+        },
+        {
+          "date": "2024-03",
+          "value": 151.8
+        },
+        {
+          "date": "2024-04",
+          "value": 151.7
+        },
+        {
+          "date": "2024-05",
+          "value": 152.2
+        },
+        {
+          "date": "2024-06",
+          "value": 151.6
+        },
+        {
+          "date": "2024-07",
+          "value": 152
+        },
+        {
+          "date": "2024-08",
+          "value": 151.9
+        },
+        {
+          "date": "2024-09",
+          "value": 152.5
+        },
+        {
+          "date": "2024-10",
+          "value": 152.6
+        },
+        {
+          "date": "2024-11",
+          "value": 153
+        },
+        {
+          "date": "2024-12",
+          "value": 153.2
+        },
+        {
+          "date": "2025-01",
+          "value": 153.3
+        },
+        {
+          "date": "2025-02",
+          "value": 153.3
+        },
+        {
+          "date": "2025-03",
+          "value": 153.9
+        },
+        {
+          "date": "2025-04",
+          "value": 154.1
+        },
+        {
+          "date": "2025-05",
+          "value": 154
+        },
+        {
+          "date": "2025-06",
+          "value": 153.9
+        },
+        {
+          "date": "2025-07",
+          "value": 154.2
+        },
+        {
+          "date": "2025-08",
+          "value": 155
+        },
+        {
+          "date": "2025-09",
+          "value": 157.6
+        },
+        {
+          "date": "2025-10",
+          "value": 158
+        },
+        {
+          "date": "2025-11",
+          "value": 158.2
+        },
+        {
+          "date": "2025-12",
+          "value": 158.4
+        },
+        {
+          "date": "2026-01",
+          "value": 158.8
+        },
+        {
+          "date": "2026-02",
+          "value": 158.8
+        },
+        {
+          "date": "2026-03",
+          "value": 159
+        },
+        {
+          "date": "2026-04",
+          "value": 159.4
+        },
+        {
+          "date": "2026-05",
+          "value": 159.1
+        },
+        {
+          "date": "2026-06",
+          "value": 158.9
+        },
+        {
+          "date": "2026-07",
+          "value": 159.5
+        },
+        {
+          "date": "2026-08",
+          "value": 159.5
+        },
+        {
+          "date": "2026-09",
+          "value": 159.5
+        },
+        {
+          "date": "2026-10",
+          "value": 159.5
+        }
+      ]
+    },
+    "ottawa": {
+      "id": "statcan-nhpi-5yr-ottawa",
+      "label": "5-Year New Housing Price Index — Ottawa-Gatineau, Ontario part, Ontario/Quebec (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Ottawa-Gatineau, Ontario part, Ontario/Quebec",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955493)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 164.1
+        },
+        {
+          "date": "2021-12",
+          "value": 164.3
+        },
+        {
+          "date": "2022-01",
+          "value": 166.4
+        },
+        {
+          "date": "2022-02",
+          "value": 167.1
+        },
+        {
+          "date": "2022-03",
+          "value": 169.2
+        },
+        {
+          "date": "2022-04",
+          "value": 171.8
+        },
+        {
+          "date": "2022-05",
+          "value": 173.6
+        },
+        {
+          "date": "2022-06",
+          "value": 174.8
+        },
+        {
+          "date": "2022-07",
+          "value": 175.8
+        },
+        {
+          "date": "2022-08",
+          "value": 175.7
+        },
+        {
+          "date": "2022-09",
+          "value": 175.7
+        },
+        {
+          "date": "2022-10",
+          "value": 175.9
+        },
+        {
+          "date": "2022-11",
+          "value": 175.1
+        },
+        {
+          "date": "2022-12",
+          "value": 175.1
+        },
+        {
+          "date": "2023-01",
+          "value": 174.8
+        },
+        {
+          "date": "2023-02",
+          "value": 174.7
+        },
+        {
+          "date": "2023-03",
+          "value": 173.4
+        },
+        {
+          "date": "2023-04",
+          "value": 172.3
+        },
+        {
+          "date": "2023-05",
+          "value": 172.2
+        },
+        {
+          "date": "2023-06",
+          "value": 171.9
+        },
+        {
+          "date": "2023-07",
+          "value": 171.1
+        },
+        {
+          "date": "2023-08",
+          "value": 168.9
+        },
+        {
+          "date": "2023-09",
+          "value": 168.2
+        },
+        {
+          "date": "2023-10",
+          "value": 168.1
+        },
+        {
+          "date": "2023-11",
+          "value": 166.9
+        },
+        {
+          "date": "2023-12",
+          "value": 166.7
+        },
+        {
+          "date": "2024-01",
+          "value": 166.1
+        },
+        {
+          "date": "2024-02",
+          "value": 166.4
+        },
+        {
+          "date": "2024-03",
+          "value": 164.9
+        },
+        {
+          "date": "2024-04",
+          "value": 164.8
+        },
+        {
+          "date": "2024-05",
+          "value": 164.9
+        },
+        {
+          "date": "2024-06",
+          "value": 164.4
+        },
+        {
+          "date": "2024-07",
+          "value": 164
+        },
+        {
+          "date": "2024-08",
+          "value": 164.2
+        },
+        {
+          "date": "2024-09",
+          "value": 163.8
+        },
+        {
+          "date": "2024-10",
+          "value": 163.4
+        },
+        {
+          "date": "2024-11",
+          "value": 164
+        },
+        {
+          "date": "2024-12",
+          "value": 164.4
+        },
+        {
+          "date": "2025-01",
+          "value": 163.6
+        },
+        {
+          "date": "2025-02",
+          "value": 163.9
+        },
+        {
+          "date": "2025-03",
+          "value": 163.9
+        },
+        {
+          "date": "2025-04",
+          "value": 162.7
+        },
+        {
+          "date": "2025-05",
+          "value": 162.7
+        },
+        {
+          "date": "2025-06",
+          "value": 162.6
+        },
+        {
+          "date": "2025-07",
+          "value": 162.3
+        },
+        {
+          "date": "2025-08",
+          "value": 161.8
+        },
+        {
+          "date": "2025-09",
+          "value": 160.7
+        },
+        {
+          "date": "2025-10",
+          "value": 160.7
+        },
+        {
+          "date": "2025-11",
+          "value": 160.7
+        },
+        {
+          "date": "2025-12",
+          "value": 160.4
+        },
+        {
+          "date": "2026-01",
+          "value": 161
+        },
+        {
+          "date": "2026-02",
+          "value": 160.9
+        },
+        {
+          "date": "2026-03",
+          "value": 160.7
+        },
+        {
+          "date": "2026-04",
+          "value": 162.2
+        },
+        {
+          "date": "2026-05",
+          "value": 162.4
+        },
+        {
+          "date": "2026-06",
+          "value": 162.2
+        },
+        {
+          "date": "2026-07",
+          "value": 161.5
+        },
+        {
+          "date": "2026-08",
+          "value": 161.1
+        },
+        {
+          "date": "2026-09",
+          "value": 162.3
+        },
+        {
+          "date": "2026-10",
+          "value": 161.9
+        }
+      ]
+    },
+    "oshawa": {
+      "id": "statcan-nhpi-5yr-oshawa",
+      "label": "5-Year New Housing Price Index — Oshawa, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Oshawa, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955496)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 121.1
+        },
+        {
+          "date": "2021-12",
+          "value": 121.1
+        },
+        {
+          "date": "2022-01",
+          "value": 122
+        },
+        {
+          "date": "2022-02",
+          "value": 122
+        },
+        {
+          "date": "2022-03",
+          "value": 122
+        },
+        {
+          "date": "2022-04",
+          "value": 122
+        },
+        {
+          "date": "2022-05",
+          "value": 122
+        },
+        {
+          "date": "2022-06",
+          "value": 122
+        },
+        {
+          "date": "2022-07",
+          "value": 122
+        },
+        {
+          "date": "2022-08",
+          "value": 122
+        },
+        {
+          "date": "2022-09",
+          "value": 122
+        },
+        {
+          "date": "2022-10",
+          "value": 122
+        },
+        {
+          "date": "2022-11",
+          "value": 122
+        },
+        {
+          "date": "2022-12",
+          "value": 122
+        },
+        {
+          "date": "2023-01",
+          "value": 122
+        },
+        {
+          "date": "2023-02",
+          "value": 122
+        },
+        {
+          "date": "2023-03",
+          "value": 122
+        },
+        {
+          "date": "2023-04",
+          "value": 121.6
+        },
+        {
+          "date": "2023-05",
+          "value": 121.6
+        },
+        {
+          "date": "2023-06",
+          "value": 121.6
+        },
+        {
+          "date": "2023-07",
+          "value": 122
+        },
+        {
+          "date": "2023-08",
+          "value": 121.6
+        },
+        {
+          "date": "2023-09",
+          "value": 121.2
+        },
+        {
+          "date": "2023-10",
+          "value": 121.2
+        },
+        {
+          "date": "2023-11",
+          "value": 121.2
+        },
+        {
+          "date": "2023-12",
+          "value": 121.2
+        },
+        {
+          "date": "2024-01",
+          "value": 121.5
+        },
+        {
+          "date": "2024-02",
+          "value": 121.5
+        },
+        {
+          "date": "2024-03",
+          "value": 121.5
+        },
+        {
+          "date": "2024-04",
+          "value": 121.5
+        },
+        {
+          "date": "2024-05",
+          "value": 121.5
+        },
+        {
+          "date": "2024-06",
+          "value": 121.5
+        },
+        {
+          "date": "2024-07",
+          "value": 121.5
+        },
+        {
+          "date": "2024-08",
+          "value": 121.7
+        },
+        {
+          "date": "2024-09",
+          "value": 121.7
+        },
+        {
+          "date": "2024-10",
+          "value": 121.2
+        },
+        {
+          "date": "2024-11",
+          "value": 120.8
+        },
+        {
+          "date": "2024-12",
+          "value": 120.8
+        },
+        {
+          "date": "2025-01",
+          "value": 120.8
+        },
+        {
+          "date": "2025-02",
+          "value": 120.5
+        },
+        {
+          "date": "2025-03",
+          "value": 119.8
+        },
+        {
+          "date": "2025-04",
+          "value": 119.6
+        },
+        {
+          "date": "2025-05",
+          "value": 119.2
+        },
+        {
+          "date": "2025-06",
+          "value": 119
+        },
+        {
+          "date": "2025-07",
+          "value": 118.9
+        },
+        {
+          "date": "2025-08",
+          "value": 118.9
+        },
+        {
+          "date": "2025-09",
+          "value": 118.8
+        },
+        {
+          "date": "2025-10",
+          "value": 117.9
+        },
+        {
+          "date": "2025-11",
+          "value": 117.5
+        },
+        {
+          "date": "2025-12",
+          "value": 116.9
+        },
+        {
+          "date": "2026-01",
+          "value": 116.9
+        },
+        {
+          "date": "2026-02",
+          "value": 116.9
+        },
+        {
+          "date": "2026-03",
+          "value": 115.7
+        },
+        {
+          "date": "2026-04",
+          "value": 114.3
+        },
+        {
+          "date": "2026-05",
+          "value": 113.3
+        },
+        {
+          "date": "2026-06",
+          "value": 113.3
+        },
+        {
+          "date": "2026-07",
+          "value": 112.9
+        },
+        {
+          "date": "2026-08",
+          "value": 112.2
+        },
+        {
+          "date": "2026-09",
+          "value": 113
+        },
+        {
+          "date": "2026-10",
+          "value": 113.7
+        }
+      ]
+    },
+    "toronto": {
+      "id": "statcan-nhpi-5yr-toronto",
+      "label": "5-Year New Housing Price Index — Toronto, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Toronto, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955499)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 114.1
+        },
+        {
+          "date": "2021-12",
+          "value": 114.1
+        },
+        {
+          "date": "2022-01",
+          "value": 114.1
+        },
+        {
+          "date": "2022-02",
+          "value": 114.8
+        },
+        {
+          "date": "2022-03",
+          "value": 115.6
+        },
+        {
+          "date": "2022-04",
+          "value": 115.6
+        },
+        {
+          "date": "2022-05",
+          "value": 115.6
+        },
+        {
+          "date": "2022-06",
+          "value": 115.6
+        },
+        {
+          "date": "2022-07",
+          "value": 115.6
+        },
+        {
+          "date": "2022-08",
+          "value": 115.6
+        },
+        {
+          "date": "2022-09",
+          "value": 115.6
+        },
+        {
+          "date": "2022-10",
+          "value": 115.6
+        },
+        {
+          "date": "2022-11",
+          "value": 115.6
+        },
+        {
+          "date": "2022-12",
+          "value": 115.6
+        },
+        {
+          "date": "2023-01",
+          "value": 115.6
+        },
+        {
+          "date": "2023-02",
+          "value": 115.2
+        },
+        {
+          "date": "2023-03",
+          "value": 115.2
+        },
+        {
+          "date": "2023-04",
+          "value": 115.2
+        },
+        {
+          "date": "2023-05",
+          "value": 115.1
+        },
+        {
+          "date": "2023-06",
+          "value": 115.1
+        },
+        {
+          "date": "2023-07",
+          "value": 115.1
+        },
+        {
+          "date": "2023-08",
+          "value": 115
+        },
+        {
+          "date": "2023-09",
+          "value": 115
+        },
+        {
+          "date": "2023-10",
+          "value": 114.9
+        },
+        {
+          "date": "2023-11",
+          "value": 114.7
+        },
+        {
+          "date": "2023-12",
+          "value": 114.6
+        },
+        {
+          "date": "2024-01",
+          "value": 114.6
+        },
+        {
+          "date": "2024-02",
+          "value": 114.5
+        },
+        {
+          "date": "2024-03",
+          "value": 114.5
+        },
+        {
+          "date": "2024-04",
+          "value": 114.5
+        },
+        {
+          "date": "2024-05",
+          "value": 114.5
+        },
+        {
+          "date": "2024-06",
+          "value": 114.3
+        },
+        {
+          "date": "2024-07",
+          "value": 114.5
+        },
+        {
+          "date": "2024-08",
+          "value": 114.6
+        },
+        {
+          "date": "2024-09",
+          "value": 114.6
+        },
+        {
+          "date": "2024-10",
+          "value": 113.2
+        },
+        {
+          "date": "2024-11",
+          "value": 113.5
+        },
+        {
+          "date": "2024-12",
+          "value": 113.1
+        },
+        {
+          "date": "2025-01",
+          "value": 112.6
+        },
+        {
+          "date": "2025-02",
+          "value": 112.8
+        },
+        {
+          "date": "2025-03",
+          "value": 112.6
+        },
+        {
+          "date": "2025-04",
+          "value": 112.1
+        },
+        {
+          "date": "2025-05",
+          "value": 111.2
+        },
+        {
+          "date": "2025-06",
+          "value": 111
+        },
+        {
+          "date": "2025-07",
+          "value": 110.9
+        },
+        {
+          "date": "2025-08",
+          "value": 110.8
+        },
+        {
+          "date": "2025-09",
+          "value": 110.4
+        },
+        {
+          "date": "2025-10",
+          "value": 109.4
+        },
+        {
+          "date": "2025-11",
+          "value": 109.4
+        },
+        {
+          "date": "2025-12",
+          "value": 109.3
+        },
+        {
+          "date": "2026-01",
+          "value": 108.1
+        },
+        {
+          "date": "2026-02",
+          "value": 108.1
+        },
+        {
+          "date": "2026-03",
+          "value": 107.1
+        },
+        {
+          "date": "2026-04",
+          "value": 106.2
+        },
+        {
+          "date": "2026-05",
+          "value": 105.9
+        },
+        {
+          "date": "2026-06",
+          "value": 106
+        },
+        {
+          "date": "2026-07",
+          "value": 105.8
+        },
+        {
+          "date": "2026-08",
+          "value": 106
+        },
+        {
+          "date": "2026-09",
+          "value": 105
+        },
+        {
+          "date": "2026-10",
+          "value": 104.7
+        }
+      ]
+    },
+    "hamilton": {
+      "id": "statcan-nhpi-5yr-hamilton",
+      "label": "5-Year New Housing Price Index — Hamilton, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Hamilton, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955502)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 116.1
+        },
+        {
+          "date": "2021-12",
+          "value": 116.1
+        },
+        {
+          "date": "2022-01",
+          "value": 116.1
+        },
+        {
+          "date": "2022-02",
+          "value": 116.8
+        },
+        {
+          "date": "2022-03",
+          "value": 116.8
+        },
+        {
+          "date": "2022-04",
+          "value": 116.8
+        },
+        {
+          "date": "2022-05",
+          "value": 116.8
+        },
+        {
+          "date": "2022-06",
+          "value": 116.8
+        },
+        {
+          "date": "2022-07",
+          "value": 116.8
+        },
+        {
+          "date": "2022-08",
+          "value": 116.8
+        },
+        {
+          "date": "2022-09",
+          "value": 116.1
+        },
+        {
+          "date": "2022-10",
+          "value": 116.1
+        },
+        {
+          "date": "2022-11",
+          "value": 116.1
+        },
+        {
+          "date": "2022-12",
+          "value": 116.1
+        },
+        {
+          "date": "2023-01",
+          "value": 116.1
+        },
+        {
+          "date": "2023-02",
+          "value": 116.1
+        },
+        {
+          "date": "2023-03",
+          "value": 116.1
+        },
+        {
+          "date": "2023-04",
+          "value": 116.2
+        },
+        {
+          "date": "2023-05",
+          "value": 115.5
+        },
+        {
+          "date": "2023-06",
+          "value": 115.5
+        },
+        {
+          "date": "2023-07",
+          "value": 115.6
+        },
+        {
+          "date": "2023-08",
+          "value": 115.6
+        },
+        {
+          "date": "2023-09",
+          "value": 115.7
+        },
+        {
+          "date": "2023-10",
+          "value": 115.2
+        },
+        {
+          "date": "2023-11",
+          "value": 114
+        },
+        {
+          "date": "2023-12",
+          "value": 114
+        },
+        {
+          "date": "2024-01",
+          "value": 114
+        },
+        {
+          "date": "2024-02",
+          "value": 114
+        },
+        {
+          "date": "2024-03",
+          "value": 114.2
+        },
+        {
+          "date": "2024-04",
+          "value": 114.2
+        },
+        {
+          "date": "2024-05",
+          "value": 114.2
+        },
+        {
+          "date": "2024-06",
+          "value": 114.1
+        },
+        {
+          "date": "2024-07",
+          "value": 114.1
+        },
+        {
+          "date": "2024-08",
+          "value": 114.2
+        },
+        {
+          "date": "2024-09",
+          "value": 114.1
+        },
+        {
+          "date": "2024-10",
+          "value": 114.2
+        },
+        {
+          "date": "2024-11",
+          "value": 114.2
+        },
+        {
+          "date": "2024-12",
+          "value": 113.9
+        },
+        {
+          "date": "2025-01",
+          "value": 114
+        },
+        {
+          "date": "2025-02",
+          "value": 114.1
+        },
+        {
+          "date": "2025-03",
+          "value": 113.6
+        },
+        {
+          "date": "2025-04",
+          "value": 113.2
+        },
+        {
+          "date": "2025-05",
+          "value": 113.5
+        },
+        {
+          "date": "2025-06",
+          "value": 113.5
+        },
+        {
+          "date": "2025-07",
+          "value": 111.6
+        },
+        {
+          "date": "2025-08",
+          "value": 111.6
+        },
+        {
+          "date": "2025-09",
+          "value": 110.8
+        },
+        {
+          "date": "2025-10",
+          "value": 110.8
+        },
+        {
+          "date": "2025-11",
+          "value": 110.8
+        },
+        {
+          "date": "2025-12",
+          "value": 109.6
+        },
+        {
+          "date": "2026-01",
+          "value": 109.1
+        },
+        {
+          "date": "2026-02",
+          "value": 108.9
+        },
+        {
+          "date": "2026-03",
+          "value": 108.9
+        },
+        {
+          "date": "2026-04",
+          "value": 108.4
+        },
+        {
+          "date": "2026-05",
+          "value": 108.4
+        },
+        {
+          "date": "2026-06",
+          "value": 108
+        },
+        {
+          "date": "2026-07",
+          "value": 107.9
+        },
+        {
+          "date": "2026-08",
+          "value": 107.7
+        },
+        {
+          "date": "2026-09",
+          "value": 106.4
+        },
+        {
+          "date": "2026-10",
+          "value": 106.1
+        }
+      ]
+    },
+    "st-catharines-niagara": {
+      "id": "statcan-nhpi-5yr-st-catharines-niagara",
+      "label": "5-Year New Housing Price Index — St. Catharines-Niagara, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "St. Catharines-Niagara, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955505)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 127.7
+        },
+        {
+          "date": "2021-12",
+          "value": 128.3
+        },
+        {
+          "date": "2022-01",
+          "value": 128.3
+        },
+        {
+          "date": "2022-02",
+          "value": 128.3
+        },
+        {
+          "date": "2022-03",
+          "value": 128.3
+        },
+        {
+          "date": "2022-04",
+          "value": 128.3
+        },
+        {
+          "date": "2022-05",
+          "value": 130.5
+        },
+        {
+          "date": "2022-06",
+          "value": 130.5
+        },
+        {
+          "date": "2022-07",
+          "value": 130.5
+        },
+        {
+          "date": "2022-08",
+          "value": 130.5
+        },
+        {
+          "date": "2022-09",
+          "value": 130.1
+        },
+        {
+          "date": "2022-10",
+          "value": 130.1
+        },
+        {
+          "date": "2022-11",
+          "value": 130.1
+        },
+        {
+          "date": "2022-12",
+          "value": 130.1
+        },
+        {
+          "date": "2023-01",
+          "value": 130
+        },
+        {
+          "date": "2023-02",
+          "value": 128.3
+        },
+        {
+          "date": "2023-03",
+          "value": 128.2
+        },
+        {
+          "date": "2023-04",
+          "value": 128.1
+        },
+        {
+          "date": "2023-05",
+          "value": 127.4
+        },
+        {
+          "date": "2023-06",
+          "value": 127.4
+        },
+        {
+          "date": "2023-07",
+          "value": 127
+        },
+        {
+          "date": "2023-08",
+          "value": 126.8
+        },
+        {
+          "date": "2023-09",
+          "value": 126.4
+        },
+        {
+          "date": "2023-10",
+          "value": 126.5
+        },
+        {
+          "date": "2023-11",
+          "value": 126.9
+        },
+        {
+          "date": "2023-12",
+          "value": 126.9
+        },
+        {
+          "date": "2024-01",
+          "value": 126.9
+        },
+        {
+          "date": "2024-02",
+          "value": 126.9
+        },
+        {
+          "date": "2024-03",
+          "value": 126.9
+        },
+        {
+          "date": "2024-04",
+          "value": 126.9
+        },
+        {
+          "date": "2024-05",
+          "value": 126.9
+        },
+        {
+          "date": "2024-06",
+          "value": 126.2
+        },
+        {
+          "date": "2024-07",
+          "value": 126.1
+        },
+        {
+          "date": "2024-08",
+          "value": 125.7
+        },
+        {
+          "date": "2024-09",
+          "value": 125.3
+        },
+        {
+          "date": "2024-10",
+          "value": 125.4
+        },
+        {
+          "date": "2024-11",
+          "value": 125.3
+        },
+        {
+          "date": "2024-12",
+          "value": 125.3
+        },
+        {
+          "date": "2025-01",
+          "value": 126
+        },
+        {
+          "date": "2025-02",
+          "value": 125.6
+        },
+        {
+          "date": "2025-03",
+          "value": 125.7
+        },
+        {
+          "date": "2025-04",
+          "value": 125.6
+        },
+        {
+          "date": "2025-05",
+          "value": 125.6
+        },
+        {
+          "date": "2025-06",
+          "value": 125.6
+        },
+        {
+          "date": "2025-07",
+          "value": 125.5
+        },
+        {
+          "date": "2025-08",
+          "value": 125.3
+        },
+        {
+          "date": "2025-09",
+          "value": 124.2
+        },
+        {
+          "date": "2025-10",
+          "value": 123.7
+        },
+        {
+          "date": "2025-11",
+          "value": 122.7
+        },
+        {
+          "date": "2025-12",
+          "value": 122.7
+        },
+        {
+          "date": "2026-01",
+          "value": 121.9
+        },
+        {
+          "date": "2026-02",
+          "value": 121.9
+        },
+        {
+          "date": "2026-03",
+          "value": 121.9
+        },
+        {
+          "date": "2026-04",
+          "value": 122.1
+        },
+        {
+          "date": "2026-05",
+          "value": 122.1
+        },
+        {
+          "date": "2026-06",
+          "value": 122.2
+        },
+        {
+          "date": "2026-07",
+          "value": 122.2
+        },
+        {
+          "date": "2026-08",
+          "value": 121.8
+        },
+        {
+          "date": "2026-09",
+          "value": 120.7
+        },
+        {
+          "date": "2026-10",
+          "value": 120.7
+        }
+      ]
+    },
+    "kitchener-waterloo": {
+      "id": "statcan-nhpi-5yr-kitchener-waterloo",
+      "label": "5-Year New Housing Price Index — Kitchener-Cambridge-Waterloo, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Kitchener-Cambridge-Waterloo, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955508)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 151.3
+        },
+        {
+          "date": "2021-12",
+          "value": 154.7
+        },
+        {
+          "date": "2022-01",
+          "value": 154.7
+        },
+        {
+          "date": "2022-02",
+          "value": 157.9
+        },
+        {
+          "date": "2022-03",
+          "value": 159.5
+        },
+        {
+          "date": "2022-04",
+          "value": 159.5
+        },
+        {
+          "date": "2022-05",
+          "value": 159.5
+        },
+        {
+          "date": "2022-06",
+          "value": 160.2
+        },
+        {
+          "date": "2022-07",
+          "value": 159
+        },
+        {
+          "date": "2022-08",
+          "value": 159.4
+        },
+        {
+          "date": "2022-09",
+          "value": 158.4
+        },
+        {
+          "date": "2022-10",
+          "value": 158.8
+        },
+        {
+          "date": "2022-11",
+          "value": 158.8
+        },
+        {
+          "date": "2022-12",
+          "value": 158.8
+        },
+        {
+          "date": "2023-01",
+          "value": 157.3
+        },
+        {
+          "date": "2023-02",
+          "value": 156.2
+        },
+        {
+          "date": "2023-03",
+          "value": 156.3
+        },
+        {
+          "date": "2023-04",
+          "value": 157.1
+        },
+        {
+          "date": "2023-05",
+          "value": 157.5
+        },
+        {
+          "date": "2023-06",
+          "value": 158.8
+        },
+        {
+          "date": "2023-07",
+          "value": 158.5
+        },
+        {
+          "date": "2023-08",
+          "value": 158.5
+        },
+        {
+          "date": "2023-09",
+          "value": 158.5
+        },
+        {
+          "date": "2023-10",
+          "value": 158.8
+        },
+        {
+          "date": "2023-11",
+          "value": 157.5
+        },
+        {
+          "date": "2023-12",
+          "value": 156.8
+        },
+        {
+          "date": "2024-01",
+          "value": 156.9
+        },
+        {
+          "date": "2024-02",
+          "value": 156.9
+        },
+        {
+          "date": "2024-03",
+          "value": 156.5
+        },
+        {
+          "date": "2024-04",
+          "value": 155.9
+        },
+        {
+          "date": "2024-05",
+          "value": 155.3
+        },
+        {
+          "date": "2024-06",
+          "value": 154.9
+        },
+        {
+          "date": "2024-07",
+          "value": 154.2
+        },
+        {
+          "date": "2024-08",
+          "value": 154
+        },
+        {
+          "date": "2024-09",
+          "value": 154.1
+        },
+        {
+          "date": "2024-10",
+          "value": 154.3
+        },
+        {
+          "date": "2024-11",
+          "value": 154.7
+        },
+        {
+          "date": "2024-12",
+          "value": 154.6
+        },
+        {
+          "date": "2025-01",
+          "value": 154.6
+        },
+        {
+          "date": "2025-02",
+          "value": 156.1
+        },
+        {
+          "date": "2025-03",
+          "value": 156.3
+        },
+        {
+          "date": "2025-04",
+          "value": 156.3
+        },
+        {
+          "date": "2025-05",
+          "value": 155.6
+        },
+        {
+          "date": "2025-06",
+          "value": 155.6
+        },
+        {
+          "date": "2025-07",
+          "value": 155.1
+        },
+        {
+          "date": "2025-08",
+          "value": 155.1
+        },
+        {
+          "date": "2025-09",
+          "value": 153.5
+        },
+        {
+          "date": "2025-10",
+          "value": 152.9
+        },
+        {
+          "date": "2025-11",
+          "value": 153.4
+        },
+        {
+          "date": "2025-12",
+          "value": 153
+        },
+        {
+          "date": "2026-01",
+          "value": 153
+        },
+        {
+          "date": "2026-02",
+          "value": 153
+        },
+        {
+          "date": "2026-03",
+          "value": 151.3
+        },
+        {
+          "date": "2026-04",
+          "value": 149.8
+        },
+        {
+          "date": "2026-05",
+          "value": 149.9
+        },
+        {
+          "date": "2026-06",
+          "value": 150.9
+        },
+        {
+          "date": "2026-07",
+          "value": 151
+        },
+        {
+          "date": "2026-08",
+          "value": 150.4
+        },
+        {
+          "date": "2026-09",
+          "value": 150.4
+        },
+        {
+          "date": "2026-10",
+          "value": 150.2
+        }
+      ]
+    },
+    "guelph": {
+      "id": "statcan-nhpi-5yr-guelph",
+      "label": "5-Year New Housing Price Index — Guelph, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Guelph, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955511)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 123.9
+        },
+        {
+          "date": "2021-12",
+          "value": 124
+        },
+        {
+          "date": "2022-01",
+          "value": 124
+        },
+        {
+          "date": "2022-02",
+          "value": 124
+        },
+        {
+          "date": "2022-03",
+          "value": 124
+        },
+        {
+          "date": "2022-04",
+          "value": 124
+        },
+        {
+          "date": "2022-05",
+          "value": 124
+        },
+        {
+          "date": "2022-06",
+          "value": 124
+        },
+        {
+          "date": "2022-07",
+          "value": 124
+        },
+        {
+          "date": "2022-08",
+          "value": 124
+        },
+        {
+          "date": "2022-09",
+          "value": 124
+        },
+        {
+          "date": "2022-10",
+          "value": 124
+        },
+        {
+          "date": "2022-11",
+          "value": 124
+        },
+        {
+          "date": "2022-12",
+          "value": 124
+        },
+        {
+          "date": "2023-01",
+          "value": 124
+        },
+        {
+          "date": "2023-02",
+          "value": 124
+        },
+        {
+          "date": "2023-03",
+          "value": 124
+        },
+        {
+          "date": "2023-04",
+          "value": 123
+        },
+        {
+          "date": "2023-05",
+          "value": 123
+        },
+        {
+          "date": "2023-06",
+          "value": 123
+        },
+        {
+          "date": "2023-07",
+          "value": 123
+        },
+        {
+          "date": "2023-08",
+          "value": 123
+        },
+        {
+          "date": "2023-09",
+          "value": 123
+        },
+        {
+          "date": "2023-10",
+          "value": 123
+        },
+        {
+          "date": "2023-11",
+          "value": 123
+        },
+        {
+          "date": "2023-12",
+          "value": 123
+        },
+        {
+          "date": "2024-01",
+          "value": 123
+        },
+        {
+          "date": "2024-02",
+          "value": 123
+        },
+        {
+          "date": "2024-03",
+          "value": 123
+        },
+        {
+          "date": "2024-04",
+          "value": 123
+        },
+        {
+          "date": "2024-05",
+          "value": 123
+        },
+        {
+          "date": "2024-06",
+          "value": 122.8
+        },
+        {
+          "date": "2024-07",
+          "value": 122.8
+        },
+        {
+          "date": "2024-08",
+          "value": 122.8
+        },
+        {
+          "date": "2024-09",
+          "value": 122.2
+        },
+        {
+          "date": "2024-10",
+          "value": 122.2
+        },
+        {
+          "date": "2024-11",
+          "value": 122.2
+        },
+        {
+          "date": "2024-12",
+          "value": 122.2
+        },
+        {
+          "date": "2025-01",
+          "value": 122.2
+        },
+        {
+          "date": "2025-02",
+          "value": 122.4
+        },
+        {
+          "date": "2025-03",
+          "value": 123
+        },
+        {
+          "date": "2025-04",
+          "value": 122.4
+        },
+        {
+          "date": "2025-05",
+          "value": 122.4
+        },
+        {
+          "date": "2025-06",
+          "value": 121.7
+        },
+        {
+          "date": "2025-07",
+          "value": 120.7
+        },
+        {
+          "date": "2025-08",
+          "value": 120.7
+        },
+        {
+          "date": "2025-09",
+          "value": 120.7
+        },
+        {
+          "date": "2025-10",
+          "value": 120.7
+        },
+        {
+          "date": "2025-11",
+          "value": 120.7
+        },
+        {
+          "date": "2025-12",
+          "value": 120.7
+        },
+        {
+          "date": "2026-01",
+          "value": 120.7
+        },
+        {
+          "date": "2026-02",
+          "value": 120.3
+        },
+        {
+          "date": "2026-03",
+          "value": 119.8
+        },
+        {
+          "date": "2026-04",
+          "value": 117.9
+        },
+        {
+          "date": "2026-05",
+          "value": 117.2
+        },
+        {
+          "date": "2026-06",
+          "value": 119.1
+        },
+        {
+          "date": "2026-07",
+          "value": 119.1
+        },
+        {
+          "date": "2026-08",
+          "value": 118.9
+        },
+        {
+          "date": "2026-09",
+          "value": 118.8
+        },
+        {
+          "date": "2026-10",
+          "value": 118.1
+        }
+      ]
+    },
+    "london": {
+      "id": "statcan-nhpi-5yr-london",
+      "label": "5-Year New Housing Price Index — London, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "London, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955514)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 143.5
+        },
+        {
+          "date": "2021-12",
+          "value": 143.5
+        },
+        {
+          "date": "2022-01",
+          "value": 144.7
+        },
+        {
+          "date": "2022-02",
+          "value": 145.2
+        },
+        {
+          "date": "2022-03",
+          "value": 147.2
+        },
+        {
+          "date": "2022-04",
+          "value": 147.2
+        },
+        {
+          "date": "2022-05",
+          "value": 147.8
+        },
+        {
+          "date": "2022-06",
+          "value": 147.8
+        },
+        {
+          "date": "2022-07",
+          "value": 148.1
+        },
+        {
+          "date": "2022-08",
+          "value": 148.1
+        },
+        {
+          "date": "2022-09",
+          "value": 148.1
+        },
+        {
+          "date": "2022-10",
+          "value": 147.5
+        },
+        {
+          "date": "2022-11",
+          "value": 147.5
+        },
+        {
+          "date": "2022-12",
+          "value": 147.1
+        },
+        {
+          "date": "2023-01",
+          "value": 147.1
+        },
+        {
+          "date": "2023-02",
+          "value": 146.4
+        },
+        {
+          "date": "2023-03",
+          "value": 147.2
+        },
+        {
+          "date": "2023-04",
+          "value": 145.7
+        },
+        {
+          "date": "2023-05",
+          "value": 145.7
+        },
+        {
+          "date": "2023-06",
+          "value": 145.2
+        },
+        {
+          "date": "2023-07",
+          "value": 145.2
+        },
+        {
+          "date": "2023-08",
+          "value": 145.2
+        },
+        {
+          "date": "2023-09",
+          "value": 145.2
+        },
+        {
+          "date": "2023-10",
+          "value": 144.9
+        },
+        {
+          "date": "2023-11",
+          "value": 144.4
+        },
+        {
+          "date": "2023-12",
+          "value": 144.4
+        },
+        {
+          "date": "2024-01",
+          "value": 144.4
+        },
+        {
+          "date": "2024-02",
+          "value": 144.4
+        },
+        {
+          "date": "2024-03",
+          "value": 144
+        },
+        {
+          "date": "2024-04",
+          "value": 144.6
+        },
+        {
+          "date": "2024-05",
+          "value": 143.4
+        },
+        {
+          "date": "2024-06",
+          "value": 143.4
+        },
+        {
+          "date": "2024-07",
+          "value": 143.5
+        },
+        {
+          "date": "2024-08",
+          "value": 143.5
+        },
+        {
+          "date": "2024-09",
+          "value": 143.5
+        },
+        {
+          "date": "2024-10",
+          "value": 142.9
+        },
+        {
+          "date": "2024-11",
+          "value": 142.5
+        },
+        {
+          "date": "2024-12",
+          "value": 142.5
+        },
+        {
+          "date": "2025-01",
+          "value": 142.5
+        },
+        {
+          "date": "2025-02",
+          "value": 141
+        },
+        {
+          "date": "2025-03",
+          "value": 140.5
+        },
+        {
+          "date": "2025-04",
+          "value": 140
+        },
+        {
+          "date": "2025-05",
+          "value": 140
+        },
+        {
+          "date": "2025-06",
+          "value": 139.2
+        },
+        {
+          "date": "2025-07",
+          "value": 139.2
+        },
+        {
+          "date": "2025-08",
+          "value": 139.2
+        },
+        {
+          "date": "2025-09",
+          "value": 139
+        },
+        {
+          "date": "2025-10",
+          "value": 138.9
+        },
+        {
+          "date": "2025-11",
+          "value": 137.8
+        },
+        {
+          "date": "2025-12",
+          "value": 137.8
+        },
+        {
+          "date": "2026-01",
+          "value": 137.9
+        },
+        {
+          "date": "2026-02",
+          "value": 137.6
+        },
+        {
+          "date": "2026-03",
+          "value": 136.5
+        },
+        {
+          "date": "2026-04",
+          "value": 137
+        },
+        {
+          "date": "2026-05",
+          "value": 136.6
+        },
+        {
+          "date": "2026-06",
+          "value": 136.6
+        },
+        {
+          "date": "2026-07",
+          "value": 136.9
+        },
+        {
+          "date": "2026-08",
+          "value": 136.9
+        },
+        {
+          "date": "2026-09",
+          "value": 136.3
+        },
+        {
+          "date": "2026-10",
+          "value": 136.3
+        }
+      ]
+    },
+    "windsor": {
+      "id": "statcan-nhpi-5yr-windsor",
+      "label": "5-Year New Housing Price Index — Windsor, Ontario (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Windsor, Ontario",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955517)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 138.9
+        },
+        {
+          "date": "2021-12",
+          "value": 139
+        },
+        {
+          "date": "2022-01",
+          "value": 139.5
+        },
+        {
+          "date": "2022-02",
+          "value": 140.4
+        },
+        {
+          "date": "2022-03",
+          "value": 143.5
+        },
+        {
+          "date": "2022-04",
+          "value": 144.3
+        },
+        {
+          "date": "2022-05",
+          "value": 146.7
+        },
+        {
+          "date": "2022-06",
+          "value": 148.7
+        },
+        {
+          "date": "2022-07",
+          "value": 148.7
+        },
+        {
+          "date": "2022-08",
+          "value": 148.7
+        },
+        {
+          "date": "2022-09",
+          "value": 147.8
+        },
+        {
+          "date": "2022-10",
+          "value": 147.8
+        },
+        {
+          "date": "2022-11",
+          "value": 147.8
+        },
+        {
+          "date": "2022-12",
+          "value": 147.8
+        },
+        {
+          "date": "2023-01",
+          "value": 147.8
+        },
+        {
+          "date": "2023-02",
+          "value": 147.3
+        },
+        {
+          "date": "2023-03",
+          "value": 146.8
+        },
+        {
+          "date": "2023-04",
+          "value": 146
+        },
+        {
+          "date": "2023-05",
+          "value": 146
+        },
+        {
+          "date": "2023-06",
+          "value": 145.6
+        },
+        {
+          "date": "2023-07",
+          "value": 145.6
+        },
+        {
+          "date": "2023-08",
+          "value": 145.9
+        },
+        {
+          "date": "2023-09",
+          "value": 145.9
+        },
+        {
+          "date": "2023-10",
+          "value": 145.9
+        },
+        {
+          "date": "2023-11",
+          "value": 145.9
+        },
+        {
+          "date": "2023-12",
+          "value": 145.9
+        },
+        {
+          "date": "2024-01",
+          "value": 145.9
+        },
+        {
+          "date": "2024-02",
+          "value": 145.9
+        },
+        {
+          "date": "2024-03",
+          "value": 145.9
+        },
+        {
+          "date": "2024-04",
+          "value": 145.9
+        },
+        {
+          "date": "2024-05",
+          "value": 145.9
+        },
+        {
+          "date": "2024-06",
+          "value": 145.9
+        },
+        {
+          "date": "2024-07",
+          "value": 145.9
+        },
+        {
+          "date": "2024-08",
+          "value": 145.9
+        },
+        {
+          "date": "2024-09",
+          "value": 145.9
+        },
+        {
+          "date": "2024-10",
+          "value": 145
+        },
+        {
+          "date": "2024-11",
+          "value": 145
+        },
+        {
+          "date": "2024-12",
+          "value": 145
+        },
+        {
+          "date": "2025-01",
+          "value": 145
+        },
+        {
+          "date": "2025-02",
+          "value": 145
+        },
+        {
+          "date": "2025-03",
+          "value": 145
+        },
+        {
+          "date": "2025-04",
+          "value": 145
+        },
+        {
+          "date": "2025-05",
+          "value": 145
+        },
+        {
+          "date": "2025-06",
+          "value": 145
+        },
+        {
+          "date": "2025-07",
+          "value": 145
+        },
+        {
+          "date": "2025-08",
+          "value": 145
+        },
+        {
+          "date": "2025-09",
+          "value": 144.7
+        },
+        {
+          "date": "2025-10",
+          "value": 144.7
+        },
+        {
+          "date": "2025-11",
+          "value": 144.5
+        },
+        {
+          "date": "2025-12",
+          "value": 144.5
+        },
+        {
+          "date": "2026-01",
+          "value": 144.5
+        },
+        {
+          "date": "2026-02",
+          "value": 144.5
+        },
+        {
+          "date": "2026-03",
+          "value": 144.5
+        },
+        {
+          "date": "2026-04",
+          "value": 144.5
+        },
+        {
+          "date": "2026-05",
+          "value": 144.5
+        },
+        {
+          "date": "2026-06",
+          "value": 144.5
+        },
+        {
+          "date": "2026-07",
+          "value": 144.5
+        },
+        {
+          "date": "2026-08",
+          "value": 144.5
+        },
+        {
+          "date": "2026-09",
+          "value": 144
+        },
+        {
+          "date": "2026-10",
+          "value": 144.2
+        }
+      ]
+    },
+    "winnipeg": {
+      "id": "statcan-nhpi-5yr-winnipeg",
+      "label": "5-Year New Housing Price Index — Winnipeg, Manitoba (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Winnipeg, Manitoba",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955529)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 129.7
+        },
+        {
+          "date": "2021-12",
+          "value": 133.3
+        },
+        {
+          "date": "2022-01",
+          "value": 135.2
+        },
+        {
+          "date": "2022-02",
+          "value": 136.5
+        },
+        {
+          "date": "2022-03",
+          "value": 141.1
+        },
+        {
+          "date": "2022-04",
+          "value": 142.4
+        },
+        {
+          "date": "2022-05",
+          "value": 143.6
+        },
+        {
+          "date": "2022-06",
+          "value": 143.6
+        },
+        {
+          "date": "2022-07",
+          "value": 143.6
+        },
+        {
+          "date": "2022-08",
+          "value": 143.6
+        },
+        {
+          "date": "2022-09",
+          "value": 143.6
+        },
+        {
+          "date": "2022-10",
+          "value": 142.6
+        },
+        {
+          "date": "2022-11",
+          "value": 142.6
+        },
+        {
+          "date": "2022-12",
+          "value": 142.2
+        },
+        {
+          "date": "2023-01",
+          "value": 140.4
+        },
+        {
+          "date": "2023-02",
+          "value": 140.6
+        },
+        {
+          "date": "2023-03",
+          "value": 140
+        },
+        {
+          "date": "2023-04",
+          "value": 141.5
+        },
+        {
+          "date": "2023-05",
+          "value": 141.5
+        },
+        {
+          "date": "2023-06",
+          "value": 141.4
+        },
+        {
+          "date": "2023-07",
+          "value": 141.4
+        },
+        {
+          "date": "2023-08",
+          "value": 141.5
+        },
+        {
+          "date": "2023-09",
+          "value": 141.5
+        },
+        {
+          "date": "2023-10",
+          "value": 141.5
+        },
+        {
+          "date": "2023-11",
+          "value": 140.8
+        },
+        {
+          "date": "2023-12",
+          "value": 140.9
+        },
+        {
+          "date": "2024-01",
+          "value": 141
+        },
+        {
+          "date": "2024-02",
+          "value": 139.8
+        },
+        {
+          "date": "2024-03",
+          "value": 139.9
+        },
+        {
+          "date": "2024-04",
+          "value": 139.3
+        },
+        {
+          "date": "2024-05",
+          "value": 139.4
+        },
+        {
+          "date": "2024-06",
+          "value": 139.5
+        },
+        {
+          "date": "2024-07",
+          "value": 139.4
+        },
+        {
+          "date": "2024-08",
+          "value": 139.4
+        },
+        {
+          "date": "2024-09",
+          "value": 139.7
+        },
+        {
+          "date": "2024-10",
+          "value": 140.2
+        },
+        {
+          "date": "2024-11",
+          "value": 140.2
+        },
+        {
+          "date": "2024-12",
+          "value": 140.5
+        },
+        {
+          "date": "2025-01",
+          "value": 141
+        },
+        {
+          "date": "2025-02",
+          "value": 141
+        },
+        {
+          "date": "2025-03",
+          "value": 142.5
+        },
+        {
+          "date": "2025-04",
+          "value": 142.5
+        },
+        {
+          "date": "2025-05",
+          "value": 144.1
+        },
+        {
+          "date": "2025-06",
+          "value": 144.5
+        },
+        {
+          "date": "2025-07",
+          "value": 144.5
+        },
+        {
+          "date": "2025-08",
+          "value": 145
+        },
+        {
+          "date": "2025-09",
+          "value": 145.5
+        },
+        {
+          "date": "2025-10",
+          "value": 144.5
+        },
+        {
+          "date": "2025-11",
+          "value": 145
+        },
+        {
+          "date": "2025-12",
+          "value": 145.4
+        },
+        {
+          "date": "2026-01",
+          "value": 145.4
+        },
+        {
+          "date": "2026-02",
+          "value": 145.5
+        },
+        {
+          "date": "2026-03",
+          "value": 146.1
+        },
+        {
+          "date": "2026-04",
+          "value": 147.8
+        },
+        {
+          "date": "2026-05",
+          "value": 147.9
+        },
+        {
+          "date": "2026-06",
+          "value": 148
+        },
+        {
+          "date": "2026-07",
+          "value": 148.3
+        },
+        {
+          "date": "2026-08",
+          "value": 148.6
+        },
+        {
+          "date": "2026-09",
+          "value": 148.6
+        },
+        {
+          "date": "2026-10",
+          "value": 148.9
+        }
+      ]
+    },
+    "regina": {
+      "id": "statcan-nhpi-5yr-regina",
+      "label": "5-Year New Housing Price Index — Regina, Saskatchewan (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Regina, Saskatchewan",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955535)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 99.3
+        },
+        {
+          "date": "2021-12",
+          "value": 99.3
+        },
+        {
+          "date": "2022-01",
+          "value": 100
+        },
+        {
+          "date": "2022-02",
+          "value": 100.1
+        },
+        {
+          "date": "2022-03",
+          "value": 101.3
+        },
+        {
+          "date": "2022-04",
+          "value": 103
+        },
+        {
+          "date": "2022-05",
+          "value": 103
+        },
+        {
+          "date": "2022-06",
+          "value": 103.1
+        },
+        {
+          "date": "2022-07",
+          "value": 103.1
+        },
+        {
+          "date": "2022-08",
+          "value": 103.1
+        },
+        {
+          "date": "2022-09",
+          "value": 102.9
+        },
+        {
+          "date": "2022-10",
+          "value": 102.5
+        },
+        {
+          "date": "2022-11",
+          "value": 102.5
+        },
+        {
+          "date": "2022-12",
+          "value": 102.1
+        },
+        {
+          "date": "2023-01",
+          "value": 102.1
+        },
+        {
+          "date": "2023-02",
+          "value": 101.9
+        },
+        {
+          "date": "2023-03",
+          "value": 101.9
+        },
+        {
+          "date": "2023-04",
+          "value": 102.9
+        },
+        {
+          "date": "2023-05",
+          "value": 102.9
+        },
+        {
+          "date": "2023-06",
+          "value": 102.9
+        },
+        {
+          "date": "2023-07",
+          "value": 102.4
+        },
+        {
+          "date": "2023-08",
+          "value": 102.3
+        },
+        {
+          "date": "2023-09",
+          "value": 102.3
+        },
+        {
+          "date": "2023-10",
+          "value": 102.3
+        },
+        {
+          "date": "2023-11",
+          "value": 102
+        },
+        {
+          "date": "2023-12",
+          "value": 101.1
+        },
+        {
+          "date": "2024-01",
+          "value": 101.1
+        },
+        {
+          "date": "2024-02",
+          "value": 101.1
+        },
+        {
+          "date": "2024-03",
+          "value": 101.5
+        },
+        {
+          "date": "2024-04",
+          "value": 101.2
+        },
+        {
+          "date": "2024-05",
+          "value": 101.1
+        },
+        {
+          "date": "2024-06",
+          "value": 101.1
+        },
+        {
+          "date": "2024-07",
+          "value": 101.9
+        },
+        {
+          "date": "2024-08",
+          "value": 102.2
+        },
+        {
+          "date": "2024-09",
+          "value": 102.2
+        },
+        {
+          "date": "2024-10",
+          "value": 102.2
+        },
+        {
+          "date": "2024-11",
+          "value": 102.2
+        },
+        {
+          "date": "2024-12",
+          "value": 102.2
+        },
+        {
+          "date": "2025-01",
+          "value": 102.2
+        },
+        {
+          "date": "2025-02",
+          "value": 102.2
+        },
+        {
+          "date": "2025-03",
+          "value": 102.2
+        },
+        {
+          "date": "2025-04",
+          "value": 103.5
+        },
+        {
+          "date": "2025-05",
+          "value": 105.1
+        },
+        {
+          "date": "2025-06",
+          "value": 105.4
+        },
+        {
+          "date": "2025-07",
+          "value": 105.4
+        },
+        {
+          "date": "2025-08",
+          "value": 105.8
+        },
+        {
+          "date": "2025-09",
+          "value": 105.8
+        },
+        {
+          "date": "2025-10",
+          "value": 106.1
+        },
+        {
+          "date": "2025-11",
+          "value": 107.1
+        },
+        {
+          "date": "2025-12",
+          "value": 107
+        },
+        {
+          "date": "2026-01",
+          "value": 106.9
+        },
+        {
+          "date": "2026-02",
+          "value": 107.1
+        },
+        {
+          "date": "2026-03",
+          "value": 108.2
+        },
+        {
+          "date": "2026-04",
+          "value": 108.2
+        },
+        {
+          "date": "2026-05",
+          "value": 108.2
+        },
+        {
+          "date": "2026-06",
+          "value": 108.2
+        },
+        {
+          "date": "2026-07",
+          "value": 108.1
+        },
+        {
+          "date": "2026-08",
+          "value": 108
+        },
+        {
+          "date": "2026-09",
+          "value": 107.4
+        },
+        {
+          "date": "2026-10",
+          "value": 107.2
+        }
+      ]
+    },
+    "saskatoon": {
+      "id": "statcan-nhpi-5yr-saskatoon",
+      "label": "5-Year New Housing Price Index — Saskatoon, Saskatchewan (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Saskatoon, Saskatchewan",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955538)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 105
+        },
+        {
+          "date": "2021-12",
+          "value": 105.8
+        },
+        {
+          "date": "2022-01",
+          "value": 106.1
+        },
+        {
+          "date": "2022-02",
+          "value": 106.5
+        },
+        {
+          "date": "2022-03",
+          "value": 107.1
+        },
+        {
+          "date": "2022-04",
+          "value": 107.3
+        },
+        {
+          "date": "2022-05",
+          "value": 107.6
+        },
+        {
+          "date": "2022-06",
+          "value": 108.1
+        },
+        {
+          "date": "2022-07",
+          "value": 108
+        },
+        {
+          "date": "2022-08",
+          "value": 109
+        },
+        {
+          "date": "2022-09",
+          "value": 109.3
+        },
+        {
+          "date": "2022-10",
+          "value": 109.5
+        },
+        {
+          "date": "2022-11",
+          "value": 108.9
+        },
+        {
+          "date": "2022-12",
+          "value": 108.6
+        },
+        {
+          "date": "2023-01",
+          "value": 108.6
+        },
+        {
+          "date": "2023-02",
+          "value": 107.7
+        },
+        {
+          "date": "2023-03",
+          "value": 107.7
+        },
+        {
+          "date": "2023-04",
+          "value": 108
+        },
+        {
+          "date": "2023-05",
+          "value": 107.7
+        },
+        {
+          "date": "2023-06",
+          "value": 106.2
+        },
+        {
+          "date": "2023-07",
+          "value": 106.5
+        },
+        {
+          "date": "2023-08",
+          "value": 106.2
+        },
+        {
+          "date": "2023-09",
+          "value": 106.1
+        },
+        {
+          "date": "2023-10",
+          "value": 105.9
+        },
+        {
+          "date": "2023-11",
+          "value": 105.2
+        },
+        {
+          "date": "2023-12",
+          "value": 105.4
+        },
+        {
+          "date": "2024-01",
+          "value": 105.4
+        },
+        {
+          "date": "2024-02",
+          "value": 105.4
+        },
+        {
+          "date": "2024-03",
+          "value": 105.6
+        },
+        {
+          "date": "2024-04",
+          "value": 105.3
+        },
+        {
+          "date": "2024-05",
+          "value": 106.3
+        },
+        {
+          "date": "2024-06",
+          "value": 107.1
+        },
+        {
+          "date": "2024-07",
+          "value": 107.3
+        },
+        {
+          "date": "2024-08",
+          "value": 107.4
+        },
+        {
+          "date": "2024-09",
+          "value": 107.8
+        },
+        {
+          "date": "2024-10",
+          "value": 107.8
+        },
+        {
+          "date": "2024-11",
+          "value": 108
+        },
+        {
+          "date": "2024-12",
+          "value": 108.1
+        },
+        {
+          "date": "2025-01",
+          "value": 108.8
+        },
+        {
+          "date": "2025-02",
+          "value": 110.4
+        },
+        {
+          "date": "2025-03",
+          "value": 109.8
+        },
+        {
+          "date": "2025-04",
+          "value": 110.1
+        },
+        {
+          "date": "2025-05",
+          "value": 111.1
+        },
+        {
+          "date": "2025-06",
+          "value": 111.1
+        },
+        {
+          "date": "2025-07",
+          "value": 111.1
+        },
+        {
+          "date": "2025-08",
+          "value": 112
+        },
+        {
+          "date": "2025-09",
+          "value": 111.8
+        },
+        {
+          "date": "2025-10",
+          "value": 111.7
+        },
+        {
+          "date": "2025-11",
+          "value": 112
+        },
+        {
+          "date": "2025-12",
+          "value": 112
+        },
+        {
+          "date": "2026-01",
+          "value": 111.9
+        },
+        {
+          "date": "2026-02",
+          "value": 112.9
+        },
+        {
+          "date": "2026-03",
+          "value": 112.9
+        },
+        {
+          "date": "2026-04",
+          "value": 113.9
+        },
+        {
+          "date": "2026-05",
+          "value": 113.9
+        },
+        {
+          "date": "2026-06",
+          "value": 113.9
+        },
+        {
+          "date": "2026-07",
+          "value": 113.8
+        },
+        {
+          "date": "2026-08",
+          "value": 113.7
+        },
+        {
+          "date": "2026-09",
+          "value": 113
+        },
+        {
+          "date": "2026-10",
+          "value": 112.9
+        }
+      ]
+    },
+    "calgary": {
+      "id": "statcan-nhpi-5yr-calgary",
+      "label": "5-Year New Housing Price Index — Calgary, Alberta (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Calgary, Alberta",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955544)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 109.7
+        },
+        {
+          "date": "2021-12",
+          "value": 110.2
+        },
+        {
+          "date": "2022-01",
+          "value": 112.5
+        },
+        {
+          "date": "2022-02",
+          "value": 116.8
+        },
+        {
+          "date": "2022-03",
+          "value": 121.6
+        },
+        {
+          "date": "2022-04",
+          "value": 123.5
+        },
+        {
+          "date": "2022-05",
+          "value": 125.2
+        },
+        {
+          "date": "2022-06",
+          "value": 125.3
+        },
+        {
+          "date": "2022-07",
+          "value": 124.9
+        },
+        {
+          "date": "2022-08",
+          "value": 125.2
+        },
+        {
+          "date": "2022-09",
+          "value": 124.6
+        },
+        {
+          "date": "2022-10",
+          "value": 124.6
+        },
+        {
+          "date": "2022-11",
+          "value": 124.6
+        },
+        {
+          "date": "2022-12",
+          "value": 124.7
+        },
+        {
+          "date": "2023-01",
+          "value": 124.8
+        },
+        {
+          "date": "2023-02",
+          "value": 124.8
+        },
+        {
+          "date": "2023-03",
+          "value": 124.9
+        },
+        {
+          "date": "2023-04",
+          "value": 124.8
+        },
+        {
+          "date": "2023-05",
+          "value": 125.8
+        },
+        {
+          "date": "2023-06",
+          "value": 126.6
+        },
+        {
+          "date": "2023-07",
+          "value": 126.9
+        },
+        {
+          "date": "2023-08",
+          "value": 127.7
+        },
+        {
+          "date": "2023-09",
+          "value": 127.8
+        },
+        {
+          "date": "2023-10",
+          "value": 127.8
+        },
+        {
+          "date": "2023-11",
+          "value": 127.6
+        },
+        {
+          "date": "2023-12",
+          "value": 128.1
+        },
+        {
+          "date": "2024-01",
+          "value": 127.9
+        },
+        {
+          "date": "2024-02",
+          "value": 128
+        },
+        {
+          "date": "2024-03",
+          "value": 128.6
+        },
+        {
+          "date": "2024-04",
+          "value": 129.7
+        },
+        {
+          "date": "2024-05",
+          "value": 131.4
+        },
+        {
+          "date": "2024-06",
+          "value": 132.4
+        },
+        {
+          "date": "2024-07",
+          "value": 133.5
+        },
+        {
+          "date": "2024-08",
+          "value": 132.9
+        },
+        {
+          "date": "2024-09",
+          "value": 133.3
+        },
+        {
+          "date": "2024-10",
+          "value": 133.5
+        },
+        {
+          "date": "2024-11",
+          "value": 133.7
+        },
+        {
+          "date": "2024-12",
+          "value": 133.1
+        },
+        {
+          "date": "2025-01",
+          "value": 133.4
+        },
+        {
+          "date": "2025-02",
+          "value": 133.8
+        },
+        {
+          "date": "2025-03",
+          "value": 133.4
+        },
+        {
+          "date": "2025-04",
+          "value": 131.9
+        },
+        {
+          "date": "2025-05",
+          "value": 132.1
+        },
+        {
+          "date": "2025-06",
+          "value": 131.1
+        },
+        {
+          "date": "2025-07",
+          "value": 131.3
+        },
+        {
+          "date": "2025-08",
+          "value": 129.9
+        },
+        {
+          "date": "2025-09",
+          "value": 129.7
+        },
+        {
+          "date": "2025-10",
+          "value": 129.5
+        },
+        {
+          "date": "2025-11",
+          "value": 130.2
+        },
+        {
+          "date": "2025-12",
+          "value": 130.3
+        },
+        {
+          "date": "2026-01",
+          "value": 129.7
+        },
+        {
+          "date": "2026-02",
+          "value": 131.4
+        },
+        {
+          "date": "2026-03",
+          "value": 132.3
+        },
+        {
+          "date": "2026-04",
+          "value": 130.4
+        },
+        {
+          "date": "2026-05",
+          "value": 129.4
+        },
+        {
+          "date": "2026-06",
+          "value": 129.9
+        },
+        {
+          "date": "2026-07",
+          "value": 129.8
+        },
+        {
+          "date": "2026-08",
+          "value": 130
+        },
+        {
+          "date": "2026-09",
+          "value": 129.7
+        },
+        {
+          "date": "2026-10",
+          "value": 129.4
+        }
+      ]
+    },
+    "edmonton": {
+      "id": "statcan-nhpi-5yr-edmonton",
+      "label": "5-Year New Housing Price Index — Edmonton, Alberta (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Edmonton, Alberta",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955547)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 103
+        },
+        {
+          "date": "2021-12",
+          "value": 103.3
+        },
+        {
+          "date": "2022-01",
+          "value": 104.5
+        },
+        {
+          "date": "2022-02",
+          "value": 107.3
+        },
+        {
+          "date": "2022-03",
+          "value": 108.9
+        },
+        {
+          "date": "2022-04",
+          "value": 109.4
+        },
+        {
+          "date": "2022-05",
+          "value": 110.7
+        },
+        {
+          "date": "2022-06",
+          "value": 110.8
+        },
+        {
+          "date": "2022-07",
+          "value": 110.5
+        },
+        {
+          "date": "2022-08",
+          "value": 110.6
+        },
+        {
+          "date": "2022-09",
+          "value": 110.8
+        },
+        {
+          "date": "2022-10",
+          "value": 110.1
+        },
+        {
+          "date": "2022-11",
+          "value": 109.7
+        },
+        {
+          "date": "2022-12",
+          "value": 109.5
+        },
+        {
+          "date": "2023-01",
+          "value": 109
+        },
+        {
+          "date": "2023-02",
+          "value": 108.3
+        },
+        {
+          "date": "2023-03",
+          "value": 108.6
+        },
+        {
+          "date": "2023-04",
+          "value": 108.5
+        },
+        {
+          "date": "2023-05",
+          "value": 108.2
+        },
+        {
+          "date": "2023-06",
+          "value": 107.1
+        },
+        {
+          "date": "2023-07",
+          "value": 107.3
+        },
+        {
+          "date": "2023-08",
+          "value": 107.3
+        },
+        {
+          "date": "2023-09",
+          "value": 106.6
+        },
+        {
+          "date": "2023-10",
+          "value": 106.8
+        },
+        {
+          "date": "2023-11",
+          "value": 106.3
+        },
+        {
+          "date": "2023-12",
+          "value": 106.2
+        },
+        {
+          "date": "2024-01",
+          "value": 107
+        },
+        {
+          "date": "2024-02",
+          "value": 107.3
+        },
+        {
+          "date": "2024-03",
+          "value": 107.4
+        },
+        {
+          "date": "2024-04",
+          "value": 108.6
+        },
+        {
+          "date": "2024-05",
+          "value": 108.5
+        },
+        {
+          "date": "2024-06",
+          "value": 108.5
+        },
+        {
+          "date": "2024-07",
+          "value": 109.4
+        },
+        {
+          "date": "2024-08",
+          "value": 109.5
+        },
+        {
+          "date": "2024-09",
+          "value": 109.3
+        },
+        {
+          "date": "2024-10",
+          "value": 109.4
+        },
+        {
+          "date": "2024-11",
+          "value": 109.4
+        },
+        {
+          "date": "2024-12",
+          "value": 109.6
+        },
+        {
+          "date": "2025-01",
+          "value": 109.4
+        },
+        {
+          "date": "2025-02",
+          "value": 108.6
+        },
+        {
+          "date": "2025-03",
+          "value": 108.6
+        },
+        {
+          "date": "2025-04",
+          "value": 107.9
+        },
+        {
+          "date": "2025-05",
+          "value": 107.5
+        },
+        {
+          "date": "2025-06",
+          "value": 107.3
+        },
+        {
+          "date": "2025-07",
+          "value": 107
+        },
+        {
+          "date": "2025-08",
+          "value": 106.9
+        },
+        {
+          "date": "2025-09",
+          "value": 106.6
+        },
+        {
+          "date": "2025-10",
+          "value": 105.6
+        },
+        {
+          "date": "2025-11",
+          "value": 105.6
+        },
+        {
+          "date": "2025-12",
+          "value": 105
+        },
+        {
+          "date": "2026-01",
+          "value": 104.7
+        },
+        {
+          "date": "2026-02",
+          "value": 105.8
+        },
+        {
+          "date": "2026-03",
+          "value": 106.1
+        },
+        {
+          "date": "2026-04",
+          "value": 106
+        },
+        {
+          "date": "2026-05",
+          "value": 106.1
+        },
+        {
+          "date": "2026-06",
+          "value": 106
+        },
+        {
+          "date": "2026-07",
+          "value": 106
+        },
+        {
+          "date": "2026-08",
+          "value": 105.5
+        },
+        {
+          "date": "2026-09",
+          "value": 105.7
+        },
+        {
+          "date": "2026-10",
+          "value": 105
+        }
+      ]
+    },
+    "vancouver": {
+      "id": "statcan-nhpi-5yr-vancouver",
+      "label": "5-Year New Housing Price Index — Vancouver, British Columbia (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Vancouver, British Columbia",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955556)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 124.7
+        },
+        {
+          "date": "2021-12",
+          "value": 124.8
+        },
+        {
+          "date": "2022-01",
+          "value": 127.1
+        },
+        {
+          "date": "2022-02",
+          "value": 128
+        },
+        {
+          "date": "2022-03",
+          "value": 128.3
+        },
+        {
+          "date": "2022-04",
+          "value": 128.6
+        },
+        {
+          "date": "2022-05",
+          "value": 128.6
+        },
+        {
+          "date": "2022-06",
+          "value": 128.7
+        },
+        {
+          "date": "2022-07",
+          "value": 129.4
+        },
+        {
+          "date": "2022-08",
+          "value": 129.4
+        },
+        {
+          "date": "2022-09",
+          "value": 129.4
+        },
+        {
+          "date": "2022-10",
+          "value": 128.4
+        },
+        {
+          "date": "2022-11",
+          "value": 128.2
+        },
+        {
+          "date": "2022-12",
+          "value": 128.2
+        },
+        {
+          "date": "2023-01",
+          "value": 127.7
+        },
+        {
+          "date": "2023-02",
+          "value": 127.6
+        },
+        {
+          "date": "2023-03",
+          "value": 127.6
+        },
+        {
+          "date": "2023-04",
+          "value": 127.6
+        },
+        {
+          "date": "2023-05",
+          "value": 127.8
+        },
+        {
+          "date": "2023-06",
+          "value": 128.5
+        },
+        {
+          "date": "2023-07",
+          "value": 128.4
+        },
+        {
+          "date": "2023-08",
+          "value": 129.1
+        },
+        {
+          "date": "2023-09",
+          "value": 128.6
+        },
+        {
+          "date": "2023-10",
+          "value": 128.6
+        },
+        {
+          "date": "2023-11",
+          "value": 128.6
+        },
+        {
+          "date": "2023-12",
+          "value": 128.7
+        },
+        {
+          "date": "2024-01",
+          "value": 128.3
+        },
+        {
+          "date": "2024-02",
+          "value": 128.5
+        },
+        {
+          "date": "2024-03",
+          "value": 128.5
+        },
+        {
+          "date": "2024-04",
+          "value": 129.2
+        },
+        {
+          "date": "2024-05",
+          "value": 129.2
+        },
+        {
+          "date": "2024-06",
+          "value": 128.4
+        },
+        {
+          "date": "2024-07",
+          "value": 128.8
+        },
+        {
+          "date": "2024-08",
+          "value": 128.9
+        },
+        {
+          "date": "2024-09",
+          "value": 128.6
+        },
+        {
+          "date": "2024-10",
+          "value": 127.8
+        },
+        {
+          "date": "2024-11",
+          "value": 127.8
+        },
+        {
+          "date": "2024-12",
+          "value": 127.8
+        },
+        {
+          "date": "2025-01",
+          "value": 128
+        },
+        {
+          "date": "2025-02",
+          "value": 127.9
+        },
+        {
+          "date": "2025-03",
+          "value": 127.8
+        },
+        {
+          "date": "2025-04",
+          "value": 127.6
+        },
+        {
+          "date": "2025-05",
+          "value": 127.1
+        },
+        {
+          "date": "2025-06",
+          "value": 126.8
+        },
+        {
+          "date": "2025-07",
+          "value": 126.8
+        },
+        {
+          "date": "2025-08",
+          "value": 125.8
+        },
+        {
+          "date": "2025-09",
+          "value": 126.1
+        },
+        {
+          "date": "2025-10",
+          "value": 125.9
+        },
+        {
+          "date": "2025-11",
+          "value": 125.7
+        },
+        {
+          "date": "2025-12",
+          "value": 125.4
+        },
+        {
+          "date": "2026-01",
+          "value": 125
+        },
+        {
+          "date": "2026-02",
+          "value": 125
+        },
+        {
+          "date": "2026-03",
+          "value": 124.6
+        },
+        {
+          "date": "2026-04",
+          "value": 124.5
+        },
+        {
+          "date": "2026-05",
+          "value": 123.4
+        },
+        {
+          "date": "2026-06",
+          "value": 122.7
+        },
+        {
+          "date": "2026-07",
+          "value": 122.5
+        },
+        {
+          "date": "2026-08",
+          "value": 122.6
+        },
+        {
+          "date": "2026-09",
+          "value": 123.4
+        },
+        {
+          "date": "2026-10",
+          "value": 122.8
+        }
+      ]
+    },
+    "victoria": {
+      "id": "statcan-nhpi-5yr-victoria",
+      "label": "5-Year New Housing Price Index — Victoria, British Columbia (Dec 2016 = 100)",
+      "unit": "index",
+      "geography": "Victoria, British Columbia",
+      "asOfDate": "2026-10",
+      "sourceName": "Statistics Canada (Table 18-10-0205-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=1810020501",
+      "seriesCodeOrTable": "Table 18-10-0205-01 (v111955559)",
+      "retrievalMethod": "verified_manual_import",
+      "points": [
+        {
+          "date": "2021-11",
+          "value": 120.1
+        },
+        {
+          "date": "2021-12",
+          "value": 120.5
+        },
+        {
+          "date": "2022-01",
+          "value": 121.7
+        },
+        {
+          "date": "2022-02",
+          "value": 122.2
+        },
+        {
+          "date": "2022-03",
+          "value": 125.3
+        },
+        {
+          "date": "2022-04",
+          "value": 125.3
+        },
+        {
+          "date": "2022-05",
+          "value": 125.3
+        },
+        {
+          "date": "2022-06",
+          "value": 125.3
+        },
+        {
+          "date": "2022-07",
+          "value": 125.3
+        },
+        {
+          "date": "2022-08",
+          "value": 125.3
+        },
+        {
+          "date": "2022-09",
+          "value": 125.3
+        },
+        {
+          "date": "2022-10",
+          "value": 125
+        },
+        {
+          "date": "2022-11",
+          "value": 125
+        },
+        {
+          "date": "2022-12",
+          "value": 125
+        },
+        {
+          "date": "2023-01",
+          "value": 123.6
+        },
+        {
+          "date": "2023-02",
+          "value": 122.5
+        },
+        {
+          "date": "2023-03",
+          "value": 121.9
+        },
+        {
+          "date": "2023-04",
+          "value": 121.9
+        },
+        {
+          "date": "2023-05",
+          "value": 121.9
+        },
+        {
+          "date": "2023-06",
+          "value": 121.7
+        },
+        {
+          "date": "2023-07",
+          "value": 120.7
+        },
+        {
+          "date": "2023-08",
+          "value": 120.7
+        },
+        {
+          "date": "2023-09",
+          "value": 120.7
+        },
+        {
+          "date": "2023-10",
+          "value": 120.7
+        },
+        {
+          "date": "2023-11",
+          "value": 119.7
+        },
+        {
+          "date": "2023-12",
+          "value": 119.7
+        },
+        {
+          "date": "2024-01",
+          "value": 119.7
+        },
+        {
+          "date": "2024-02",
+          "value": 119.7
+        },
+        {
+          "date": "2024-03",
+          "value": 120.3
+        },
+        {
+          "date": "2024-04",
+          "value": 120.3
+        },
+        {
+          "date": "2024-05",
+          "value": 121
+        },
+        {
+          "date": "2024-06",
+          "value": 119.4
+        },
+        {
+          "date": "2024-07",
+          "value": 119.4
+        },
+        {
+          "date": "2024-08",
+          "value": 119.4
+        },
+        {
+          "date": "2024-09",
+          "value": 119.4
+        },
+        {
+          "date": "2024-10",
+          "value": 119.3
+        },
+        {
+          "date": "2024-11",
+          "value": 119.2
+        },
+        {
+          "date": "2024-12",
+          "value": 119.1
+        },
+        {
+          "date": "2025-01",
+          "value": 119.1
+        },
+        {
+          "date": "2025-02",
+          "value": 120.8
+        },
+        {
+          "date": "2025-03",
+          "value": 121.8
+        },
+        {
+          "date": "2025-04",
+          "value": 121.5
+        },
+        {
+          "date": "2025-05",
+          "value": 121.5
+        },
+        {
+          "date": "2025-06",
+          "value": 122.4
+        },
+        {
+          "date": "2025-07",
+          "value": 122.4
+        },
+        {
+          "date": "2025-08",
+          "value": 122.3
+        },
+        {
+          "date": "2025-09",
+          "value": 122.3
+        },
+        {
+          "date": "2025-10",
+          "value": 121.6
+        },
+        {
+          "date": "2025-11",
+          "value": 122.1
+        },
+        {
+          "date": "2025-12",
+          "value": 122
+        },
+        {
+          "date": "2026-01",
+          "value": 121.9
+        },
+        {
+          "date": "2026-02",
+          "value": 121.8
+        },
+        {
+          "date": "2026-03",
+          "value": 121.4
+        },
+        {
+          "date": "2026-04",
+          "value": 120.7
+        },
+        {
+          "date": "2026-05",
+          "value": 121.1
+        },
+        {
+          "date": "2026-06",
+          "value": 122
+        },
+        {
+          "date": "2026-07",
+          "value": 121.6
+        },
+        {
+          "date": "2026-08",
+          "value": 119.9
+        },
+        {
+          "date": "2026-09",
+          "value": 119.2
+        },
+        {
+          "date": "2026-10",
+          "value": 118.6
+        }
+      ]
+    }
+  },
+  "cmhcRents2Bed": {
+    "st-johns": {
+      "id": "cmhc-rent-2bed-st-johns",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — St. John's, Newfoundland and Labrador",
+      "value": 1425,
+      "unit": "CAD",
+      "geography": "St. John's, Newfoundland and Labrador",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824170)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "charlottetown": {
+      "id": "cmhc-rent-2bed-charlottetown",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Charlottetown, Prince Edward Island",
+      "value": 1354,
+      "unit": "CAD",
+      "geography": "Charlottetown, Prince Edward Island",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824184)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "halifax": {
+      "id": "cmhc-rent-2bed-halifax",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Halifax, Nova Scotia",
+      "value": 1926,
+      "unit": "CAD",
+      "geography": "Halifax, Nova Scotia",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824157)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "montreal": {
+      "id": "cmhc-rent-2bed-montreal",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Montréal, Quebec",
+      "value": 1391,
+      "unit": "CAD",
+      "geography": "Montréal, Quebec",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824161)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "quebec-city": {
+      "id": "cmhc-rent-2bed-quebec-city",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Québec, Quebec",
+      "value": 1312,
+      "unit": "CAD",
+      "geography": "Québec, Quebec",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824167)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "barrie": {
+      "id": "cmhc-rent-2bed-barrie",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Barrie, Ontario",
+      "value": 1888,
+      "unit": "CAD",
+      "geography": "Barrie, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824181)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "guelph": {
+      "id": "cmhc-rent-2bed-guelph",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Guelph, Ontario",
+      "value": 1871,
+      "unit": "CAD",
+      "geography": "Guelph, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824192)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "hamilton": {
+      "id": "cmhc-rent-2bed-hamilton",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Hamilton, Ontario",
+      "value": 1684,
+      "unit": "CAD",
+      "geography": "Hamilton, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824158)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "kitchener-waterloo": {
+      "id": "cmhc-rent-2bed-kitchener-waterloo",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Kitchener-Cambridge-Waterloo, Ontario",
+      "value": 1862,
+      "unit": "CAD",
+      "geography": "Kitchener-Cambridge-Waterloo, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824159)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "london": {
+      "id": "cmhc-rent-2bed-london",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — London, Ontario",
+      "value": 1736,
+      "unit": "CAD",
+      "geography": "London, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824160)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "oshawa": {
+      "id": "cmhc-rent-2bed-oshawa",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Oshawa, Ontario",
+      "value": 1809,
+      "unit": "CAD",
+      "geography": "Oshawa, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824163)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "ottawa": {
+      "id": "cmhc-rent-2bed-ottawa",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Ottawa-Gatineau, Ontario part, Ontario/Quebec",
+      "value": 2040,
+      "unit": "CAD",
+      "geography": "Ottawa-Gatineau, Ontario part, Ontario/Quebec",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824166)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "st-catharines-niagara": {
+      "id": "cmhc-rent-2bed-st-catharines-niagara",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — St. Catharines-Niagara, Ontario",
+      "value": 1603,
+      "unit": "CAD",
+      "geography": "St. Catharines-Niagara, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824162)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "toronto": {
+      "id": "cmhc-rent-2bed-toronto",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Toronto, Ontario",
+      "value": 2046,
+      "unit": "CAD",
+      "geography": "Toronto, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824175)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "windsor": {
+      "id": "cmhc-rent-2bed-windsor",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Windsor, Ontario",
+      "value": 1500,
+      "unit": "CAD",
+      "geography": "Windsor, Ontario",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824179)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "winnipeg": {
+      "id": "cmhc-rent-2bed-winnipeg",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Winnipeg, Manitoba",
+      "value": 1600,
+      "unit": "CAD",
+      "geography": "Winnipeg, Manitoba",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824180)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "regina": {
+      "id": "cmhc-rent-2bed-regina",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Regina, Saskatchewan",
+      "value": 1496,
+      "unit": "CAD",
+      "geography": "Regina, Saskatchewan",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824168)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "saskatoon": {
+      "id": "cmhc-rent-2bed-saskatoon",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Saskatoon, Saskatchewan",
+      "value": 1584,
+      "unit": "CAD",
+      "geography": "Saskatoon, Saskatchewan",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824171)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "calgary": {
+      "id": "cmhc-rent-2bed-calgary",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Calgary, Alberta",
+      "value": 1913,
+      "unit": "CAD",
+      "geography": "Calgary, Alberta",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824154)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "edmonton": {
+      "id": "cmhc-rent-2bed-edmonton",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Edmonton, Alberta",
+      "value": 1641,
+      "unit": "CAD",
+      "geography": "Edmonton, Alberta",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824156)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "vancouver": {
+      "id": "cmhc-rent-2bed-vancouver",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Vancouver, British Columbia",
+      "value": 2419,
+      "unit": "CAD",
+      "geography": "Vancouver, British Columbia",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824177)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "victoria": {
+      "id": "cmhc-rent-2bed-victoria",
+      "label": "CMHC Average 2-Bedroom Apartment Rent — Victoria, British Columbia",
+      "value": 2159,
+      "unit": "CAD",
+      "geography": "Victoria, British Columbia",
+      "asOfDate": "2026-01",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0133-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410013301",
+      "seriesCodeOrTable": "Table 34-10-0133-01 (v3824178)",
+      "retrievalMethod": "verified_manual_import"
+    }
+  },
+  "cmhcHousingStarts": {
+    "CA": {
+      "id": "cmhc-starts-ca",
+      "label": "CMHC Housing Starts (SAAR) — Canada",
+      "value": 258438,
+      "unit": "count",
+      "geography": "Canada",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300157)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "NL": {
+      "id": "cmhc-starts-nl",
+      "label": "CMHC Housing Starts (SAAR) — Newfoundland and Labrador",
+      "value": 1874,
+      "unit": "count",
+      "geography": "Newfoundland and Labrador",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300159)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "PE": {
+      "id": "cmhc-starts-pe",
+      "label": "CMHC Housing Starts (SAAR) — Prince Edward Island",
+      "value": 1372,
+      "unit": "count",
+      "geography": "Prince Edward Island",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300160)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "NS": {
+      "id": "cmhc-starts-ns",
+      "label": "CMHC Housing Starts (SAAR) — Nova Scotia",
+      "value": 6213,
+      "unit": "count",
+      "geography": "Nova Scotia",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300161)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "NB": {
+      "id": "cmhc-starts-nb",
+      "label": "CMHC Housing Starts (SAAR) — New Brunswick",
+      "value": 10350,
+      "unit": "count",
+      "geography": "New Brunswick",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300162)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "QC": {
+      "id": "cmhc-starts-qc",
+      "label": "CMHC Housing Starts (SAAR) — Quebec",
+      "value": 49613,
+      "unit": "count",
+      "geography": "Quebec",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300163)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "ON": {
+      "id": "cmhc-starts-on",
+      "label": "CMHC Housing Starts (SAAR) — Ontario",
+      "value": 76717,
+      "unit": "count",
+      "geography": "Ontario",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300164)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "MB": {
+      "id": "cmhc-starts-mb",
+      "label": "CMHC Housing Starts (SAAR) — Manitoba",
+      "value": 10405,
+      "unit": "count",
+      "geography": "Manitoba",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300166)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "SK": {
+      "id": "cmhc-starts-sk",
+      "label": "CMHC Housing Starts (SAAR) — Saskatchewan",
+      "value": 7452,
+      "unit": "count",
+      "geography": "Saskatchewan",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300167)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "AB": {
+      "id": "cmhc-starts-ab",
+      "label": "CMHC Housing Starts (SAAR) — Alberta",
+      "value": 64262,
+      "unit": "count",
+      "geography": "Alberta",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300168)",
+      "retrievalMethod": "verified_manual_import"
+    },
+    "BC": {
+      "id": "cmhc-starts-bc",
+      "label": "CMHC Housing Starts (SAAR) — British Columbia",
+      "value": 30180,
+      "unit": "count",
+      "geography": "British Columbia",
+      "asOfDate": "2026-11",
+      "sourceName": "CMHC via Statistics Canada (Table 34-10-0158-01)",
+      "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl/en/tv.action?pid=3410015801",
+      "seriesCodeOrTable": "Table 34-10-0158-01 (v52300169)",
+      "retrievalMethod": "verified_manual_import"
+    }
+  }
+}
