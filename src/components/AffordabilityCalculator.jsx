@@ -16,7 +16,12 @@ const RATE_SHOCK_OPTIONS = [
   { label: '+0.50%', delta: 0.5 },
 ];
 
-export default function AffordabilityCalculator({ resolved, rates, externalPrice }) {
+export default function AffordabilityCalculator({
+  resolved,
+  rates,
+  externalPrice,
+  onLoanParamsChange,
+}) {
   const verifiedPrice = resolved.primaryPriceMetric?.value ?? null;
   const [homePrice, setHomePrice] = useState(verifiedPrice ?? 500000);
   const [downPaymentPct, setDownPaymentPct] = useState(20);
@@ -48,6 +53,17 @@ export default function AffordabilityCalculator({ resolved, rates, externalPrice
   const baseLiveRate =
     rateType === 'fixed' ? rates.fixedFiveYear.value : rates.variableFiveYear.value;
   const simulatedRate = Math.max(0.5, Number((baseLiveRate + rateShockDelta).toFixed(2)));
+
+  useEffect(() => {
+    if (typeof onLoanParamsChange === 'function') {
+      onLoanParamsChange({
+        homePrice,
+        downPaymentPercent: effectiveDownPct,
+        annualRatePercent: simulatedRate,
+        amortizationYears,
+      });
+    }
+  }, [homePrice, effectiveDownPct, simulatedRate, amortizationYears, onLoanParamsChange]);
 
   const baseResult = calculateAffordability({
     homePrice,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -15,19 +15,29 @@ import { t } from '../utils/i18n';
 export default function MortgagePayoffAccelerator({
   resolved,
   rates,
+  syncedLoan,
   darkMode,
   lang = 'en',
 }) {
   const [acceleratedBiWeekly, setAcceleratedBiWeekly] = useState(true);
   const [extraMonthly, setExtraMonthly] = useState(0);
   const [annualLumpSum, setAnnualLumpSum] = useState(0);
-  const [amortizationYears, setAmortizationYears] = useState(25);
-  const basePrice = resolved.primaryPriceMetric?.value ?? 500000;
+  const [amortizationYears, setAmortizationYears] = useState(syncedLoan?.amortizationYears ?? 25);
+
+  useEffect(() => {
+    if (syncedLoan?.amortizationYears) {
+      setAmortizationYears(syncedLoan.amortizationYears);
+    }
+  }, [syncedLoan?.amortizationYears]);
+
+  const basePrice = syncedLoan?.homePrice ?? resolved.primaryPriceMetric?.value ?? 500000;
+  const downPaymentPercent = syncedLoan?.downPaymentPercent ?? 20;
+  const activeRate = syncedLoan?.annualRatePercent ?? rates.fixedFiveYear.value;
 
   const sim = calculatePayoffAcceleration({
     homePrice: basePrice,
-    downPaymentPercent: 20,
-    annualRatePercent: rates.fixedFiveYear.value,
+    downPaymentPercent,
+    annualRatePercent: activeRate,
     amortizationYears,
     acceleratedBiWeekly,
     extraMonthly,

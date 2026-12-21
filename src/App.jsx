@@ -74,6 +74,7 @@ export default function App() {
   const [selectedPropertyType, setSelectedPropertyType] = useState(initialUrl.type);
   const [activeTab, setActiveTab] = useState(initialUrl.tab);
   const [calculatorExternalPrice, setCalculatorExternalPrice] = useState(null);
+  const [syncedLoan, setSyncedLoan] = useState(null);
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -312,6 +313,7 @@ export default function App() {
               resolved={resolved}
               rates={ratesData.rates}
               externalPrice={calculatorExternalPrice}
+              onLoanParamsChange={setSyncedLoan}
             />
 
             <ListingsExplorer
@@ -329,6 +331,7 @@ export default function App() {
             <MortgagePayoffAccelerator
               resolved={resolved}
               rates={ratesData.rates}
+              syncedLoan={syncedLoan}
               darkMode={darkMode}
             />
           </>
