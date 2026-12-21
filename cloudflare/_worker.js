@@ -157,7 +157,7 @@ function toVerifiedRateMetric(id, code, label, pair) {
 
 async function handleRates(request, ctx) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL('/api/rates', request.url).toString(), { method: 'GET' });
+  const cacheKey = new Request(new URL('/api/rates?schema=v2', request.url).toString(), { method: 'GET' });
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
