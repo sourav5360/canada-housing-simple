@@ -1,17 +1,17 @@
 {
   "sourceName": "Bank of Canada Valet API",
   "sourceUrl": "https://www.bankofcanada.ca/valet/docs",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-21",
   "rates": {
     "policyRate": {
       "id": "boc-policy-rate",
       "label": "Bank of Canada Policy Interest Rate",
       "value": 2.75,
       "previousValue": 2.75,
-      "previousDate": "2026-12-17",
+      "previousDate": "2026-12-18",
       "unit": "percent",
       "geography": "Canada",
-      "asOfDate": "2026-12-18",
+      "asOfDate": "2026-12-21",
       "sourceName": "Bank of Canada Valet API",
       "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json",
       "seriesCodeOrTable": "V39079",
@@ -34,12 +34,12 @@
     "gocFiveYearBondYield": {
       "id": "boc-goc-5yr-bond-yield",
       "label": "Government of Canada 5-Year Benchmark Bond Yield",
-      "value": 3.39,
-      "previousValue": 3.36,
-      "previousDate": "2026-12-17",
+      "value": 3.44,
+      "previousValue": 3.39,
+      "previousDate": "2026-12-18",
       "unit": "percent",
       "geography": "Canada",
-      "asOfDate": "2026-12-18",
+      "asOfDate": "2026-12-21",
       "sourceName": "Bank of Canada Valet API",
       "sourceUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json",
       "seriesCodeOrTable": "BD.CDN.5YR.DQ.YLD",
@@ -599,7 +599,7 @@
         },
         {
           "date": "2026-12",
-          "value": 3.39
+          "value": 3.44
         }
       ]
     }
