@@ -8,10 +8,10 @@
       "label": "Bank of Canada Policy Interest Rate",
       "value": 2.75,
       "previousValue": 2.75,
-      "previousDate": "2026-12-28",
+      "previousDate": "2026-12-29",
       "unit": "percent",
       "geography": "Canada",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "sourceName": "Bank of Canada Valet API",
       "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json",
       "seriesCodeOrTable": "V39079",
@@ -22,10 +22,10 @@
       "label": "Chartered Bank Prime Business Rate",
       "value": 4.95,
       "previousValue": 4.95,
-      "previousDate": "2026-12-16",
+      "previousDate": "2026-12-23",
       "unit": "percent",
       "geography": "Canada",
-      "asOfDate": "2026-12-23",
+      "asOfDate": "2026-12-30",
       "sourceName": "Bank of Canada Valet API",
       "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V80691311/json",
       "seriesCodeOrTable": "V80691311",
@@ -34,12 +34,12 @@
     "gocFiveYearBondYield": {
       "id": "boc-goc-5yr-bond-yield",
       "label": "Government of Canada 5-Year Benchmark Bond Yield",
-      "value": 3.43,
-      "previousValue": 3.4,
-      "previousDate": "2026-12-24",
+      "value": 3.4,
+      "previousValue": 3.43,
+      "previousDate": "2026-12-29",
       "unit": "percent",
       "geography": "Canada",
-      "asOfDate": "2026-12-29",
+      "asOfDate": "2026-12-30",
       "sourceName": "Bank of Canada Valet API",
       "sourceUrl": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json",
       "seriesCodeOrTable": "BD.CDN.5YR.DQ.YLD",
@@ -599,7 +599,7 @@
         },
         {
           "date": "2026-12",
-          "value": 3.43
+          "value": 3.4
         }
       ]
     }
